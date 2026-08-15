@@ -65,3 +65,5 @@ These records are factual place context only. They will not include reviews, rat
 The browser preview verified the expanded Mission pilot now lists six source-linked records and exposes an **Italian** cuisine filter alongside the existing cuisine categories. The Italian records display as Delfina, Beretta Valencia, and Pizzeria Delfina, each with a distinct, explicitly labelled prototype testing scenario.
 
 The Italian filter was exercised in the browser and narrowed the catalogue to exactly those three records. The profile implementation exposes a zero-to-five Italian Taste Maker test route, which advances only when the tester saves their own verified Italian visits. No visit records, scores, or badge progress were pre-populated for this test path.
+
+The Pizza Expert route was browser-verified from JJ’s Taste Dossier. It presents a zero-to-three counter and a direct Pizzeria Delfina capture entry point. After the simulated table check, the Italian capture sheet exposes a pizza-dish marker whose feedback changes to state that a named dish is required before the visit can count. No test entry was saved during this validation.

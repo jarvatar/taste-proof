@@ -45,3 +45,10 @@
 - [x] Add Italian cuisine filtering and an Italian Taste Maker path with transparent threshold rules.
 - [x] Ensure each new location supports separate user-created repeat visits and dish routes.
 - [x] Validate the expanded location catalogue and Italian badge progress flow.
+
+# Pizza Expert Pathway
+
+- [x] Define Pizza Expert eligibility from user-created, verified Italian pizza entries.
+- [x] Add Pizza Expert progression and in-progress or earned status to the Taste Dossier.
+- [x] Add clear pizza-dish capture guidance at the sourced Italian locations.
+- [x] Validate the dish-specific route and document the production evaluator requirements.
