@@ -24,3 +24,10 @@
 - [x] Add an honest per-place visit comparison that only activates after user-created repeat visits.
 - [x] Add cuisine filtering and place context to the map and catalogue.
 - [x] Validate the expanded discovery journey and update the handoff notes.
+
+# Taste Maker Discovery Expansion
+
+- [x] Add a shareable Taste Maker profile presentation with clearly earned and in-progress specialties.
+- [x] Add a saved-place planning note and a clear handoff from the saved list into visit capture.
+- [x] Add a useful factual place-context layer that does not depend on seeded user opinion.
+- [x] Validate the new flow and document public-profile and privacy boundaries.

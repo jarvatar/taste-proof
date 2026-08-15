@@ -124,6 +124,20 @@ The only meaningful comparison is a person’s own repeat experience at the same
 
 Cuisine filters reduce the active discovery set across the catalogue and map. Filters are factual category navigation, not quality ranking. The selected state uses Saffron Signal and retains a clear reset to all sourced places.
 
+## Taste Maker Discovery Expansion
+
+### Public Profile Rule
+
+The shareable Taste Maker page is a **proof card**, not a popularity feed. It shows only clearly earned titles and transparent in-progress specialties. Before a title is earned, the public preview must say so directly and show the stated path threshold, never simulate social standing or an audience.
+
+### Saved Table Rule
+
+A saved table can hold a private planning note, such as the dish to try or the occasion. The note is a personal prompt for the next visit. It is not a review and is never shown publicly by default. The saved list should have a direct “log this visit” action that preserves the place context.
+
+### Field Brief Rule
+
+Every sourced place has a compact factual Field Brief in its record: address, category, source label, and a single source-supported context line. This separates verified place context from the user’s own future experience, and makes the zero-review state feel useful rather than empty.
+
 ### Animation Addendum
 
 Rating selection has a gentle spring and a one-step “stamp” response. Advancing a passport path fills with a short saffron sweep and shows a compact confirmation, never a disruptive full-screen celebration. The visual restraint preserves the field-notes tone while making completion satisfying.

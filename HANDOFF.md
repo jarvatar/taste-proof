@@ -18,6 +18,9 @@ The prototype deliberately contains **no seeded customer reviews, ratings, or te
 | Saved places | Browser-local save and dossier list for future visit intentions | Authenticated private saved-place collection, explicit sharing defaults, and archival controls |
 | Cuisine navigation | Catalogue filter for the pilot’s factual cuisine categories, mirrored by active map place count | Queryable category taxonomy with accessible multi-filtering and real-time place availability handling |
 | Visit comparison | A per-place explanation that unlocks only after two self-created visits and compares the latest two scores | Server-calculated, date-aware personal experience comparisons with opt-in trend presentation |
+| Taste Maker proof card | Explicit in-progress title state and transparent count-to-threshold presentation, with no follower or popularity signals | Privacy-aware profile sharing, server-issued title eligibility, visibility controls, and abuse prevention |
+| Saved-table planning | Browser-local, private planning note and direct handoff to a new visit capture | Private per-user notes with encryption-at-rest policy, content limits, edit history, and an explicit publish action if desired |
+| Field Brief | One source-supported factual context line in each place record | Source refresh process, attribution policy, content review, and permitted-use audit trail |
 | Draft persistence | Experience history in `localStorage`; selected image preview is session-only | `expo-sqlite` pending-review queue plus sync/reconciliation |
 | Asset treatment | Generated hero, map editorial image, table photo, transparent brand mark | Production asset/CDN governance and image-upload pipeline |
 
@@ -35,6 +38,8 @@ The prototype deliberately contains **no seeded customer reviews, ratings, or te
 This is an interaction prototype, not a release candidate. It does not request device permissions, collect GPS coordinates, contact a database, send a notification, authenticate a user, upload a photo to a server, perform moderation, or make a live map request. A chosen image is previewed only in the current browser session. The **visit check is deliberately simulated** and is labelled as such throughout the UI. It cannot be used to verify a real venue visit. The pilot’s restaurant name, category, address, and official link are factual research context; every “route anchor,” “off-night prompt,” and “repeat-visit route” label is a disclosed interaction scenario rather than a current claim about the business.
 
 Saved places are local browser intentions only. The comparison surface is deliberately empty until a tester has saved two verified visits for the same place. It then compares only that tester’s two most recent scores, with no community benchmark or inferred trend.
+
+The Taste Maker proof-card preview is intentionally an **in-progress** state. It must not display a title until the server has verified the stated eligibility rule. Saved-table planning notes are private by default, and Field Brief copy must remain attributable, factual, and separate from user-created restaurant experiences.
 
 The template’s supplied Google Maps component was evaluated but was not used. A custom, deterministic map surface makes the demo stable, avoids transmitting test location context, and better represents the intended MapLibre production direction.
 

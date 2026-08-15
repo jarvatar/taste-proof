@@ -27,3 +27,7 @@ The browser view confirmed that the Places catalogue exposes **All**, **Nepalese
 The Mexican filter was tested in the browser and narrowed the catalogue to Papalote Mexican Grill with a matching-place count of one. The Save table control was also tested and visibly changed to **Saved** for that local browser session.
 
 The Taste Dossier profile was then checked in the same browser session. It displayed one saved table and listed Papalote Mexican Grill under “Places waiting for a visit,” confirming the local save flow from catalogue to profile.
+
+## Taste Maker discovery expansion verification
+
+The browser profile view now presents a public-profile preview that explicitly says no Taste Maker title has been earned yet and explains the five-verified-visit threshold. It also displays the saved Papalote table with a private planning-note field and a direct “Log this visit” action. The preview contains no community ratings, follower counts, or invented social proof.
