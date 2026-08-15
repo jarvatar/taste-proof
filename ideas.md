@@ -110,6 +110,20 @@ The discovery pilot can use factual restaurant name, category, address, and offi
 
 Place records emphasize the same stable fields across every venue: locality, cuisine, source context, check-in radius, user’s own visit history, and a prototype-state label. This makes the product’s distinctive question clear: “What has changed across my verified experiences here?” rather than “What does the crowd think?”
 
+## Local Discovery Expansion
+
+### Save Before You Go
+
+A save is an intention marker, not a public endorsement. The saved list belongs to the individual’s dossier and should keep the place’s factual context visible. It gives a person a lightweight way to hold a future table in mind before an eligible visit exists.
+
+### Comparison Rule
+
+The only meaningful comparison is a person’s own repeat experience at the same restaurant. The product must never infer or prefill a change. Until a user has entered two verified visits for a place, the comparison surface explains the threshold and shows no trend. After that, it compares the two most recent self-created scores as a dated personal observation.
+
+### Filter Rule
+
+Cuisine filters reduce the active discovery set across the catalogue and map. Filters are factual category navigation, not quality ranking. The selected state uses Saffron Signal and retains a clear reset to all sourced places.
+
 ### Animation Addendum
 
 Rating selection has a gentle spring and a one-step “stamp” response. Advancing a passport path fills with a short saffron sweep and shows a compact confirmation, never a disruptive full-screen celebration. The visual restraint preserves the field-notes tone while making completion satisfying.

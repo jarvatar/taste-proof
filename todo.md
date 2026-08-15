@@ -17,3 +17,10 @@
 
 - [x] Add a dedicated Places tab with an obvious sourced-location count and comparable place-state cards.
 - [x] Revalidate the updated location experience at desktop and mobile breakpoints.
+
+# Local Discovery Expansion
+
+- [x] Add saved-place controls and a saved list to support intention before a visit.
+- [x] Add an honest per-place visit comparison that only activates after user-created repeat visits.
+- [x] Add cuisine filtering and place context to the map and catalogue.
+- [x] Validate the expanded discovery journey and update the handoff notes.

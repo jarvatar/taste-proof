@@ -15,6 +15,9 @@ The prototype deliberately contains **no seeded customer reviews, ratings, or te
 | Repeat visits | Every saved experience remains a separate dated journal entry for the place | Immutable experience rows linked to place, account, visit timestamp, verification signals, and moderation state |
 | Taste Maker paths | Browser-calculated cuisine and dish progress, with explicit thresholds | Server-owned expertise evaluator based on verified, moderated experience history |
 | Profile | JJ’s Taste Dossier with verified-record count, personal place count, specialty routes, and provenance disclosure | Authenticated profile, eligibility history, privacy controls, and optional public profile settings |
+| Saved places | Browser-local save and dossier list for future visit intentions | Authenticated private saved-place collection, explicit sharing defaults, and archival controls |
+| Cuisine navigation | Catalogue filter for the pilot’s factual cuisine categories, mirrored by active map place count | Queryable category taxonomy with accessible multi-filtering and real-time place availability handling |
+| Visit comparison | A per-place explanation that unlocks only after two self-created visits and compares the latest two scores | Server-calculated, date-aware personal experience comparisons with opt-in trend presentation |
 | Draft persistence | Experience history in `localStorage`; selected image preview is session-only | `expo-sqlite` pending-review queue plus sync/reconciliation |
 | Asset treatment | Generated hero, map editorial image, table photo, transparent brand mark | Production asset/CDN governance and image-upload pipeline |
 
@@ -30,6 +33,8 @@ The prototype deliberately contains **no seeded customer reviews, ratings, or te
 ## Important limitations
 
 This is an interaction prototype, not a release candidate. It does not request device permissions, collect GPS coordinates, contact a database, send a notification, authenticate a user, upload a photo to a server, perform moderation, or make a live map request. A chosen image is previewed only in the current browser session. The **visit check is deliberately simulated** and is labelled as such throughout the UI. It cannot be used to verify a real venue visit. The pilot’s restaurant name, category, address, and official link are factual research context; every “route anchor,” “off-night prompt,” and “repeat-visit route” label is a disclosed interaction scenario rather than a current claim about the business.
+
+Saved places are local browser intentions only. The comparison surface is deliberately empty until a tester has saved two verified visits for the same place. It then compares only that tester’s two most recent scores, with no community benchmark or inferred trend.
 
 The template’s supplied Google Maps component was evaluated but was not used. A custom, deterministic map surface makes the demo stable, avoids transmitting test location context, and better represents the intended MapLibre production direction.
 

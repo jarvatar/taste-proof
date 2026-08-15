@@ -19,3 +19,11 @@ The browser preview was checked after implementation. It displayed Base Camp, Pa
 ## Discoverability correction
 
 The prototype now exposes the location pilot through a dedicated **Places** navigation entry and a header control that states “Mission pilot · 3 places.” The Places view presents all three location records as an explicit catalogue with place name, address, cuisine context, source link, and a disclosed prototype scenario.
+
+## Local discovery expansion verification
+
+The browser view confirmed that the Places catalogue exposes **All**, **Nepalese**, **Mexican**, and **Thai** cuisine controls alongside a save-table action for each source-linked record. These controls organize factual place categories and an individual’s future visit intentions. They do not introduce a ranking, popularity claim, or any seeded user opinion.
+
+The Mexican filter was tested in the browser and narrowed the catalogue to Papalote Mexican Grill with a matching-place count of one. The Save table control was also tested and visibly changed to **Saved** for that local browser session.
+
+The Taste Dossier profile was then checked in the same browser session. It displayed one saved table and listed Papalote Mexican Grill under “Places waiting for a visit,” confirming the local save flow from catalogue to profile.
