@@ -9,9 +9,9 @@ The prototype deliberately contains **no seeded customer reviews, ratings, or te
 | Area | Included in prototype | Production implementation required |
 | --- | --- | --- |
 | Nearby exploration | Interactive visual neighbourhood map, searchable source-linked pilot place cards, selected-place state, and prototype scenario labels | MapLibre, licensed place data, geohash proximity query, and data-provenance metadata |
-| Place detail | Evidence cues, official-source link, prototype-state disclosure, individual visit count, and a new-visit action | D1-backed place, source metadata, experience history, and aggregate trend query |
+| Place detail | Evidence cues, official-source link, factual venue timeline, prototype-state disclosure, individual visit count, and a new-visit action | D1-backed place, source metadata, curated timeline records, experience history, and aggregate trend query |
 | Visit verification | Clearly marked simulated 250m visit check for testing | Foreground device location, coordinate accuracy check, shared haversine calculation, server-side validation |
-| Review capture | Overall 1 to 5 score, optional Food, Service, and Atmosphere kudos, full review, dish name, and local image preview | Authenticated experience API, moderation, fraud weighting, offline queue, and R2 image pipeline |
+| Review capture | Overall 1 to 5 score, independently interactive Food, Service, and Atmosphere kudos with visible selected score, full review, dish name, and local image preview | Authenticated experience API, moderation, fraud weighting, offline queue, and R2 image pipeline |
 | Repeat visits | Every saved experience remains a separate dated journal entry for the place | Immutable experience rows linked to place, account, visit timestamp, verification signals, and moderation state |
 | Taste Maker paths | Browser-calculated cuisine and dish progress, with explicit thresholds | Server-owned expertise evaluator based on verified, moderated experience history |
 | Profile | JJ’s Taste Dossier with verified-record count, personal place count, specialty routes, and provenance disclosure | Authenticated profile, eligibility history, privacy controls, and optional public profile settings |
@@ -21,6 +21,7 @@ The prototype deliberately contains **no seeded customer reviews, ratings, or te
 | Taste Maker proof card | Explicit in-progress title state and transparent count-to-threshold presentation, with no follower or popularity signals | Privacy-aware profile sharing, server-issued title eligibility, visibility controls, and abuse prevention |
 | Saved-table planning | Browser-local, private planning note and direct handoff to a new visit capture | Private per-user notes with encryption-at-rest policy, content limits, edit history, and an explicit publish action if desired |
 | Field Brief | One source-supported factual context line in each place record | Source refresh process, attribution policy, content review, and permitted-use audit trail |
+| Place history | Source-linked factual venue timeline that remains visually separate from the tester’s own visit pages | Curated dated source records, verification workflow, attribution, and change-history controls |
 | Draft persistence | Experience history in `localStorage`; selected image preview is session-only | `expo-sqlite` pending-review queue plus sync/reconciliation |
 | Asset treatment | Generated hero, map editorial image, table photo, transparent brand mark | Production asset/CDN governance and image-upload pipeline |
 
@@ -28,7 +29,7 @@ The prototype deliberately contains **no seeded customer reviews, ratings, or te
 
 1. Start on **Discover**, select any pin or place card, and choose **Log this visit**.
 2. Select **Test visit check**. The UI waits briefly and returns a clearly labelled simulated result.
-3. Pick an overall score from 1 to 5. Optionally give Food, Service, and Atmosphere kudos, name a dish, write a full review, and select an image from the device.
+3. Pick an overall score from 1 to 5. Optionally tap a star in each Food, Service, and Atmosphere panel. The selection should turn saffron and show its score. Then optionally name a dish, write a full review, and select an image from the device.
 4. Select **Stamp this visit**. The new user-created experience appears in **My visits** as a separate dated entry, rather than replacing an earlier visit.
 5. Open **Profile** to confirm the cuisine and named-dish paths advance only from the saved local entries. Use **Clear browser test history** in My visits to reset the demo.
 6. Resize the viewport or open a mobile device preview. The map, ledger, visit cards, and capture sheet are designed to reflow for narrow screens.
@@ -37,7 +38,7 @@ The prototype deliberately contains **no seeded customer reviews, ratings, or te
 
 This is an interaction prototype, not a release candidate. It does not request device permissions, collect GPS coordinates, contact a database, send a notification, authenticate a user, upload a photo to a server, perform moderation, or make a live map request. A chosen image is previewed only in the current browser session. The **visit check is deliberately simulated** and is labelled as such throughout the UI. It cannot be used to verify a real venue visit. The pilot’s restaurant name, category, address, and official link are factual research context; every “route anchor,” “off-night prompt,” and “repeat-visit route” label is a disclosed interaction scenario rather than a current claim about the business.
 
-Saved places are local browser intentions only. The comparison surface is deliberately empty until a tester has saved two verified visits for the same place. It then compares only that tester’s two most recent scores, with no community benchmark or inferred trend.
+Saved places are local browser intentions only. The comparison surface is deliberately empty until a tester has saved two verified visits for the same place. It then compares only that tester’s two most recent scores, with no community benchmark or inferred trend. Factual venue timeline entries are sourced place context, not synthetic experience history or crowd opinion.
 
 The Taste Maker proof-card preview is intentionally an **in-progress** state. It must not display a title until the server has verified the stated eligibility rule. Saved-table planning notes are private by default, and Field Brief copy must remain attributable, factual, and separate from user-created restaurant experiences.
 

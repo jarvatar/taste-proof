@@ -31,3 +31,10 @@
 - [x] Add a saved-place planning note and a clear handoff from the saved list into visit capture.
 - [x] Add a useful factual place-context layer that does not depend on seeded user opinion.
 - [x] Validate the new flow and document public-profile and privacy boundaries.
+
+# Kudos and Place History Correction
+
+- [x] Repair and test each Food, Service, and Atmosphere Kudos selector in visit capture.
+- [x] Add a source-linked factual restaurant timeline to each pilot location record.
+- [x] Clarify the distinction between factual venue history and personal visit history.
+- [x] Validate the corrected review capture and place-record flows.
