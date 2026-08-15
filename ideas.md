@@ -96,6 +96,20 @@ The prototype uses a **Taste Passport** rather than generic gamification. Every 
 - **Stamp rule:** The sliced pin-check stamp is the recurring verification motif. It appears on every major verified or action state, rather than relying on saffron color alone.
 - **Ledger rule:** Taste Passport is presented as an evidence ledger. Any progress is visibly tied to date-stamped, local, verified visits and repeated observations.
 
+## Profile and Multi-Location Pilot
+
+### Profile Paradigm
+
+The profile is a **personal taste dossier**, not a social popularity page. It brings together the user’s verified visit count, specialty pathways, saved place evidence, and a clear explanation of what is still needed for a Taste Maker title. An empty profile should feel like an open passport, inviting the first documented visit rather than pretending a status has already been earned.
+
+### Real-Place Data Rule
+
+The discovery pilot can use factual restaurant name, category, address, and official source context. It must never seed or paraphrase customer reviews, ratings, popularity rankings, testimonials, or inferred live performance. Any illustrative state such as “route anchor” or “off-night scenario” is visibly labelled as a **prototype interaction scenario**, not a claim about the restaurant.
+
+### Multi-Location Comparison
+
+Place records emphasize the same stable fields across every venue: locality, cuisine, source context, check-in radius, user’s own visit history, and a prototype-state label. This makes the product’s distinctive question clear: “What has changed across my verified experiences here?” rather than “What does the crowd think?”
+
 ### Animation Addendum
 
 Rating selection has a gentle spring and a one-step “stamp” response. Advancing a passport path fills with a short saffron sweep and shows a compact confirmation, never a disruptive full-screen celebration. The visual restraint preserves the field-notes tone while making completion satisfying.

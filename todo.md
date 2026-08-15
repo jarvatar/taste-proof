@@ -5,3 +5,10 @@
 - [x] Add earned Taste Maker progression for cuisine and dish specialties using clearly labelled prototype logic.
 - [x] Rework the prototype screens and field-note visual system around the new journey.
 - [x] Validate desktop and mobile rendering, build output, and review the updated handoff guidance.
+
+# Profile and Multi-Location Pilot Checklist
+
+- [x] Select factual real-place context and a transparent non-review signal model for the pilot map.
+- [x] Design a user profile that surfaces verified visit history, Taste Maker progress, and specialties.
+- [x] Add multiple location records, filtering, and a clear place-state comparison to the prototype.
+- [x] Validate the updated discovery and profile experience, then document data-source and production constraints.

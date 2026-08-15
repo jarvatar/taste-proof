@@ -8,12 +8,13 @@ The prototype deliberately contains **no seeded customer reviews, ratings, or te
 
 | Area | Included in prototype | Production implementation required |
 | --- | --- | --- |
-| Nearby exploration | Interactive visual neighbourhood map, searchable place cards, selected-place state | MapLibre, live place data, geohash proximity query |
-| Place detail | Evidence cues, individual visit count, and a new-visit action | D1-backed place, experience history, and aggregate trend query |
+| Nearby exploration | Interactive visual neighbourhood map, searchable source-linked pilot place cards, selected-place state, and prototype scenario labels | MapLibre, licensed place data, geohash proximity query, and data-provenance metadata |
+| Place detail | Evidence cues, official-source link, prototype-state disclosure, individual visit count, and a new-visit action | D1-backed place, source metadata, experience history, and aggregate trend query |
 | Visit verification | Clearly marked simulated 250m visit check for testing | Foreground device location, coordinate accuracy check, shared haversine calculation, server-side validation |
 | Review capture | Overall 1 to 5 score, optional Food, Service, and Atmosphere kudos, full review, dish name, and local image preview | Authenticated experience API, moderation, fraud weighting, offline queue, and R2 image pipeline |
 | Repeat visits | Every saved experience remains a separate dated journal entry for the place | Immutable experience rows linked to place, account, visit timestamp, verification signals, and moderation state |
 | Taste Maker paths | Browser-calculated cuisine and dish progress, with explicit thresholds | Server-owned expertise evaluator based on verified, moderated experience history |
+| Profile | JJ’s Taste Dossier with verified-record count, personal place count, specialty routes, and provenance disclosure | Authenticated profile, eligibility history, privacy controls, and optional public profile settings |
 | Draft persistence | Experience history in `localStorage`; selected image preview is session-only | `expo-sqlite` pending-review queue plus sync/reconciliation |
 | Asset treatment | Generated hero, map editorial image, table photo, transparent brand mark | Production asset/CDN governance and image-upload pipeline |
 
@@ -23,12 +24,12 @@ The prototype deliberately contains **no seeded customer reviews, ratings, or te
 2. Select **Test visit check**. The UI waits briefly and returns a clearly labelled simulated result.
 3. Pick an overall score from 1 to 5. Optionally give Food, Service, and Atmosphere kudos, name a dish, write a full review, and select an image from the device.
 4. Select **Stamp this visit**. The new user-created experience appears in **My visits** as a separate dated entry, rather than replacing an earlier visit.
-5. Open **Passport** to confirm the cuisine and named-dish paths advance only from the saved local entries. Use **Clear browser test history** in My visits to reset the demo.
+5. Open **Profile** to confirm the cuisine and named-dish paths advance only from the saved local entries. Use **Clear browser test history** in My visits to reset the demo.
 6. Resize the viewport or open a mobile device preview. The map, ledger, visit cards, and capture sheet are designed to reflow for narrow screens.
 
 ## Important limitations
 
-This is an interaction prototype, not a release candidate. It does not request device permissions, collect GPS coordinates, contact a database, send a notification, authenticate a user, upload a photo to a server, perform moderation, or make a live map request. A chosen image is previewed only in the current browser session. The **visit check is deliberately simulated** and is labelled as such throughout the UI. It cannot be used to verify a real venue visit.
+This is an interaction prototype, not a release candidate. It does not request device permissions, collect GPS coordinates, contact a database, send a notification, authenticate a user, upload a photo to a server, perform moderation, or make a live map request. A chosen image is previewed only in the current browser session. The **visit check is deliberately simulated** and is labelled as such throughout the UI. It cannot be used to verify a real venue visit. The pilot’s restaurant name, category, address, and official link are factual research context; every “route anchor,” “off-night prompt,” and “repeat-visit route” label is a disclosed interaction scenario rather than a current claim about the business.
 
 The template’s supplied Google Maps component was evaluated but was not used. A custom, deterministic map surface makes the demo stable, avoids transmitting test location context, and better represents the intended MapLibre production direction.
 
@@ -39,6 +40,7 @@ The source attachment calls for an Expo app with a Cloudflare D1-first backend s
 | Production concern | Recommended handoff boundary |
 | --- | --- |
 | Place lookup | Drizzle typed query functions over D1, with geohash lookup plus worker-side haversine filter |
+| Place provenance | Store source URL, source type, data retrieval date, and license or permitted-use basis separately from all user-generated experience data |
 | Review persistence | Authenticated Worker endpoint that stores original capture timestamp, coordinates, accuracy, and verification result |
 | Experience model | Append-only `experiences` records with `overall_score`, `food_score`, `service_score`, `atmosphere_score`, `dish_name`, review body, image keys, original visit time, and moderation status |
 | Expertise progression | A server-side evaluator that counts only verified, moderated experiences toward cuisine and dish thresholds; thresholds, title rules, and eligibility should be transparent to the user |
@@ -55,8 +57,9 @@ The source attachment calls for an Expo app with a Cloudflare D1-first backend s
 | `client/src/pages/Home.tsx` | All prototype interaction state and screen composition |
 | `client/src/index.css` | Complete responsive visual system, map treatment, sheet behavior, and motion rules |
 | `client/src/components/TasteproofMark.tsx` | Reusable brand-mark component with the hosted image asset URL |
+| `research/multi_location_pilot_sources.md` | Source links and constraints for the real-place Mission pilot |
 | `HANDOFF.md` | Scope, test instructions, repeat-visit data model, limitations, and production boundaries |
 
 ## Design constraints to preserve
 
-The selected direction is **Neighbourhood Field Notes with a Taste Loop**. It should continue to emphasize evidence over hype, use parchment and deep ink as the base materials, reserve Saffron Signal (`#E87127`) for verification and primary actions, and keep a map-and-notes composition rather than converting into a generic centered directory layout. The sliced pin-check stamp is the recurring verification motif. Taste Passport is an evidence ledger, not a generic gamification surface. Use DM Serif Display for meaningful editorial hierarchy, Barlow Condensed for labels, and Manrope for operational copy.
+The selected direction is **Neighbourhood Field Notes with a Taste Loop**. It should continue to emphasize evidence over hype, use parchment and deep ink as the base materials, reserve Saffron Signal (`#E87127`) for verification and primary actions, and keep a map-and-notes composition rather than converting into a generic centered directory layout. The sliced pin-check stamp is the recurring verification motif. The user profile is a personal taste dossier, and its progress display must remain a transparent evidence ledger, never generic gamification. Use DM Serif Display for meaningful editorial hierarchy, Barlow Condensed for labels, and Manrope for operational copy.
