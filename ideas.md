@@ -72,3 +72,30 @@ The mark is an abstract **T formed by a map pin and a folded receipt corner**, a
 - **Evidence rail rule:** Every primary place card must surface a verification cue, a recency cue, and a locality cue before any promotional or taste language.
 - **Saffron Signal rule:** `#E87127` is reserved for verified/action states, selected map evidence, and the primary capture action. Neutral navigation and decorative marks stay ink, parchment, or celadon.
 - **Field-note voice rule:** Microcopy uses observed provenance rather than generic app chrome. “Check required at the table” is preferable to a vague status label.
+
+## Expansion: The Taste Loop
+
+### Experience Loop
+
+Each verified visit is a **new experience record**, not an overwrite of an old opinion. The review journey is intentionally small, rewarding, and tactile: confirm the place, give one overall score, add three optional kudos, add a dish and a fuller note, then attach a photo if useful. Completion should feel like stamping a new entry into a personal food passport.
+
+### Playful Progression
+
+The prototype uses a **Taste Passport** rather than generic gamification. Every local experience advances clear, explicitly labelled prototype paths: a cuisine path advances through consistently logged restaurant visits, while a dish path advances through repeated observations of the same named dish. A user earns a **Taste Maker** or **Dish Expert** label only after the stated repeat-visit threshold is reached. Progress bars show the condition before it is awarded.
+
+### Interaction Rules
+
+1. An overall 1 to 5 score is recorded for each visit, followed by optional Food, Service, and Atmosphere kudos on the same scale.
+2. A full written review and image attachment are optional. Any selected photo remains in the current browser session only in this prototype.
+3. Repeat visits are displayed as separate dated entries for the same restaurant, preserving the evolving experience.
+4. Progress feedback celebrates documented consistency, not volume alone. The UI explains precisely what counts toward each path.
+
+### Evidence-First Expansion Decisions
+
+- **Hero rule:** Lead every discovery screen with verified presence, local context, or visit provenance before emotional restaurant storytelling.
+- **Stamp rule:** The sliced pin-check stamp is the recurring verification motif. It appears on every major verified or action state, rather than relying on saffron color alone.
+- **Ledger rule:** Taste Passport is presented as an evidence ledger. Any progress is visibly tied to date-stamped, local, verified visits and repeated observations.
+
+### Animation Addendum
+
+Rating selection has a gentle spring and a one-step “stamp” response. Advancing a passport path fills with a short saffron sweep and shows a compact confirmation, never a disruptive full-screen celebration. The visual restraint preserves the field-notes tone while making completion satisfying.
