@@ -51,3 +51,17 @@ The repaired flow was exercised after the simulated table check. Selecting a Foo
 The Service and Atmosphere controls were also tested independently. The capture sheet showed Food at 4/5, Service at 3/5, and Atmosphere at 4/5 in the same unsaved visit, confirming that all three optional Kudos categories respond and retain separate state.
 
 The Papalote record was also verified in the browser. It renders a “Factual place history” timeline with source-linked family-tradition and 1999 opening entries, while the separate personal-history section accurately remains at zero until a tester saves a visit.
+
+## Italian Taste Maker pilot sources
+
+| Restaurant | Factual context selected for prototype | Source |
+| --- | --- | --- |
+| Delfina | The official site lists the Mission location at 3621 18th Street, between Guerrero and Dolores. Search results from its official site identify the restaurant as Mission Cal-Italian and serving since 1998. | [Delfina official site](https://www.delfinasf.com/) |
+| Beretta Valencia | The official Valencia menu documents Italian dishes including pasta, risotto, pizza, and antipasti. Its official site identifies Beretta as a Mission pioneer at Valencia and 23rd. | [Beretta Valencia official site](https://www.berettasf.com/valencia/), [Beretta official site](https://www.berettasf.com/) |
+| Pizzeria Delfina, Mission | The official site identifies the original Pizzeria Delfina as a takeout and pickup window at 3611 18th Street, adjacent to the Delfina trattoria, serving wood-fired Neapolitan-style pizzas, salads, and pastas. | [Pizzeria Delfina Mission official page](https://www.pizzeriadelfina.com/location/mission-district/) |
+
+These records are factual place context only. They will not include reviews, ratings, popularity labels, or history of customer experience that was not personally created in the prototype.
+
+The browser preview verified the expanded Mission pilot now lists six source-linked records and exposes an **Italian** cuisine filter alongside the existing cuisine categories. The Italian records display as Delfina, Beretta Valencia, and Pizzeria Delfina, each with a distinct, explicitly labelled prototype testing scenario.
+
+The Italian filter was exercised in the browser and narrowed the catalogue to exactly those three records. The profile implementation exposes a zero-to-five Italian Taste Maker test route, which advances only when the tester saves their own verified Italian visits. No visit records, scores, or badge progress were pre-populated for this test path.

@@ -38,3 +38,10 @@
 - [x] Add a source-linked factual restaurant timeline to each pilot location record.
 - [x] Clarify the distinction between factual venue history and personal visit history.
 - [x] Validate the corrected review capture and place-record flows.
+
+# Italian Taste Maker Pilot
+
+- [x] Select source-linked Italian restaurant records with factual place context for the Mission pilot.
+- [x] Add Italian cuisine filtering and an Italian Taste Maker path with transparent threshold rules.
+- [x] Ensure each new location supports separate user-created repeat visits and dish routes.
+- [x] Validate the expanded location catalogue and Italian badge progress flow.

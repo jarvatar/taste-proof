@@ -8,12 +8,12 @@ The prototype deliberately contains **no seeded customer reviews, ratings, or te
 
 | Area | Included in prototype | Production implementation required |
 | --- | --- | --- |
-| Nearby exploration | Interactive visual neighbourhood map, searchable source-linked pilot place cards, selected-place state, and prototype scenario labels | MapLibre, licensed place data, geohash proximity query, and data-provenance metadata |
+| Nearby exploration | Interactive visual neighbourhood map, searchable source-linked six-place Mission pilot, selected-place state, cuisine filters, and prototype scenario labels | MapLibre, licensed place data, geohash proximity query, and data-provenance metadata |
 | Place detail | Evidence cues, official-source link, factual venue timeline, prototype-state disclosure, individual visit count, and a new-visit action | D1-backed place, source metadata, curated timeline records, experience history, and aggregate trend query |
 | Visit verification | Clearly marked simulated 250m visit check for testing | Foreground device location, coordinate accuracy check, shared haversine calculation, server-side validation |
 | Review capture | Overall 1 to 5 score, independently interactive Food, Service, and Atmosphere kudos with visible selected score, full review, dish name, and local image preview | Authenticated experience API, moderation, fraud weighting, offline queue, and R2 image pipeline |
 | Repeat visits | Every saved experience remains a separate dated journal entry for the place | Immutable experience rows linked to place, account, visit timestamp, verification signals, and moderation state |
-| Taste Maker paths | Browser-calculated cuisine and dish progress, with explicit thresholds | Server-owned expertise evaluator based on verified, moderated experience history |
+| Taste Maker paths | Browser-calculated cuisine and dish progress, including a visible Italian test lane with explicit five-visit threshold | Server-owned expertise evaluator based on verified, moderated experience history |
 | Profile | JJ’s Taste Dossier with verified-record count, personal place count, specialty routes, and provenance disclosure | Authenticated profile, eligibility history, privacy controls, and optional public profile settings |
 | Saved places | Browser-local save and dossier list for future visit intentions | Authenticated private saved-place collection, explicit sharing defaults, and archival controls |
 | Cuisine navigation | Catalogue filter for the pilot’s factual cuisine categories, mirrored by active map place count | Queryable category taxonomy with accessible multi-filtering and real-time place availability handling |
@@ -31,7 +31,7 @@ The prototype deliberately contains **no seeded customer reviews, ratings, or te
 2. Select **Test visit check**. The UI waits briefly and returns a clearly labelled simulated result.
 3. Pick an overall score from 1 to 5. Optionally tap a star in each Food, Service, and Atmosphere panel. The selection should turn saffron and show its score. Then optionally name a dish, write a full review, and select an image from the device.
 4. Select **Stamp this visit**. The new user-created experience appears in **My visits** as a separate dated entry, rather than replacing an earlier visit.
-5. Open **Profile** to confirm the cuisine and named-dish paths advance only from the saved local entries. Use **Clear browser test history** in My visits to reset the demo.
+5. In **Places**, select **Italian** to see Delfina, Beretta Valencia, and Pizzeria Delfina. Open a record, use the simulated table check, and save your own Italian visit. Repeat this with five local entries to advance the Italian Taste Maker path in **Profile**. Use **Clear browser test history** in My visits to reset the demo.
 6. Resize the viewport or open a mobile device preview. The map, ledger, visit cards, and capture sheet are designed to reflow for narrow screens.
 
 ## Important limitations
@@ -40,7 +40,7 @@ This is an interaction prototype, not a release candidate. It does not request d
 
 Saved places are local browser intentions only. The comparison surface is deliberately empty until a tester has saved two verified visits for the same place. It then compares only that tester’s two most recent scores, with no community benchmark or inferred trend. Factual venue timeline entries are sourced place context, not synthetic experience history or crowd opinion.
 
-The Taste Maker proof-card preview is intentionally an **in-progress** state. It must not display a title until the server has verified the stated eligibility rule. Saved-table planning notes are private by default, and Field Brief copy must remain attributable, factual, and separate from user-created restaurant experiences.
+The Taste Maker proof-card preview is intentionally an **in-progress** state. It must not display a title until the server has verified the stated eligibility rule. The Italian pathway begins at zero and advances only through tester-created entries. Saved-table planning notes are private by default, and Field Brief copy must remain attributable, factual, and separate from user-created restaurant experiences.
 
 The template’s supplied Google Maps component was evaluated but was not used. A custom, deterministic map surface makes the demo stable, avoids transmitting test location context, and better represents the intended MapLibre production direction.
 
