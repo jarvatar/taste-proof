@@ -12,3 +12,8 @@
 - [x] Design a user profile that surfaces verified visit history, Taste Maker progress, and specialties.
 - [x] Add multiple location records, filtering, and a clear place-state comparison to the prototype.
 - [x] Validate the updated discovery and profile experience, then document data-source and production constraints.
+
+# Location Discoverability Correction
+
+- [x] Add a dedicated Places tab with an obvious sourced-location count and comparable place-state cards.
+- [x] Revalidate the updated location experience at desktop and mobile breakpoints.

@@ -15,3 +15,7 @@ The places will appear as a diverse, real-place discovery pilot. Their status ca
 ## Prototype verification note
 
 The browser preview was checked after implementation. It displayed Base Camp, Papalote Mexican Grill, and Lers Ros Thai as source-linked Mission pilot records, with an address and visible prototype-state label. No public ratings, review excerpts, or testimonials were rendered.
+
+## Discoverability correction
+
+The prototype now exposes the location pilot through a dedicated **Places** navigation entry and a header control that states “Mission pilot · 3 places.” The Places view presents all three location records as an explicit catalogue with place name, address, cuisine context, source link, and a disclosed prototype scenario.
