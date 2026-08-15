@@ -52,3 +52,10 @@
 - [x] Add Pizza Expert progression and in-progress or earned status to the Taste Dossier.
 - [x] Add clear pizza-dish capture guidance at the sourced Italian locations.
 - [x] Validate the dish-specific route and document the production evaluator requirements.
+
+# Pizza Expert Celebration
+
+- [x] Define the qualifying pizza-entry event and accessible celebration behavior.
+- [x] Add animated Pizza Expert progress feedback after a qualifying visit is saved.
+- [x] Add a compact celebration popup for progress and title completion.
+- [x] Validate the animation flow, reduced-motion behavior, and production handoff notes.
