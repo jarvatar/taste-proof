@@ -1,3 +1,7 @@
+/**
+ * Tasteproof design reminder: Neighbourhood Field Notes keeps the shell warm,
+ * factual, and mobile-first, with no generic portal chrome.
+ */
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
