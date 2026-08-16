@@ -161,3 +161,10 @@
 - [x] Add a native map planning screen with current-location permission and Saved, Favorites, and All planning filters.
 - [x] Show only account-scoped saved and favorited restaurant markers with accessible list fallback.
 - [x] Validate map states and document production map provider, geocoding, and location-retention requirements.
+
+# Food-Photo Highlights Feed
+
+- [x] Define explicit food-highlight selection and personal, Friends, and Public image-visibility rules.
+- [x] Add an account-scoped highlight control to eligible photo-attached visits.
+- [x] Add a food-photo feed with truthful empty, personal, Friends, and Public states.
+- [x] Add authorized image-feed repository contracts and document moderation, signed URLs, and revocation behavior.

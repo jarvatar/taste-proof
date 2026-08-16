@@ -90,6 +90,14 @@ The Friends tab is a dedicated activity ledger, not a client-composed social fee
 
 Every Friends feed photo must be delivered only when the associated experience and media object are authorized for that viewer. Keep report, hide, block, unfollow, relationship-revocation, age-appropriate content handling, and cursor invalidation behavior on the server before enabling a real social feed.
 
+## Food-photo highlights feed
+
+The **Food photo feed** is a separate, image-first surface opened from My visits. A photo enters the signed-in person’s local **Mine** view only when they attached it to a visit and expressly selected **Highlight this food photo**. There are no stock dishes, placeholder images, seeded posts, or inferred highlights. The selected local photo, its place name, and an optional user-entered dish name are the only information shown in this account-scoped preview.
+
+The capture flow records the profile’s current audience as a requested maximum audience for the highlight. This local preference does not publish anything. The Friends and Public views intentionally remain empty until a server exists, and they do not compose a feed from device state, nearby accounts, or the profile selector. A person can remove a highlight through the future authenticated mutation without deleting the underlying visit.
+
+In production, the API must derive the viewer from the access token, authorize the viewer against the highlight owner’s current profile and per-experience audience, require a verified and moderated experience, and separately evaluate the media object’s moderation and deletion state. It should return a stable cursor-paginated page of short-lived, viewer-authorized image URLs only. It must never trust a client-supplied actor, relationship, visibility override, or image URL. Unhighlighting, deleting the image or experience, reducing audience, removing a connection, blocking either party, or a moderation decision must revoke delivery and invalidate relevant cursors promptly.
+
 A captured location is stored only as a local interaction condition and all saved entries are labelled as pending server validation. A production app must send a signed capture payload to a server, validate the location against a permitted place dataset, upload photos directly to object storage, moderate review content, and have the server issue all Taste Maker and Pizza Expert progress events. Add account recovery, verified email or passkey enrollment, token refresh and revocation, rate limits, deletion/export controls, and cross-device sync before inviting external testers.
 
 ## Cuisine and dish field paths
