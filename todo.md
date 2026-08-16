@@ -182,3 +182,10 @@
 - [x] Add a Fire now filter and Heat Check sort option to native restaurant discovery.
 - [x] Preserve existing cuisine and personal planning filters when an active-fire filter is applied.
 - [x] Validate empty and authorized signal states, then document the server-authorized filtering boundary.
+
+# Source-Linked Restaurant Menus
+
+- [x] Research official menu sources and capture attributable menu options for every Mission pilot restaurant.
+- [x] Define menu-item provenance, retrieval date, and availability boundaries without creating price or popularity claims.
+- [x] Add source-linked menu sections to native place records and a dish-selection handoff into visit capture.
+- [x] Validate each menu source and document production menu sync, refresh, and availability requirements.

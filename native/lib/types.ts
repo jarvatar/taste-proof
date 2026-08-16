@@ -28,3 +28,5 @@ export type TopVisitor = { rank: number; profile: FriendActivityActor; verifiedV
 export type LeaderboardPage<T> = { items: T[]; nextCursor: string | null; source: "server-authorized" | "preview-no-server"; metric: string };
 export type RestaurantHeatCheck = { placeId: string; kind: RestaurantHeatCheckKind; label: string; windowStart: string; windowEnd: string; calculatedAt: string; expiresAt: string };
 export type RestaurantHeatCheckPage = { items: RestaurantHeatCheck[]; source: "server-authorized" | "preview-no-server"; calculatedAt?: string };
+export type OfficialMenuOption = { label: string; category: string; description?: string };
+export type OfficialMenuSample = { placeId: string; sourceName: string; sourceUrl: string; retrievedOn: string; notice: string; items: OfficialMenuOption[] };

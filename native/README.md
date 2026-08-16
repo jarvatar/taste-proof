@@ -108,6 +108,14 @@ Restaurant discovery adds a **Fire now** filter and a **Fire first** ordering op
 
 If the server has not supplied a current signal, selecting Fire now produces a clear empty state rather than a fabricated restaurant claim. The filter and sort controls are consequently safe to ship in the preview, but their useful results depend on an authenticated server endpoint returning current eligible signals for the requested places.
 
+## Source-linked restaurant menus
+
+Each Mission pilot place record includes an **Official menu sample** drawn from a first-party restaurant page, official menu PDF, or first-party location page. Every sample has a visible source link and retrieval date. The catalog includes only a short set of attributable dishes or, where item-level data is not exposed by the official page, explicitly supported menu groups. It does not display prices, promise availability, make dietary or allergen claims, or represent a complete live menu.
+
+Selecting **Log this dish** carries the chosen label into the signed-in person’s visit form as an editable personal note. It does not create a visit, verify a dish, or convert the person’s entry into official menu data. The capture screen states that the official sample may have changed and leaves the user free to correct the dish text to match their real meal.
+
+For production, retain canonical menu records with the venue identifier, item label, optional category, official source URL, retrieval timestamp, source version or hash, last verified date, and visibility state. Refresh through a server-owned process, keep a provenance audit trail, hide stale or failed-source results, and require review before material changes become public. Treat user-entered dish notes, uploaded photos, and reviews as separate user-generated records at all times.
+
 A captured location is stored only as a local interaction condition and all saved entries are labelled as pending server validation. A production app must send a signed capture payload to a server, validate the location against a permitted place dataset, upload photos directly to object storage, moderate review content, and have the server issue all Taste Maker and Pizza Expert progress events. Add account recovery, verified email or passkey enrollment, token refresh and revocation, rate limits, deletion/export controls, and cross-device sync before inviting external testers.
 
 ## Cuisine and dish field paths
