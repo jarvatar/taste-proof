@@ -175,3 +175,10 @@
 - [x] Add fire and ice Heat Check display states to restaurant discovery and place record surfaces without seeded restaurant claims.
 - [x] Add an authenticated restaurant-signal repository contract and an intentionally empty preview adapter.
 - [x] Validate Heat Check visuals and document server-side aggregation, privacy, moderation, and recalculation requirements.
+
+# Fire Now Discovery Controls
+
+- [x] Define active-fire eligibility, no-signal behavior, and stable ordering for discovery controls.
+- [x] Add a Fire now filter and Heat Check sort option to native restaurant discovery.
+- [x] Preserve existing cuisine and personal planning filters when an active-fire filter is applied.
+- [x] Validate empty and authorized signal states, then document the server-authorized filtering boundary.

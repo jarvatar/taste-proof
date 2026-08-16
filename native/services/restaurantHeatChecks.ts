@@ -20,6 +20,8 @@ export function useRestaurantHeatChecks() {
     }
   }, []);
   useEffect(() => { void refresh(); }, [refresh]);
-  const byPlaceId = useMemo(() => new Map<string, RestaurantHeatCheck>(page.items.map((signal) => [signal.placeId, signal])), [page.items]);
-  return { byPlaceId, loading, source: page.source, refresh };
+  const activeSignals = useMemo(() => page.items.filter((signal) => Number.isFinite(Date.parse(signal.expiresAt)) && Date.parse(signal.expiresAt) > Date.now()), [page.items]);
+  const byPlaceId = useMemo(() => new Map<string, RestaurantHeatCheck>(activeSignals.map((signal) => [signal.placeId, signal])), [activeSignals]);
+  const activeFirePlaceIds = useMemo(() => new Set(activeSignals.filter((signal) => signal.kind === "fire").map((signal) => signal.placeId)), [activeSignals]);
+  return { byPlaceId, activeFirePlaceIds, loading, source: page.source, refresh };
 }
