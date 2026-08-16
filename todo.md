@@ -124,3 +124,10 @@
 - [x] Add an in-app notification-center route with unread feedback and direct request management actions.
 - [x] Add local preview persistence and a server notification-event repository contract.
 - [x] Validate notification navigation and document secure delivery, read receipts, and revocation requirements.
+
+# Inline Notification Actions
+
+- [x] Define which follow-request notifications remain actionable and how stale events resolve.
+- [x] Add Accept and Deny controls to actionable incoming follow-request alerts.
+- [x] Connect local preview actions to request-state and read-state updates with a server transition contract.
+- [x] Validate inline action feedback and document idempotency, revocation, and failure recovery requirements.

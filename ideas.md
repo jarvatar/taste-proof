@@ -205,3 +205,11 @@ The in-app notification center is an account-owned event ledger, not an engageme
 ### Notification Composition
 
 Notifications are presented as compact, time-stamped field slips. An unread dot denotes an unread event, while opening the request manager or the related profile action marks it read only after the server confirms the read receipt. Notification copy makes the privacy result explicit: “follow request received” or “your request was approved.” Device push delivery is optional and must mirror the same server-authorized event record, not create a separate truth source.
+
+### Inline Request-Action Rule
+
+Only an unread or read **incoming follow request** event with a matching pending request can show inline **Accept** and **Deny** controls. Approval moves the relationship to approved and marks the event resolved. Denial removes the pending request without revealing private activity. An event becomes non-actionable the moment the request is approved, denied, cancelled, removed, or blocked elsewhere. The interface must say when a request is no longer available rather than attempting a second decision.
+
+### Action Feedback
+
+Accept and Deny sit inside the event slip as deliberate, compact actions. The native preview shows a resolved confirmation only after its local state transition completes. Production must make the notification read-state update and follow-request transition one idempotent, server-authorized operation so an offline retry, stale screen, or second device cannot accidentally grant visibility twice.

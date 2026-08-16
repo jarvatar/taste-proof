@@ -63,6 +63,8 @@ The notification center accepts two server-issued event kinds: a new incoming fo
 
 In production, the authenticated notification endpoint must return only the current account’s events, ordered by stable server time and paginated by cursor. Read receipts must be idempotent and must not expose the event payload to another account. If a relationship is declined, removed, or blocked before delivery, the server must suppress or revise any actionable notification that would expose private relationship details. Optional device push notifications should carry only an event pointer, then fetch the same authorized in-app event after the app opens.
 
+An incoming follow-request event with a matching pending request exposes **Accept** and **Deny** directly inside the notification. The native preview moves the matching local request to approved or declined, marks the event read, and records a resolved state. If the request was handled on another device or revoked before the action, the event becomes non-actionable and explains that it is stale. Production must resolve the notification and request in one idempotent, authorized transaction, then re-evaluate the requester’s profile and activity access before returning the result.
+
 ## Server-authorized Friends feed
 
 The Friends tab is a dedicated activity ledger, not a client-composed social feed. Its preview adapter intentionally returns an empty page until an authenticated backend is connected. The production contract accepts a cursor and limit, then returns only server-authorized activities plus the next cursor. The server must derive the viewer from the access token, filter for accepted relationships, apply the actor’s audience setting at the experience level, exclude blocks in either direction, require an eligible verification and moderation state, and order the remaining entries by a stable server timestamp. The client never supplies an actor identity, visibility override, or follow relationship to broaden what it can read.
@@ -94,6 +96,7 @@ No experiences, reviews, ratings, or titles are seeded in the native app. The in
 | Personal ledger refresh | Pulling down reloads the signed-in account’s local activity and only shows that account’s attached photo thumbnails |
 | Friends feed | The preview shows a no-server empty state and never invents friends, follows, activity, ratings, reviews, or media |
 | Follow notifications | The notification center begins empty in preview, displays only server-issued request or approval events, and keeps unread state account-scoped |
+| Inline request action | Only a matching pending follow-request event can show Accept or Deny; resolved or stale events receive clear non-actionable feedback |
 
 ## Bootstrap validation completed
 
