@@ -89,3 +89,17 @@
 - [x] Add an account-scoped recent activity feed that remains empty until the user creates an entry.
 - [x] Add clear navigation from a recent experience into its full historical place record.
 - [x] Validate the current-versus-historical hierarchy and document the production feed boundary.
+
+# Native Recent Feed Enrichment
+
+- [ ] Define account-scoped refresh behavior and the private thumbnail media boundary.
+- [ ] Add tactile pull-to-refresh feedback to the personalized dashboard feed.
+- [ ] Render local visit-photo thumbnails only when the signed-in user attached that photo.
+- [ ] Validate Android feed behavior and document image-sync requirements for production.
+
+# Native Profile Visibility and Social Model
+
+- [x] Define Private, Friends, and Public visibility rules with Private as the default.
+- [x] Add a profile-visibility control and clear audience explanation in the native account experience.
+- [x] Add local preview interfaces for follow state and friends-only activity visibility.
+- [x] Validate audience messaging and document server-side privacy enforcement, blocks, and follow approvals.

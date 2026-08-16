@@ -163,3 +163,21 @@ Tasteproof is a live **table-now record** as much as a place archive. The protec
 ### Current Versus Historical Composition
 
 The current layer is a short, tactile activity ledger that answers “what did I just experience?” The historical layer is accessed by tapping a recent card or a factual place record and answers “how has this place accumulated meaning over time?” Saffron marks the newest captured moment; deep ink and parchment carry the archival context. This makes recent experience feel alive without erasing prior records.
+
+### Personal Media and Refresh Rule
+
+Pulling down refreshes the signed-in person’s local activity ledger and gives a concise field-note confirmation rather than implying a public feed update. A thumbnail appears only when that person attached a photo to that exact visit. Media remains a personal proof fragment inside the recent card, while the place record continues to hold the distinct archival and factual layers. No stock food imagery, seeded photos, or other users’ activity is introduced to make an empty ledger look active.
+
+## Social Visibility Tiers
+
+### Privacy Rule
+
+Tasteproof defaults to **Private**. A person must opt into either Friends or Public before another person can see activity or follow the profile. The control always says who can see current experiences, and it must never imply that changing the local preview setting enforces social visibility without server authorization.
+
+### Tier Definitions
+
+**Private** means only the account holder can see activity, saved tables, and progress. **Friends** means approved mutual connections can see recent verified activities, while unapproved requests remain invisible. **Public** means anyone can view the profile and follow it, subject to the user’s future per-entry and blocking controls. Expert progress remains transparent proof, rather than a follower-ranking mechanism, at every visibility level.
+
+### Social Composition
+
+The profile presents the visibility choice as a compact stamped field setting, not a promotion control. Friends mode carries a clear “approval required” cue. Public mode carries a “followable by everyone” cue and an explicit reminder that the backend must enforce it. Activity composition remains recent-first, preserving Instagram’s sense of immediacy while Yelp and Foursquare-like place records retain the longer history.

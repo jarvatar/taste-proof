@@ -2,6 +2,9 @@ import * as SecureStore from "expo-secure-store";
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from "react";
 
 const SESSION_KEY = "tasteproof.native.preview-session.v1";
+const VISIBILITY_KEY_PREFIX = "tasteproof.native.profile-visibility.v1";
+
+export type ProfileVisibility = "private" | "friends" | "public";
 
 export type AuthUser = {
   id: string;
@@ -21,8 +24,10 @@ type AuthContextValue = {
   user: AuthUser | null;
   ready: boolean;
   isPreviewSession: boolean;
+  profileVisibility: ProfileVisibility;
   signIn: (details: Credentials) => Promise<void>;
   signUp: (details: SignUpDetails) => Promise<void>;
+  setProfileVisibility: (visibility: ProfileVisibility) => Promise<void>;
   signOut: () => Promise<void>;
 };
 
@@ -43,15 +48,24 @@ function createPreviewSession({ email, displayName }: { email: string; displayNa
   };
 }
 
+function visibilityKey(userId: string) { return `${VISIBILITY_KEY_PREFIX}.${userId}`; }
+function isProfileVisibility(value: string | null): value is ProfileVisibility { return value === "private" || value === "friends" || value === "public"; }
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
+  const [profileVisibility, setProfileVisibilityState] = useState<ProfileVisibility>("private");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     async function hydrate() {
       try {
         const raw = await SecureStore.getItemAsync(SESSION_KEY);
-        if (raw) setSession(JSON.parse(raw) as Session);
+        if (raw) {
+          const next = JSON.parse(raw) as Session;
+          const storedVisibility = await SecureStore.getItemAsync(visibilityKey(next.user.id));
+          setSession(next);
+          setProfileVisibilityState(isProfileVisibility(storedVisibility) ? storedVisibility : "private");
+        }
       } finally {
         setReady(true);
       }
@@ -63,12 +77,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user: session?.user ?? null,
     ready,
     isPreviewSession: Boolean(session),
+    profileVisibility,
     async signIn(details) {
       validateCredentials(details);
       // Replace this boundary with a real identity-provider token exchange. Passwords are never persisted locally.
       const next = createPreviewSession({ email: details.email, displayName: "" });
+      const storedVisibility = await SecureStore.getItemAsync(visibilityKey(next.user.id));
       await SecureStore.setItemAsync(SESSION_KEY, JSON.stringify(next));
       setSession(next);
+      setProfileVisibilityState(isProfileVisibility(storedVisibility) ? storedVisibility : "private");
     },
     async signUp(details) {
       validateCredentials(details);
@@ -76,13 +93,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Replace this boundary with a server-side account creation request and verified session response.
       const next = createPreviewSession(details);
       await SecureStore.setItemAsync(SESSION_KEY, JSON.stringify(next));
+      await SecureStore.setItemAsync(visibilityKey(next.user.id), "private");
       setSession(next);
+      setProfileVisibilityState("private");
+    },
+    async setProfileVisibility(visibility) {
+      if (!session) throw new Error("Sign in before changing profile visibility.");
+      await SecureStore.setItemAsync(visibilityKey(session.user.id), visibility);
+      setProfileVisibilityState(visibility);
     },
     async signOut() {
       await SecureStore.deleteItemAsync(SESSION_KEY);
       setSession(null);
+      setProfileVisibilityState("private");
     }
-  }), [ready, session]);
+  }), [profileVisibility, ready, session]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

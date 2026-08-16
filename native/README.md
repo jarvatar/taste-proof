@@ -24,6 +24,7 @@ pnpm android
 | `app/place/[id].tsx` | Source-linked place record and personal-history boundary |
 | `app/visit/new.tsx` | Location capture, scoring, Kudos, photo selection, and Pizza Expert trigger |
 | `contexts/AuthContext.tsx` | Encrypted local preview session and the identity-provider integration boundary |
+| `app/(tabs)/profile.tsx` | Account profile, expert paths, and the local Private, Friends, and Public audience selector |
 | `contexts/TasteproofContext.tsx` | Local AsyncStorage state for visits and saved places |
 | `data/places.ts` | Factual source-linked Mission pilot records, with no reviews or ratings |
 | `services/location.ts` | Foreground location capture only. It does not claim server validation. |
@@ -36,6 +37,12 @@ The first launch is gated by a login or signup screen. This bootstrap creates an
 In production, replace the preview boundary in `contexts/AuthContext.tsx` with a server-backed OIDC or passwordless identity provider, use PKCE for any browser-based handoff, and exchange credentials only with the provider or your trusted API. The server must map every experience to a verified `account_id`, derive every title after visit validation and moderation, and return authoritative progress to the device. No client-side count can secure an expert title.
 
 The dashboard is intentionally **recent-experience first**. Its short activity ledger contains only the signed-in person’s newest verified experiences, never seeded content or a public rating feed. Each entry opens the sourced place record, where factual venue history and the user’s longer personal visit sequence remain separate. Production should retrieve the account’s recent experiences through a paginated authenticated endpoint and fetch place history independently.
+
+## Profile visibility and following model
+
+The native profile defaults to **Private**. Private keeps activity, saved tables, and expert paths owner-only. Friends is intended for approved mutual connections, who can see recent verified activities after the relationship is accepted. Public is intended to make a profile discoverable and followable by everyone. The present selector is an encrypted, account-scoped preview preference, not a server-enforced social audience.
+
+For production, visibility must be evaluated on every profile, activity, and follow query at the API layer. Store directed follow requests separately from accepted friend relationships, provide approval and removal controls, implement blocks before social discovery, and never return a private activity before the server evaluates the viewer relationship. Follow counts, public activity, friend identities, and requests are deliberately not simulated in the bootstrap.
 
 A captured location is stored only as a local interaction condition and all saved entries are labelled as pending server validation. A production app must send a signed capture payload to a server, validate the location against a permitted place dataset, upload photos directly to object storage, moderate review content, and have the server issue all Taste Maker and Pizza Expert progress events. Add account recovery, verified email or passkey enrollment, token refresh and revocation, rate limits, deletion/export controls, and cross-device sync before inviting external testers.
 
@@ -56,6 +63,8 @@ No experiences, reviews, ratings, or titles are seeded in the native app. The in
 | Sign out | The encrypted preview session clears and protected routes return to Login |
 | Post-login | Login and signup route to the personalized field briefing before the tab navigator |
 | Recent activity | The dashboard stays empty until the signed-in account creates visits, then shows only its newest personal entries |
+| Privacy default | A new local account begins in Private and shows owner-only guidance |
+| Audience setting | Private, Friends, and Public selections persist per preview account and explain their intended audience |
 
 ## Bootstrap validation completed
 
