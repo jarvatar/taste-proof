@@ -238,3 +238,10 @@
 - [x] Add visible Fire now and Ice now controls to browser discovery alongside Cocktails and cuisine filters.
 - [x] Add explanatory no-signal states without creating review, rating, popularity, or trend claims.
 - [x] Verify browser default and no-signal trend states, then document the server aggregation boundary.
+
+# Developer-Only Heat Check Sandbox
+
+- [x] Define synthetic Fire and Ice visual states that are not attached to any real restaurant, review, rating, or reputation claim.
+- [x] Add an explicitly labelled developer-only sandbox control to preview active Fire and Ice filter behavior.
+- [x] Keep synthetic signals outside the Mission pilot list, source-linked place records, maps, saved items, and personal histories.
+- [x] Verify the sandbox boundary and document the production server endpoint replacement path.
