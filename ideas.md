@@ -181,3 +181,11 @@ Tasteproof defaults to **Private**. A person must opt into either Friends or Pub
 ### Social Composition
 
 The profile presents the visibility choice as a compact stamped field setting, not a promotion control. Friends mode carries a clear “approval required” cue. Public mode carries a “followable by everyone” cue and an explicit reminder that the backend must enforce it. Activity composition remains recent-first, preserving Instagram’s sense of immediacy while Yelp and Foursquare-like place records retain the longer history.
+
+### Authorized Friends Feed
+
+The Friends feed is a separate **shared field ledger**, never a generated popularity stream. It can contain only recent, server-authorized, verified experiences from approved connections who permit the current viewer to see them. The native bootstrap begins with a truthful empty state until the server returns an authorized page. It must not invent friends, follower counts, restaurants, photos, ratings, or reviews to make the social layer look active.
+
+### Shared Activity Treatment
+
+Friends activity leads with the person, the place, and the recent verified moment. Any photo thumbnail is a user-provided proof fragment attached to that exact authorized entry. A pull gesture refreshes the personal ledger from account-scoped local storage and, in the future, refreshes the Friends ledger from an authorization-filtered server cursor. Place history remains a separate, factual archive reached from any activity card.

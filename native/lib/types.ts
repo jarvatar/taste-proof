@@ -6,3 +6,6 @@ export type VisitVerification = "location-captured" | "pending-server-validation
 export type Experience = { id: string; placeId: string; placeName: string; cuisinePath: CuisinePath; createdAt: string; overall: number; kudos: Record<KudoKey, number>; dish: string; review?: string; photoUri?: string; isPizzaDish: boolean; verification: VisitVerification };
 export type NewExperience = Omit<Experience, "id" | "createdAt">;
 export type Celebration = { count: number; earned: boolean };
+export type FriendActivityActor = { id: string; displayName: string; handle?: string; avatarUri?: string };
+export type AuthorizedFriendActivity = { id: string; actor: FriendActivityActor; placeId: string; placeName: string; cuisinePath: CuisinePath; createdAt: string; dish?: string; photoUri?: string; verification: VisitVerification; audience: "friends" | "public" };
+export type AuthorizedFriendActivityPage = { items: AuthorizedFriendActivity[]; nextCursor: string | null; source: "server-authorized" | "preview-no-server" };

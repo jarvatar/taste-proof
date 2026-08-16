@@ -18,17 +18,19 @@ pnpm android
 
 | Path | Role |
 | --- | --- |
-| `app/(tabs)/` | Discover, Places, My Visits, and Profile tabs |
+| `app/(tabs)/` | Discover, Places, Friends, My Visits, and Profile tabs |
 | `app/(auth)/` | Login and signup screens for the protected mobile journey |
 | `app/welcome.tsx` | Personalized post-login field briefing with current expert routes and account-scoped recent activity |
 | `app/place/[id].tsx` | Source-linked place record and personal-history boundary |
 | `app/visit/new.tsx` | Location capture, scoring, Kudos, photo selection, and Pizza Expert trigger |
 | `contexts/AuthContext.tsx` | Encrypted local preview session and the identity-provider integration boundary |
 | `app/(tabs)/profile.tsx` | Account profile, expert paths, and the local Private, Friends, and Public audience selector |
+| `app/(tabs)/friends.tsx` | Friends activity ledger with truthful loading and no-server empty states |
 | `contexts/TasteproofContext.tsx` | Local AsyncStorage state for visits and saved places |
 | `data/places.ts` | Factual source-linked Mission pilot records, with no reviews or ratings |
 | `services/location.ts` | Foreground location capture only. It does not claim server validation. |
 | `services/repository.ts` | Boundary for a future authenticated backend implementation |
+| `services/friendsFeed.ts` | Intentional empty preview adapter for server-authorized friend activity |
 
 ## Account flow and production boundary
 
@@ -38,11 +40,19 @@ In production, replace the preview boundary in `contexts/AuthContext.tsx` with a
 
 The dashboard is intentionally **recent-experience first**. Its short activity ledger contains only the signed-in person’s newest verified experiences, never seeded content or a public rating feed. Each entry opens the sourced place record, where factual venue history and the user’s longer personal visit sequence remain separate. Production should retrieve the account’s recent experiences through a paginated authenticated endpoint and fetch place history independently.
 
+Pulling down on the personal ledger reloads the signed-in account’s local persisted entries. If that person attached a photo to a visit, the ledger displays that exact local photo as a thumbnail. No stock imagery, seeded photos, or other account’s media appears in the personal feed. Production needs compressed upload, private object-storage paths, signed retrieval URLs, image moderation, deletion handling, and a server-issued media visibility decision before any thumbnail is shared.
+
 ## Profile visibility and following model
 
 The native profile defaults to **Private**. Private keeps activity, saved tables, and expert paths owner-only. Friends is intended for approved mutual connections, who can see recent verified activities after the relationship is accepted. Public is intended to make a profile discoverable and followable by everyone. The present selector is an encrypted, account-scoped preview preference, not a server-enforced social audience.
 
 For production, visibility must be evaluated on every profile, activity, and follow query at the API layer. Store directed follow requests separately from accepted friend relationships, provide approval and removal controls, implement blocks before social discovery, and never return a private activity before the server evaluates the viewer relationship. Follow counts, public activity, friend identities, and requests are deliberately not simulated in the bootstrap.
+
+## Server-authorized Friends feed
+
+The Friends tab is a dedicated activity ledger, not a client-composed social feed. Its preview adapter intentionally returns an empty page until an authenticated backend is connected. The production contract accepts a cursor and limit, then returns only server-authorized activities plus the next cursor. The server must derive the viewer from the access token, filter for accepted relationships, apply the actor’s audience setting at the experience level, exclude blocks in either direction, require an eligible verification and moderation state, and order the remaining entries by a stable server timestamp. The client never supplies an actor identity, visibility override, or follow relationship to broaden what it can read.
+
+Every Friends feed photo must be delivered only when the associated experience and media object are authorized for that viewer. Keep report, hide, block, unfollow, relationship-revocation, age-appropriate content handling, and cursor invalidation behavior on the server before enabling a real social feed.
 
 A captured location is stored only as a local interaction condition and all saved entries are labelled as pending server validation. A production app must send a signed capture payload to a server, validate the location against a permitted place dataset, upload photos directly to object storage, moderate review content, and have the server issue all Taste Maker and Pizza Expert progress events. Add account recovery, verified email or passkey enrollment, token refresh and revocation, rate limits, deletion/export controls, and cross-device sync before inviting external testers.
 
@@ -65,6 +75,8 @@ No experiences, reviews, ratings, or titles are seeded in the native app. The in
 | Recent activity | The dashboard stays empty until the signed-in account creates visits, then shows only its newest personal entries |
 | Privacy default | A new local account begins in Private and shows owner-only guidance |
 | Audience setting | Private, Friends, and Public selections persist per preview account and explain their intended audience |
+| Personal ledger refresh | Pulling down reloads the signed-in account’s local activity and only shows that account’s attached photo thumbnails |
+| Friends feed | The preview shows a no-server empty state and never invents friends, follows, activity, ratings, reviews, or media |
 
 ## Bootstrap validation completed
 

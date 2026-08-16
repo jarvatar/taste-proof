@@ -92,10 +92,10 @@
 
 # Native Recent Feed Enrichment
 
-- [ ] Define account-scoped refresh behavior and the private thumbnail media boundary.
-- [ ] Add tactile pull-to-refresh feedback to the personalized dashboard feed.
-- [ ] Render local visit-photo thumbnails only when the signed-in user attached that photo.
-- [ ] Validate Android feed behavior and document image-sync requirements for production.
+- [x] Define account-scoped refresh behavior and the private thumbnail media boundary.
+- [x] Add tactile pull-to-refresh feedback to the personalized dashboard feed.
+- [x] Render local visit-photo thumbnails only when the signed-in user attached that photo.
+- [x] Validate Android feed behavior and document image-sync requirements for production.
 
 # Native Profile Visibility and Social Model
 
@@ -103,3 +103,10 @@
 - [x] Add a profile-visibility control and clear audience explanation in the native account experience.
 - [x] Add local preview interfaces for follow state and friends-only activity visibility.
 - [x] Validate audience messaging and document server-side privacy enforcement, blocks, and follow approvals.
+
+# Server-Authorized Friends Feed
+
+- [x] Define the approved-friend, audience, verification, and block eligibility rules for feed items.
+- [x] Add a native Friends feed tab with honest loading and empty states.
+- [x] Add the authenticated repository contract for cursor-paginated authorized activity.
+- [x] Validate feed navigation and document server-side authorization and moderation requirements.
