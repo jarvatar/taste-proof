@@ -189,3 +189,11 @@ The Friends feed is a separate **shared field ledger**, never a generated popula
 ### Shared Activity Treatment
 
 Friends activity leads with the person, the place, and the recent verified moment. Any photo thumbnail is a user-provided proof fragment attached to that exact authorized entry. A pull gesture refreshes the personal ledger from account-scoped local storage and, in the future, refreshes the Friends ledger from an authorization-filtered server cursor. Place history remains a separate, factual archive reached from any activity card.
+
+### Private Follow-Request Rule
+
+Private profiles collect incoming follow requests as an owner-only field queue. A request has a clear lifecycle: **pending**, **approved**, **declined**, **removed**, or **blocked**. Approval gives that specific person the narrowly defined visibility granted by the private profile. Decline reveals no activity. Removing an approved follower revokes future access immediately, while blocking prevents future discovery, requests, and activity delivery in both directions.
+
+### Request Manager Composition
+
+The request manager sits inside the profile’s privacy panel as a calm administrative ledger, not a gamified social inbox. No incoming people or request counts are fabricated in the initial preview. When server data exists, the owner sees one request at a time with clear Approve, Decline, Remove, and Block actions. Each action receives a short factual confirmation and the client waits for the server’s authorization result before changing what can be viewed.

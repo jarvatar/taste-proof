@@ -9,3 +9,5 @@ export type Celebration = { count: number; earned: boolean };
 export type FriendActivityActor = { id: string; displayName: string; handle?: string; avatarUri?: string };
 export type AuthorizedFriendActivity = { id: string; actor: FriendActivityActor; placeId: string; placeName: string; cuisinePath: CuisinePath; createdAt: string; dish?: string; photoUri?: string; verification: VisitVerification; audience: "friends" | "public" };
 export type AuthorizedFriendActivityPage = { items: AuthorizedFriendActivity[]; nextCursor: string | null; source: "server-authorized" | "preview-no-server" };
+export type FollowRequestStatus = "pending" | "approved" | "declined" | "removed" | "blocked";
+export type FollowRequest = { id: string; requester: FriendActivityActor; requestedAt: string; status: FollowRequestStatus };

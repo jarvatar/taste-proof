@@ -110,3 +110,10 @@
 - [x] Add a native Friends feed tab with honest loading and empty states.
 - [x] Add the authenticated repository contract for cursor-paginated authorized activity.
 - [x] Validate feed navigation and document server-side authorization and moderation requirements.
+
+# Private Profile Follow Requests
+
+- [x] Define pending, approved, declined, removed, and blocked request states for a private profile.
+- [x] Add a profile-based incoming request manager with approve and decline controls.
+- [x] Add account-scoped local preview persistence and a server follow-request repository contract.
+- [x] Validate approval feedback and document production authorization, revocation, and block enforcement.

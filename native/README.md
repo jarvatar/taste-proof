@@ -25,12 +25,14 @@ pnpm android
 | `app/visit/new.tsx` | Location capture, scoring, Kudos, photo selection, and Pizza Expert trigger |
 | `contexts/AuthContext.tsx` | Encrypted local preview session and the identity-provider integration boundary |
 | `app/(tabs)/profile.tsx` | Account profile, expert paths, and the local Private, Friends, and Public audience selector |
+| `components/FollowRequestManager.tsx` | Owner-only incoming request queue with preview approval, decline, remove, and block controls |
 | `app/(tabs)/friends.tsx` | Friends activity ledger with truthful loading and no-server empty states |
 | `contexts/TasteproofContext.tsx` | Local AsyncStorage state for visits and saved places |
 | `data/places.ts` | Factual source-linked Mission pilot records, with no reviews or ratings |
 | `services/location.ts` | Foreground location capture only. It does not claim server validation. |
 | `services/repository.ts` | Boundary for a future authenticated backend implementation |
 | `services/friendsFeed.ts` | Intentional empty preview adapter for server-authorized friend activity |
+| `contexts/FollowRequestsContext.tsx` | Account-scoped encrypted local preview state for incoming follow requests |
 
 ## Account flow and production boundary
 
@@ -47,6 +49,10 @@ Pulling down on the personal ledger reloads the signed-in account’s local pers
 The native profile defaults to **Private**. Private keeps activity, saved tables, and expert paths owner-only. Friends is intended for approved mutual connections, who can see recent verified activities after the relationship is accepted. Public is intended to make a profile discoverable and followable by everyone. The present selector is an encrypted, account-scoped preview preference, not a server-enforced social audience.
 
 For production, visibility must be evaluated on every profile, activity, and follow query at the API layer. Store directed follow requests separately from accepted friend relationships, provide approval and removal controls, implement blocks before social discovery, and never return a private activity before the server evaluates the viewer relationship. Follow counts, public activity, friend identities, and requests are deliberately not simulated in the bootstrap.
+
+For a **Private** profile, an incoming request moves through `pending`, `approved`, `declined`, `removed`, or `blocked`. Approval must be committed transactionally by the server before the requester can read a private profile or activity. Decline returns no content. Removing a follower revokes subsequent access immediately. Blocking prevents discovery, follow requests, and activity delivery in both directions. The app’s request manager is an account-scoped encrypted preview queue and begins empty, so it never invents people asking to follow a tester.
+
+Production should expose owner-authorized operations to list pending requests, approve or decline a request, remove an approved connection, and block a profile. The API must derive the owner from the token, verify that each request targets that owner, make status transitions idempotent, write an audit event, invalidate relevant authorized-feed cursors, and re-evaluate every subsequent profile or activity query after an approval, removal, or block.
 
 ## Server-authorized Friends feed
 
@@ -75,6 +81,7 @@ No experiences, reviews, ratings, or titles are seeded in the native app. The in
 | Recent activity | The dashboard stays empty until the signed-in account creates visits, then shows only its newest personal entries |
 | Privacy default | A new local account begins in Private and shows owner-only guidance |
 | Audience setting | Private, Friends, and Public selections persist per preview account and explain their intended audience |
+| Follow requests | The owner-only request manager begins empty in preview, retains per-account state, and explains approval, decline, removal, and block behavior |
 | Personal ledger refresh | Pulling down reloads the signed-in account’s local activity and only shows that account’s attached photo thumbnails |
 | Friends feed | The preview shows a no-server empty state and never invents friends, follows, activity, ratings, reviews, or media |
 
