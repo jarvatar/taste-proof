@@ -261,3 +261,17 @@
 - [x] Restyle browser secondary surfaces so legacy field-journal colors and reservation-like cues do not persist.
 - [x] Add clearly labelled, removable structural feed fixtures that contain no people, reviews, ratings, restaurant claims, or social activity.
 - [x] Validate browser and Android visual consistency, responsive behavior, and fixture isolation.
+
+# Private Circle Sharing
+
+- [ ] Define eligibility so only an account owner’s user-created dining experience can be shared from a restaurant card.
+- [ ] Add browser and native restaurant-card share actions that route to capture when no qualifying experience exists.
+- [ ] Persist an account-scoped private share state and render shared own moments in Circle without recipients or engagement claims.
+- [ ] Validate share, unshare, capture-first, and privacy-boundary behavior, then document the production feed authorization contract.
+
+# Conversational Circle Copy
+
+- [x] Replace system-facing feed empty states with warm, socially natural language.
+- [x] Rework private-draft and sharing prompts so the interface feels like a social app, not a reservation workflow.
+- [x] Keep technical privacy and authorization rules out of primary feed copy while retaining them in settings and handoff documentation.
+- [x] Verify browser and native Circle copy at desktop and mobile sizes.
