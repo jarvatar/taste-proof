@@ -104,6 +104,12 @@ The protected native welcome screen now leads with the signed-in person’s **Di
 
 A Dinner Draft stores only owner-scoped intent in AsyncStorage: one sourced place, an optional private note, and its local creation time. It is not a reservation, a booking request, an invitation, or an accepted event. The companion Dinner Circle tab remains empty until a server can authorize connections and media. Any production invitation service must derive the owner from the access token, validate every recipient relationship and block state, create idempotent invitation and RSVP transitions, emit only authorized recipient events, and revoke visibility on withdrawal, moderation, audience change, or block.
 
+## Warm Circle feed and layout fixtures
+
+The social-native palette uses cream, tomato, saffron, peach, terracotta, espresso, and warm cocoa tones. It intentionally avoids the former cool purple social treatment. The Dinner Circle tab is the feed surface, while sourced-place exploration and personal Taste Aura remain secondary actions.
+
+The empty Dinner Circle contains removable **Layout fixtures for testing only**. The moment, dinner, and taste cards test composition and warm hierarchy. They do not represent people, restaurants, reviews, ratings, invitations, attendees, or social activity and have no identifiers or persistence. Keep fixtures outside every authenticated feed, relationship, invitation, map, profile, and analytics query. Remove or feature-gate them before production.
+
 ## Restaurant Heat Check
 
 Restaurant discovery and factual place records now reserve a **Heat Check** for two server-issued visual treatments. A fire treatment signals a qualifying recent positive-review pattern, while an ice treatment signals a qualifying recent negative-review pattern. Neither is a permanent restaurant rating, popularity measure, nor user-authored claim. When no current server-issued signal exists, the card retains its factual place context and the place record clearly says that Heat Check is unavailable. The preview adapter always returns no signals, so it does not claim that any Mission pilot restaurant is hot, cold, improving, or declining.

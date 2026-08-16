@@ -1,5 +1,5 @@
 export const colors = {
-  paper: "#F7F1E6", paperBright: "#FFFDF8", paperDeep: "#E9DEC9", ink: "#1F2923", inkSoft: "#596258", line: "#D8CFBD", saffron: "#E87127", saffronDeep: "#C55316", celadon: "#B8CDBD", forest: "#315447", mint: "#DEEBDF", success: "#2F7A59", white: "#FFFFFF", coral: "#FB6F4D", coralSoft: "#FFF0EA", plum: "#342248", plumSoft: "#F4EDFA", lilac: "#A65BDA", cloud: "#FCF8FD"
+  paper: "#FFF4E7", paperBright: "#FFFDF9", paperDeep: "#F8DFC2", ink: "#3C241A", inkSoft: "#766154", line: "#EBCFAE", saffron: "#E97732", saffronDeep: "#B84927", celadon: "#F6C879", forest: "#6E3D28", mint: "#FFF0DE", success: "#8A5637", white: "#FFFFFF", coral: "#D95436", coralSoft: "#FFF0E7", plum: "#4A2A1E", plumSoft: "#FBE9DE", lilac: "#C47A27", cloud: "#FFF8F0"
 } as const;
 
 /** Friendly rounded mobile type system: Nunito display and UI styles with a system rounded fallback until font loading completes. */

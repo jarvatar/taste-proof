@@ -253,3 +253,11 @@
 - [x] Reframe native welcome, Friends, and profile surfaces around personal food moments, status, trusted visibility, and invitation drafts.
 - [x] Add private invitation-draft interactions without seeding friends, acceptance states, reviews, ratings, or activity.
 - [x] Validate browser and Android builds, visual hierarchy, social empty states, and data-provenance boundaries.
+
+# Warm Circle Feed Refresh
+
+- [x] Replace cool purple social surfaces with a coherent warm food palette across browser and native experiences.
+- [x] Make Circle the primary feed surface and move sourced-place exploration into a clearly secondary route.
+- [x] Restyle browser secondary surfaces so legacy field-journal colors and reservation-like cues do not persist.
+- [x] Add clearly labelled, removable structural feed fixtures that contain no people, reviews, ratings, restaurant claims, or social activity.
+- [x] Validate browser and Android visual consistency, responsive behavior, and fixture isolation.
