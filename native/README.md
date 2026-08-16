@@ -110,6 +110,8 @@ The native Circle composer opens from Dinner Circle or a restaurant-card share h
 
 Circle posts live in account-scoped AsyncStorage and render only to the owner in the preview. They have no comments, likes, audience expansion, recipients, engagement counters, or public delivery. Production must derive the owner from the access token, verify that the experience and selected media belong to that owner, validate the requested audience against current account and per-experience visibility rules, moderate the caption and media, create a stable post record, and issue viewer-authorized feed objects and short-lived media URLs. Removing a post, deleting the source experience, changing audience, a moderation decision, or a block must revoke delivery promptly.
 
+The Circle composer now has two **preview-only** controls. A person can choose a library photo to inspect its presentation before posting, and can tap Private, Friends, or Public to inspect the audience treatment. Neither choice changes the stored preview post. The chosen photo is not uploaded, attached, or retained by the composer, and every local post continues to be stored as owner-private. Production must stage the selected media in owner-scoped object storage, scan and moderate it, bind it to the authenticated post only after approval, and enforce the audience server-side for every feed and media request.
+
 ## Warm Circle feed and layout fixtures
 
 The social-native palette uses cream, tomato, saffron, peach, terracotta, espresso, and warm cocoa tones. It intentionally avoids the former cool purple social treatment. The Dinner Circle tab is the feed surface, while sourced-place exploration and personal Taste Aura remain secondary actions.

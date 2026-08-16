@@ -282,3 +282,10 @@
 - [x] Add warm browser and native composer sheets with private-by-default audience language and editable personal caption text.
 - [x] Persist account-scoped Circle posts and render them as own-moment cards without likes, comments, recipients, or engagement counts.
 - [x] Validate compose, discard, post, and privacy behavior, then document authenticated publishing and moderation requirements.
+
+# Circle Composer Preview Controls
+
+- [x] Define a user-selected image preview that remains separate from user-created experience media until production upload approval.
+- [x] Add browser and native audience-preview selectors for Private, Friends, and Public with an explicit non-publishing prototype notice.
+- [x] Persist preview choice only as local composer state while storing all preview posts owner-private.
+- [x] Validate image, removal, audience, and publish preview states, then document production upload and visibility enforcement requirements.
