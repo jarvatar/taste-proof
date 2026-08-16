@@ -196,3 +196,10 @@
 - [x] Add an accessible menu search field, clear action, result count, and no-match state to native place records.
 - [x] Preserve menu provenance, source links, and editable dish handoff for filtered results.
 - [x] Validate matching and empty states, then document the sample-only search limitation.
+
+# Menu Guidance Signals
+
+- [x] Define account-scoped recent-search retention and server-authorized popular-dish eligibility boundaries.
+- [x] Add personal recent-search chips and a truthful empty state for popular dishes within native menu samples.
+- [x] Add local recent-search persistence plus a typed popular-dish repository contract and empty preview adapter.
+- [x] Validate guidance surfaces and document aggregation, rating, privacy, moderation, and revocation requirements.

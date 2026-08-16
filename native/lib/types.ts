@@ -30,3 +30,6 @@ export type RestaurantHeatCheck = { placeId: string; kind: RestaurantHeatCheckKi
 export type RestaurantHeatCheckPage = { items: RestaurantHeatCheck[]; source: "server-authorized" | "preview-no-server"; calculatedAt?: string };
 export type OfficialMenuOption = { label: string; category: string; description?: string };
 export type OfficialMenuSample = { placeId: string; sourceName: string; sourceUrl: string; retrievedOn: string; notice: string; items: OfficialMenuOption[] };
+export type MenuSearchRecord = { id: string; placeId: string; query: string; searchedAt: string };
+export type AuthorizedPopularDish = { menuItemId: string; placeId: string; label: string; category?: string; windowStart: string; windowEnd: string; calculatedAt: string; expiresAt: string };
+export type AuthorizedPopularDishPage = { items: AuthorizedPopularDish[]; source: "server-authorized" | "preview-no-server"; calculatedAt?: string };

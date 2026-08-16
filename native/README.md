@@ -118,6 +118,12 @@ For production, retain canonical menu records with the venue identifier, item la
 
 Each Official menu sample includes an in-section search field. It performs a local, case-insensitive and accent-insensitive substring match against the displayed dish label and category only. The field supplies a result count, an accessible clear action, and an explicit no-match state. It does not query an external ordering service, search hidden menu data, infer substitutions, correct misspellings, or expand the dated sample into a complete current menu.
 
+## Menu guidance signals
+
+The menu sample separates two guidance paths. **Your recent searches** is an account-scoped preview history of only the signed-in person’s submitted menu queries. It is persisted locally, deduplicates the same restaurant query, retains a bounded history, and appears only in that person’s view of the same place. It is neither a popularity ranking nor a social signal.
+
+**Popular dishes** remains server-authorized. The preview adapter returns an honest empty state and never creates highly rated dishes, crowdsourced rankings, review counts, or other-user search activity. In production, the endpoint must derive the viewer from the token, return only current unexpired dish records that map to approved official menu items, and calculate eligibility from verified, moderated, deduplicated reviews under a documented window and minimum-confidence policy. The response should carry a canonical menu-item identifier, display label, timestamps, and expiration, not reviewer identities, free-text reviews, or client-selected scores. It must recalculate and revoke a dish when its menu mapping, review eligibility, moderation, privacy, or aggregation status changes.
+
 A captured location is stored only as a local interaction condition and all saved entries are labelled as pending server validation. A production app must send a signed capture payload to a server, validate the location against a permitted place dataset, upload photos directly to object storage, moderate review content, and have the server issue all Taste Maker and Pizza Expert progress events. Add account recovery, verified email or passkey enrollment, token refresh and revocation, rate limits, deletion/export controls, and cross-device sync before inviting external testers.
 
 ## Cuisine and dish field paths
