@@ -275,3 +275,10 @@
 - [x] Rework private-draft and sharing prompts so the interface feels like a social app, not a reservation workflow.
 - [x] Keep technical privacy and authorization rules out of primary feed copy while retaining them in settings and handoff documentation.
 - [x] Verify browser and native Circle copy at desktop and mobile sizes.
+
+# Circle Post Composer
+
+- [x] Define post eligibility so only user-created dining experiences and user-selected media may enter the local Circle feed.
+- [x] Add warm browser and native composer sheets with private-by-default audience language and editable personal caption text.
+- [x] Persist account-scoped Circle posts and render them as own-moment cards without likes, comments, recipients, or engagement counts.
+- [x] Validate compose, discard, post, and privacy behavior, then document authenticated publishing and moderation requirements.

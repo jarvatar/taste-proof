@@ -104,6 +104,12 @@ The protected native welcome screen now leads with the signed-in person’s **Di
 
 A Dinner Draft stores only owner-scoped intent in AsyncStorage: one sourced place, an optional private note, and its local creation time. It is not a reservation, a booking request, an invitation, or an accepted event. The companion Dinner Circle tab remains empty until a server can authorize connections and media. Any production invitation service must derive the owner from the access token, validate every recipient relationship and block state, create idempotent invitation and RSVP transitions, emit only authorized recipient events, and revoke visibility on withdrawal, moderation, audience change, or block.
 
+## Circle post composer
+
+The native Circle composer opens from Dinner Circle or a restaurant-card share handoff. It lists only the signed-in account’s already-created dining experiences, never a nearby person’s visit, a seeded food moment, a restaurant-produced post, or a generated image. The person selects one eligible experience, writes an optional short caption, and saves a private local Circle post. A post can be removed from Circle without deleting the source experience.
+
+Circle posts live in account-scoped AsyncStorage and render only to the owner in the preview. They have no comments, likes, audience expansion, recipients, engagement counters, or public delivery. Production must derive the owner from the access token, verify that the experience and selected media belong to that owner, validate the requested audience against current account and per-experience visibility rules, moderate the caption and media, create a stable post record, and issue viewer-authorized feed objects and short-lived media URLs. Removing a post, deleting the source experience, changing audience, a moderation decision, or a block must revoke delivery promptly.
+
 ## Warm Circle feed and layout fixtures
 
 The social-native palette uses cream, tomato, saffron, peach, terracotta, espresso, and warm cocoa tones. It intentionally avoids the former cool purple social treatment. The Dinner Circle tab is the feed surface, while sourced-place exploration and personal Taste Aura remain secondary actions.

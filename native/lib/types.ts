@@ -9,6 +9,7 @@ export type VisitVerification = "location-captured" | "pending-server-validation
 export type Experience = { id: string; placeId: string; placeName: string; cuisinePath: CuisinePath; createdAt: string; overall: number; kudos: Record<KudoKey, number>; dish: string; dishPathId?: string; review?: string; photoUri?: string; isFoodHighlight?: boolean; foodHighlightAudience?: HighlightAudience; isPizzaDish: boolean; verification: VisitVerification };
 export type NewExperience = Omit<Experience, "id" | "createdAt">;
 export type DinnerDraft = { placeId: string; createdAt: string; note?: string };
+export type CirclePost = { id: string; experienceId: string; caption?: string; audience: "private"; createdAt: string };
 export type Celebration = { count: number; earned: boolean };
 export type FriendActivityActor = { id: string; displayName: string; handle?: string; avatarUri?: string };
 export type AuthorizedFriendActivity = { id: string; actor: FriendActivityActor; placeId: string; placeName: string; cuisinePath: CuisinePath; createdAt: string; dish?: string; photoUri?: string; verification: VisitVerification; audience: "friends" | "public" };
