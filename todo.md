@@ -59,3 +59,11 @@
 - [x] Add animated Pizza Expert progress feedback after a qualifying visit is saved.
 - [x] Add a compact celebration popup for progress and title completion.
 - [x] Validate the animation flow, reduced-motion behavior, and production handoff notes.
+
+# Expo React Native Bootstrap
+
+- [x] Define a standalone Expo project boundary and shared native domain model for Tasteproof.
+- [x] Scaffold Android-ready Expo Router configuration, themes, tabs, and navigation.
+- [x] Port the discover, place record, verified visit, Pizza Expert, and profile flows to native screens.
+- [x] Add local persistence interfaces, Android permissions, and production service boundaries.
+- [x] Document local Android setup and validate the native project structure.

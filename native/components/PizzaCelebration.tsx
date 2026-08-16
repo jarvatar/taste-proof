@@ -1,0 +1,17 @@
+import * as Haptics from "expo-haptics";
+import { useEffect, useRef } from "react";
+import { Animated, Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { colors, typography } from "@/constants/theme";
+import type { Celebration } from "@/lib/types";
+import { ProgressMeter } from "@/components/ProgressMeter";
+
+export function PizzaCelebration({ celebration, onDismiss }: { celebration: Celebration | null; onDismiss: () => void }) {
+  const opacity = useRef(new Animated.Value(0)).current; const translateY = useRef(new Animated.Value(16)).current;
+  useEffect(() => { if (!celebration) return; void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success); Animated.parallel([Animated.timing(opacity, { toValue: 1, duration: 220, useNativeDriver: true }), Animated.timing(translateY, { toValue: 0, duration: 260, useNativeDriver: true })]).start(); }, [celebration, opacity, translateY]);
+  if (!celebration) return null;
+  const headline = celebration.earned ? "Pizza Expert unlocked!" : "Pizza page stamped!";
+  const message = celebration.earned ? "Three verified pizza pages now make up your Pizza Expert record." : `That counts as your ${celebration.count} of 3 verified pizza entries.`;
+  return <Modal transparent visible animationType="none" onRequestClose={onDismiss}><View style={styles.backdrop}><Animated.View style={[styles.sheet, { opacity, transform: [{ translateY }] }]}><View style={styles.mark}>{celebration.earned ? <Ionicons name="trophy" size={31} color={colors.forest} /> : <Ionicons name="sparkles" size={31} color={colors.forest} />}</View><Text style={styles.eyebrow}>{celebration.earned ? "New Tasteproof title" : "Pizza Expert progress"}</Text><Text style={styles.headline}>{headline}</Text><Text style={styles.message}>{message}</Text><ProgressMeter count={celebration.count} total={3} celebratory /><Pressable onPress={onDismiss} style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}><Text style={styles.buttonText}>{celebration.earned ? "See your title" : "Keep collecting"}</Text><Ionicons name="arrow-forward" size={18} color={colors.white} /></Pressable></Animated.View></View></Modal>;
+}
+const styles = StyleSheet.create({ backdrop: { flex: 1, alignItems: "center", justifyContent: "center", padding: 24, backgroundColor: "rgba(25,31,27,0.48)" }, sheet: { width: "100%", maxWidth: 420, padding: 32, backgroundColor: colors.forest, borderTopWidth: 5, borderTopColor: colors.saffron, shadowColor: "#000", shadowOpacity: 0.3, shadowRadius: 24, elevation: 14 }, mark: { width: 72, height: 72, alignItems: "center", justifyContent: "center", alignSelf: "center", backgroundColor: "#FFD09A", borderColor: colors.saffron, borderWidth: 4, borderRadius: 36, transform: [{ rotate: "-8deg" }] }, eyebrow: { marginTop: 18, color: "#FFBE8C", fontSize: 11, fontWeight: "800", letterSpacing: 1, textAlign: "center", textTransform: "uppercase" }, headline: { marginTop: 8, color: colors.paperBright, fontFamily: typography.display, fontSize: 40, lineHeight: 43, textAlign: "center" }, message: { marginTop: 10, color: "#DCE7DD", fontSize: 14, lineHeight: 21, textAlign: "center" }, button: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, marginTop: 28, paddingVertical: 14, backgroundColor: colors.saffron, borderRadius: 7 }, buttonPressed: { opacity: 0.84, transform: [{ scale: 0.97 }] }, buttonText: { color: colors.white, fontWeight: "800" } });

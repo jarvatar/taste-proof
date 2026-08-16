@@ -50,7 +50,7 @@ The template’s supplied Google Maps component was evaluated but was not used. 
 
 ## Architecture for a production handoff
 
-The source attachment calls for an Expo app with a Cloudflare D1-first backend strategy. Keep all database access behind typed functions in `src/db/queries.ts`, retain the geospatial functions in a shared `src/lib/geo.ts`, and use server-side recalculation for every submitted visit. The actual browser prototype should remain separate from that mobile codebase, serving as a product and interaction reference.
+The source attachment calls for an Expo app with a Cloudflare D1-first backend strategy. The new standalone Expo bootstrap is in `native/`. It contains Android configuration, Expo Router screens, AsyncStorage-backed local state, foreground location permission capture, photo selection, the Pizza Expert journey, and a repository interface for the future API. It has passed TypeScript validation and an Expo Android bundle export in an isolated installation, but has not yet been run in an emulator or on a physical device. Keep all database access behind typed functions in `src/db/queries.ts`, retain the geospatial functions in a shared `src/lib/geo.ts`, and use server-side recalculation for every submitted visit. The browser prototype should remain separate from the native codebase, serving as a product and interaction reference.
 
 | Production concern | Recommended handoff boundary |
 | --- | --- |
@@ -74,6 +74,7 @@ The source attachment calls for an Expo app with a Cloudflare D1-first backend s
 | `client/src/pages/Home.tsx` | All prototype interaction state and screen composition |
 | `client/src/index.css` | Complete responsive visual system, map treatment, sheet behavior, and motion rules |
 | `client/src/components/TasteproofMark.tsx` | Reusable brand-mark component with the hosted image asset URL |
+| `native/` | Standalone Expo React Native Android bootstrap. Read `native/README.md` first. |
 | `research/multi_location_pilot_sources.md` | Source links and constraints for the real-place Mission pilot |
 | `HANDOFF.md` | Scope, test instructions, repeat-visit data model, limitations, and production boundaries |
 

@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Tasteproof",
+    "slug": "tasteproof-native",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "tasteproof",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.tasteproof.mobile",
+      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "READ_MEDIA_IMAGES"],
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-location", { "locationWhenInUsePermission": "Tasteproof uses your location while you are checking in at a restaurant." }],
+      ["expo-image-picker", { "photosPermission": "Tasteproof uses your selected photo only when you attach it to a visit." }]
+    ],
+    "experiments": { "typedRoutes": false }
+  }
+}

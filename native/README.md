@@ -1,0 +1,52 @@
+# Tasteproof Expo React Native Bootstrap
+
+This folder is a **standalone Expo Router application** intended to bootstrap the mobile Tasteproof product for Android. It does not replace the browser prototype in the parent directory. The native app preserves the core flows: sourced place records, separate personal visit pages, overall and Kudos capture, pizza-specific expertise progress, and a compact achievement celebration.
+
+## Run it locally
+
+Install Node 20 or later and Android Studio with an Android emulator. From this folder, run:
+
+```bash
+pnpm install
+npx expo install expo-location expo-image-picker expo-haptics
+pnpm android
+```
+
+`pnpm start` opens Expo DevTools. The app targets Android through `com.tasteproof.mobile` in `app.json`. Replace that package name before Play Store work because application identifiers are permanent once published.
+
+## Structure
+
+| Path | Role |
+| --- | --- |
+| `app/(tabs)/` | Discover, Places, My Visits, and Profile tabs |
+| `app/place/[id].tsx` | Source-linked place record and personal-history boundary |
+| `app/visit/new.tsx` | Location capture, scoring, Kudos, photo selection, and Pizza Expert trigger |
+| `contexts/TasteproofContext.tsx` | Local AsyncStorage state for visits and saved places |
+| `data/places.ts` | Factual source-linked Mission pilot records, with no reviews or ratings |
+| `services/location.ts` | Foreground location capture only. It does not claim server validation. |
+| `services/repository.ts` | Boundary for a future authenticated backend implementation |
+
+## Production boundary
+
+The current native scaffold is deliberately local-first. A captured location is stored only as a local interaction condition and all saved entries are labelled as pending server validation. A production app must send a signed capture payload to a server, validate the location against a permitted place dataset, upload photos directly to object storage, moderate review content, and have the server issue all Taste Maker and Pizza Expert progress events.
+
+No experiences, reviews, ratings, or titles are seeded in the native app. The included restaurant data is factual place context with official source links. Each tester creates their own local visit records.
+
+## Android validation checklist
+
+| Check | Expected outcome |
+| --- | --- |
+| First launch | Discover lists the six source-linked Mission records |
+| Foreground location request | Android presents a foreground permission request when the user taps Capture |
+| Image selection | Android presents media permission only after Add a photo is tapped |
+| Pizza visit | A named, marked Italian pizza entry advances the local Pizza Expert meter and opens a compact popup |
+| Standard visit | A non-pizza entry saves to My Visits without triggering Pizza Expert feedback |
+| Restart | Saved local visits and tables return from AsyncStorage |
+
+## Bootstrap validation completed
+
+The scaffold has passed `pnpm check` and an Expo Android bundle export in an isolated dependency installation. The included `pnpm-lock.yaml` records the validated dependency graph. No APK was produced, and no Android emulator, physical device, account flow, or live backend service has been exercised in this environment.
+
+## Handoff recommendation
+
+Create a new mobile repository from this folder before implementation work begins. Add a backend before Play internal testing or any real user pilot so visit validation, account controls, data deletion, moderation, and permission disclosures are ready from the first external test.
