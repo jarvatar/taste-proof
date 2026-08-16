@@ -138,3 +138,11 @@
 - [x] Add profile sections for accepted connections and followers with truthful empty states.
 - [x] Add account-scoped preview persistence and authenticated repository contracts for social lists.
 - [x] Validate profile list states and document server-side query authorization and revocation behavior.
+
+# Cuisine and Dish Expertise Paths
+
+- [x] Define cuisine and dish eligibility using source-supported menu context and verified user-created visits only.
+- [x] Research dish context for the Mission pilot without presenting unverified popularity claims.
+- [x] Add cuisine and dish path cards with transparent thresholds and zero-progress states.
+- [x] Add capture cues that connect a named dish to an eligible expertise path.
+- [x] Validate path progression and document server-side normalization, moderation, and title rules.

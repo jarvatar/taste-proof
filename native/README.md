@@ -22,7 +22,7 @@ pnpm android
 | `app/(auth)/` | Login and signup screens for the protected mobile journey |
 | `app/welcome.tsx` | Personalized post-login field briefing with current expert routes and account-scoped recent activity |
 | `app/place/[id].tsx` | Source-linked place record and personal-history boundary |
-| `app/visit/new.tsx` | Location capture, scoring, Kudos, photo selection, and Pizza Expert trigger |
+| `app/visit/new.tsx` | Location capture, scoring, Kudos, photo selection, and source-listed dish-path capture guidance |
 | `contexts/AuthContext.tsx` | Encrypted local preview session and the identity-provider integration boundary |
 | `app/(tabs)/profile.tsx` | Account profile, expert paths, and the local Private, Friends, and Public audience selector |
 | `components/FollowRequestManager.tsx` | Owner-only incoming request queue with preview approval, decline, remove, and block controls |
@@ -31,6 +31,8 @@ pnpm android
 | `app/notifications.tsx` | In-app notification center for account-owned follow request and approval events |
 | `contexts/TasteproofContext.tsx` | Local AsyncStorage state for visits and saved places |
 | `data/places.ts` | Factual source-linked Mission pilot records, with no reviews or ratings |
+| `data/expertise.ts` | Transparent cuisine and source-listed dish path definitions, thresholds, and capture eligibility |
+| `components/ExpertisePathLedger.tsx` | Account-scoped cuisine and dish route progress display in the Taste Dossier |
 | `services/location.ts` | Foreground location capture only. It does not claim server validation. |
 | `services/repository.ts` | Boundary for a future authenticated backend implementation |
 | `services/friendsFeed.ts` | Intentional empty preview adapter for server-authorized friend activity |
@@ -82,6 +84,14 @@ Every Friends feed photo must be delivered only when the associated experience a
 
 A captured location is stored only as a local interaction condition and all saved entries are labelled as pending server validation. A production app must send a signed capture payload to a server, validate the location against a permitted place dataset, upload photos directly to object storage, moderate review content, and have the server issue all Taste Maker and Pizza Expert progress events. Add account recovery, verified email or passkey enrollment, token refresh and revocation, rate limits, deletion/export controls, and cross-device sync before inviting external testers.
 
+## Cuisine and dish field paths
+
+The profile now presents two evidence-led route families. Cuisine paths for Italian, Mexican, Thai, and Nepalese require five verified personal visits in their respective cuisine. Source-listed dish paths for Pizza, Burrito, Pad Thai, and Momo require three verified personal visits with a named dish and the matching dish marker. The current marker choices come from sourced restaurant context, including [Pizzeria Delfina’s Mission page](https://www.pizzeriadelfina.com/location/mission-district/), [Papalote’s official site](https://papalote-sf.com/), [Lers Ros’s official site](https://lersros.com/), and [Base Camp’s official menu](https://basecampsf.com/menu/).
+
+“Source-listed” means that a named dish appears in official restaurant context. It does **not** mean that Tasteproof calls it popular, recommended, best, or most ordered. No path, count, rating, review, or title is seeded. The signed-in person advances a path only by creating a verified visit, naming the dish, and deliberately selecting the matching route.
+
+Production should store a canonical `dish_path_id` alongside the unmodified dish text, normalize approved aliases server-side, reject duplicate credit for the same experience, and award a title only after location validation and content moderation. Keep the restaurant source and retrieval date separate from personal visit data so changing a menu does not rewrite someone’s historical record.
+
 No experiences, reviews, ratings, or titles are seeded in the native app. The included restaurant data is factual place context with official source links. Each tester creates their own local visit records.
 
 ## Android validation checklist
@@ -107,6 +117,7 @@ No experiences, reviews, ratings, or titles are seeded in the native app. The in
 | Follow notifications | The notification center begins empty in preview, displays only server-issued request or approval events, and keeps unread state account-scoped |
 | Inline request action | Only a matching pending follow-request event can show Accept or Deny; resolved or stale events receive clear non-actionable feedback |
 | Connections and followers | Both profile ledgers remain empty until the authenticated server returns authorized relationship records; accepted connections and public followers are never conflated |
+| Cuisine and dish paths | Cuisine routes begin at 0/5; source-listed Pizza, Burrito, Pad Thai, and Momo routes begin at 0/3 and require a named marked dish on a verified personal visit |
 
 ## Bootstrap validation completed
 

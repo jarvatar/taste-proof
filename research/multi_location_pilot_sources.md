@@ -67,3 +67,13 @@ The browser preview verified the expanded Mission pilot now lists six source-lin
 The Italian filter was exercised in the browser and narrowed the catalogue to exactly those three records. The profile implementation exposes a zero-to-five Italian Taste Maker test route, which advances only when the tester saves their own verified Italian visits. No visit records, scores, or badge progress were pre-populated for this test path.
 
 The Pizza Expert route was browser-verified from JJ’s Taste Dossier. It presents a zero-to-three counter and a direct Pizzeria Delfina capture entry point. After the simulated table check, the Italian capture sheet exposes a pizza-dish marker whose feedback changes to state that a named dish is required before the visit can count. No test entry was saved during this validation.
+
+## Dish-path source context
+
+| Cuisine and dish path | Source-supported menu context | Source |
+| --- | --- | --- |
+| Nepalese Momo | Base Camp’s official menu has a dedicated **Momos** section with chicken, pork, and vegetable momo. The menu calls momo a national Nepalese dish, but Tasteproof must treat this as menu context only, not a measure of local popularity or user preference. | [Base Camp official menu](https://basecampsf.com/menu/) |
+| Mexican Burrito | Papalote’s official site describes its Mission District fare as including burritos, tacos, and quesadillas, and its 1999 anniversary content specifically refers to burritos. The app may use **Burrito Field Notes** as a named-dish route but must not call it popular without separate platform data. | [Papalote official site](https://papalote-sf.com/) |
+| Thai Pad Thai | Lers Ros’s official site shows **Pad Thai** in its gallery alongside other named dishes. The app may provide a Pad Thai route for a tester’s own verified, named-dish entries. It must not equate being shown on the official site with popularity on Tasteproof. | [Lers Ros official site](https://lersros.com/) |
+
+The expertise prototype may expose a **Momo Field Notes** route only when a tester selects or types a matching named dish on a verified Base Camp visit. It must not advance from category selection alone, and it must not claim that the dish is popular without separate platform-wide evidence.

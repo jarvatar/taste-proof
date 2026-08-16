@@ -221,3 +221,21 @@ The profile separates **Accepted connections** from **Followers**. Accepted conn
 ### List Composition
 
 Connection lists appear as compact, owner-facing field ledgers beneath privacy controls. Each future server-authorized row may show a person’s name, handle, relationship state, and a narrowly scoped management action. The empty state explains what will appear and which audience rule applies. Removing a connection or blocking a person must immediately remove them from these lists and re-evaluate their ability to view private profile activity.
+
+## Cuisine and Dish Field Paths
+
+### Path Taxonomy
+
+Tasteproof gives people two complementary ways to develop expertise. **Cuisine paths** record consistency across verified visits in a food tradition, such as Italian, Mexican, Thai, and Nepalese. **Dish field paths** record repeated, named observations of a specific dish type, such as Pizza, Burrito, Pad Thai, and Momo. Each path starts at zero and is owned by the signed-in person, never pre-filled from restaurant data or crowd behavior.
+
+### Source-Listed, Not Popularity-Claimed
+
+Dish routes are eligible only where the sourced pilot context supports the dish on an official menu or restaurant description. A source-listed dish is not labelled “popular,” “best,” or “recommended” unless a future platform policy provides valid, aggregate evidence. The prompt should say “document this dish” rather than “try the popular dish.”
+
+### Progress Rules
+
+Italian, Mexican, Thai, and Nepalese paths advance from distinct verified visits of their respective cuisine. Dish paths advance only when the person names a dish and deliberately marks the matching source-listed route on a verified visit. Cuisine routes use a five-visit threshold, while Pizza, Burrito, Pad Thai, and Momo routes use three named qualifying entries. The server must normalize dish aliases, prevent double credit, and award titles only after validation and moderation.
+
+### Capture and Presentation
+
+At an eligible place, the visit sheet surfaces a small **Field path** selector next to the named-dish field. Choosing a path explains the exact condition that will count. Profile routes remain compact ledgers, showing the field type, current count, threshold, and a factual next action. Saffron represents selected evidence and achieved checkpoints, while no path becomes a ranking or social-status score.
