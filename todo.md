@@ -67,3 +67,11 @@
 - [x] Port the discover, place record, verified visit, Pizza Expert, and profile flows to native screens.
 - [x] Add local persistence interfaces, Android permissions, and production service boundaries.
 - [x] Document local Android setup and validate the native project structure.
+
+# Native Authentication and Progress Ownership
+
+- [x] Define the account, session, and server-issued expert-progress boundaries.
+- [x] Add login, signup, and account-start screens to the Expo app.
+- [x] Protect Tasteproof tabs and route progress through the authenticated session.
+- [x] Add account and sign-out controls in the profile experience.
+- [x] Validate the local session flow and document the production identity-provider integration.

@@ -8,7 +8,7 @@ Install Node 20 or later and Android Studio with an Android emulator. From this 
 
 ```bash
 pnpm install
-npx expo install expo-location expo-image-picker expo-haptics
+npx expo install expo-location expo-image-picker expo-haptics expo-secure-store
 pnpm android
 ```
 
@@ -19,16 +19,22 @@ pnpm android
 | Path | Role |
 | --- | --- |
 | `app/(tabs)/` | Discover, Places, My Visits, and Profile tabs |
+| `app/(auth)/` | Login and signup screens for the protected mobile journey |
 | `app/place/[id].tsx` | Source-linked place record and personal-history boundary |
 | `app/visit/new.tsx` | Location capture, scoring, Kudos, photo selection, and Pizza Expert trigger |
+| `contexts/AuthContext.tsx` | Encrypted local preview session and the identity-provider integration boundary |
 | `contexts/TasteproofContext.tsx` | Local AsyncStorage state for visits and saved places |
 | `data/places.ts` | Factual source-linked Mission pilot records, with no reviews or ratings |
 | `services/location.ts` | Foreground location capture only. It does not claim server validation. |
 | `services/repository.ts` | Boundary for a future authenticated backend implementation |
 
-## Production boundary
+## Account flow and production boundary
 
-The current native scaffold is deliberately local-first. A captured location is stored only as a local interaction condition and all saved entries are labelled as pending server validation. A production app must send a signed capture payload to a server, validate the location against a permitted place dataset, upload photos directly to object storage, moderate review content, and have the server issue all Taste Maker and Pizza Expert progress events.
+The first launch is gated by a login or signup screen. This bootstrap creates an **encrypted local preview session** so the routes, account-scoped local storage, profile identity, and sign-out action can be tested without a backend. The app never saves the entered password. However, this is not production authentication and must not be presented as a secure real-user sign-in system.
+
+In production, replace the preview boundary in `contexts/AuthContext.tsx` with a server-backed OIDC or passwordless identity provider, use PKCE for any browser-based handoff, and exchange credentials only with the provider or your trusted API. The server must map every experience to a verified `account_id`, derive every title after visit validation and moderation, and return authoritative progress to the device. No client-side count can secure an expert title.
+
+A captured location is stored only as a local interaction condition and all saved entries are labelled as pending server validation. A production app must send a signed capture payload to a server, validate the location against a permitted place dataset, upload photos directly to object storage, moderate review content, and have the server issue all Taste Maker and Pizza Expert progress events. Add account recovery, verified email or passkey enrollment, token refresh and revocation, rate limits, deletion/export controls, and cross-device sync before inviting external testers.
 
 No experiences, reviews, ratings, or titles are seeded in the native app. The included restaurant data is factual place context with official source links. Each tester creates their own local visit records.
 
@@ -42,10 +48,13 @@ No experiences, reviews, ratings, or titles are seeded in the native app. The in
 | Pizza visit | A named, marked Italian pizza entry advances the local Pizza Expert meter and opens a compact popup |
 | Standard visit | A non-pizza entry saves to My Visits without triggering Pizza Expert feedback |
 | Restart | Saved local visits and tables return from AsyncStorage |
+| Signed out launch | The route gate sends the user to Login before protected tabs render |
+| Signup | A valid preview account opens the protected dossier and scopes local entries to its local account ID |
+| Sign out | The encrypted preview session clears and protected routes return to Login |
 
 ## Bootstrap validation completed
 
-The scaffold has passed `pnpm check` and an Expo Android bundle export in an isolated dependency installation. The included `pnpm-lock.yaml` records the validated dependency graph. No APK was produced, and no Android emulator, physical device, account flow, or live backend service has been exercised in this environment.
+The scaffold has passed `pnpm check` and an Expo Android bundle export in an isolated dependency installation. The included `pnpm-lock.yaml` records the validated dependency graph. No APK was produced, and no Android emulator, physical device, real identity-provider flow, or live backend service has been exercised in this environment.
 
 ## Handoff recommendation
 
