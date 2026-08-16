@@ -146,3 +146,11 @@
 - [x] Add cuisine and dish path cards with transparent thresholds and zero-progress states.
 - [x] Add capture cues that connect a named dish to an eligible expertise path.
 - [x] Validate path progression and document server-side normalization, moderation, and title rules.
+
+# Planning and Trusted Ranking Surfaces
+
+- [x] Define personal Save and Favorite actions, server-authorized user and restaurant leaderboards, and public top-visitor eligibility.
+- [x] Add account-scoped restaurant save and favorite controls with clear personal state.
+- [x] Add non-fabricated leaderboard and top-visitor empty states plus authorized repository contracts.
+- [x] Add personal sorting to restaurant discovery without claiming restaurant quality or popularity.
+- [x] Validate local planning actions and document aggregation, privacy, and anti-abuse requirements.

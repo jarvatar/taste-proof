@@ -1,0 +1,9 @@
+import { Ionicons } from "@expo/vector-icons";
+import { useEffect, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { colors } from "@/constants/theme";
+import type { LeaderboardPage, TopVisitor as TopVisitorType } from "@/lib/types";
+import { previewRankingsRepository } from "@/services/rankings";
+
+export function TopVisitors({ placeId }: { placeId: string }) { const [page, setPage] = useState<LeaderboardPage<TopVisitorType> | null>(null); useEffect(() => { void previewRankingsRepository.listTopVisitors(placeId).then(setPage); }, [placeId]); if (!page) return <View style={styles.loading}><Text style={styles.copy}>Checking the authorized visitor ledger…</Text></View>; return <View style={styles.box}>{page.items.length ? page.items.map((entry) => <View key={entry.profile.id} style={styles.row}><Text style={styles.rank}>#{entry.rank}</Text><Text style={styles.name}>{entry.profile.displayName}</Text><Text style={styles.count}>{entry.verifiedVisitCount} verified visits</Text></View>) : <><Ionicons name="people-outline" size={24} color={colors.saffronDeep} /><Text style={styles.title}>No public visitor ledger yet.</Text><Text style={styles.copy}>Only public, opt-in profiles with server-authorized verified visits can appear here. Tasteproof does not infer or create visitors in preview.</Text></>}</View>; }
+const styles = StyleSheet.create({ box: { alignItems: "flex-start", gap: 7, padding: 14, backgroundColor: "#D7E1D6" }, loading: { padding: 12, backgroundColor: colors.paperBright }, title: { color: colors.forest, fontWeight: "800" }, copy: { color: colors.inkSoft, fontSize: 11, lineHeight: 16 }, row: { flexDirection: "row", alignItems: "center", gap: 8, width: "100%" }, rank: { color: colors.saffronDeep, fontWeight: "800" }, name: { flex: 1, color: colors.ink, fontWeight: "800" }, count: { color: colors.inkSoft, fontSize: 10 } });

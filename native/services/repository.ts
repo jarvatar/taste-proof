@@ -1,10 +1,11 @@
-import type { AuthorizedFriendActivityPage, Experience, FollowRequest, InAppNotification, InAppNotificationPage, NewExperience, ProfileConnectionPage } from "@/lib/types";
+import type { AuthorizedFriendActivityPage, Experience, FollowRequest, InAppNotification, InAppNotificationPage, LeaderboardPage, NewExperience, ProfileConnectionPage, RestaurantLeaderboardEntry, TopVisitor, UserLeaderboardEntry } from "@/lib/types";
 
 /** Production boundary for the authenticated API that validates locations, expertise eligibility, social feeds, and account-owned notification events. */
 export interface TasteproofRepository {
   createExperience(input: NewExperience): Promise<Experience>;
   listExperiences(): Promise<Experience[]>;
   setSavedPlace(placeId: string, saved: boolean): Promise<void>;
+  setFavoritePlace(placeId: string, favorite: boolean): Promise<void>;
   listAuthorizedFriendActivity(input: { cursor?: string; limit?: number }): Promise<AuthorizedFriendActivityPage>;
   listIncomingFollowRequests(input: { cursor?: string; limit?: number }): Promise<{ items: FollowRequest[]; nextCursor: string | null }>;
   approveFollowRequest(requestId: string): Promise<FollowRequest>;
@@ -16,4 +17,7 @@ export interface TasteproofRepository {
   listInAppNotifications(input: { cursor?: string; limit?: number }): Promise<InAppNotificationPage>;
   markNotificationRead(notificationId: string): Promise<void>;
   resolveFollowRequestFromNotification(input: { notificationId: string; requestId: string; decision: "approved" | "declined" }): Promise<{ notification: InAppNotification; request: FollowRequest }>;
+  listUserLeaderboard(input: { cursor?: string; limit?: number; metric: "verified-visits" }): Promise<LeaderboardPage<UserLeaderboardEntry>>;
+  listRestaurantLeaderboard(input: { cursor?: string; limit?: number; metric: "verified-visits" }): Promise<LeaderboardPage<RestaurantLeaderboardEntry>>;
+  listTopVisitors(placeId: string, input: { cursor?: string; limit?: number }): Promise<LeaderboardPage<TopVisitor>>;
 }

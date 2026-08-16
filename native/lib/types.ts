@@ -17,3 +17,7 @@ export type InAppNotification = { id: string; kind: NotificationKind; actor: Fri
 export type InAppNotificationPage = { items: InAppNotification[]; nextCursor: string | null; source: "server-authorized" | "preview-no-server" };
 export type ProfileConnection = { profile: FriendActivityActor; connectedAt: string; relationship: "accepted_connection" | "follower" };
 export type ProfileConnectionPage = { items: ProfileConnection[]; nextCursor: string | null; source: "server-authorized" | "preview-no-server" };
+export type UserLeaderboardEntry = { rank: number; profile: FriendActivityActor; verifiedVisitCount: number; expertiseTitle?: string };
+export type RestaurantLeaderboardEntry = { rank: number; placeId: string; placeName: string; cuisinePath: CuisinePath; verifiedVisitCount: number };
+export type TopVisitor = { rank: number; profile: FriendActivityActor; verifiedVisitCount: number; expertiseTitle?: string };
+export type LeaderboardPage<T> = { items: T[]; nextCursor: string | null; source: "server-authorized" | "preview-no-server"; metric: string };

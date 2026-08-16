@@ -239,3 +239,21 @@ Italian, Mexican, Thai, and Nepalese paths advance from distinct verified visits
 ### Capture and Presentation
 
 At an eligible place, the visit sheet surfaces a small **Field path** selector next to the named-dish field. Choosing a path explains the exact condition that will count. Profile routes remain compact ledgers, showing the field type, current count, threshold, and a factual next action. Saffron represents selected evidence and achieved checkpoints, while no path becomes a ranking or social-status score.
+
+## Personal Planning and Trusted Ranking
+
+### Personal Signals
+
+**Save** is an intention to visit later. **Favorite** is a private, account-bound preference after a person has formed their own opinion. Both remain personal planning signals by default and never alter a restaurant’s public ranking. Places can be sorted by a person’s own saved status, favorite status, or personal visit count, alongside the neutral pilot order.
+
+### Trusted Leaderboards
+
+User and restaurant leaderboards are separate, server-authorized evidence surfaces. User boards may show public, opt-in Taste Maker activity only after the server verifies eligibility. Restaurant boards may show verified activity counts or other explicitly defined metrics, never a composite opinion score disguised as a leaderboard. Before the server responds, both surfaces state that no verified aggregate is available rather than showing sample ranks or scores.
+
+### Top Visitors
+
+Each restaurant record reserves a **Top verified visitors** ledger. It can display only profiles that have chosen Public visibility and opt in to this context. Visitor identity, rank, count, and title require server authorization, moderation, relationship and block filtering, and anti-spam limits. The empty state makes this restriction clear and must never fabricate diners.
+
+### Interaction Principles
+
+Save and Favorite actions respond with a compact state change, not a celebration. Sorting feels like rearranging a personal field notebook. Leaderboards remain visually restrained, with provenance labels and source conditions more prominent than rank. This preserves Tasteproof as an evidence-led journal rather than an engagement-maximizing score board.

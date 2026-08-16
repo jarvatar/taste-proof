@@ -29,8 +29,12 @@ pnpm android
 | `components/ProfileConnections.tsx` | Owner-facing accepted-connections and followers ledger with truthful empty states |
 | `app/(tabs)/friends.tsx` | Friends activity ledger with truthful loading and no-server empty states |
 | `app/notifications.tsx` | In-app notification center for account-owned follow request and approval events |
+| `app/leaderboards.tsx` | User and restaurant ranking surfaces backed only by server-authorized aggregates |
 | `contexts/TasteproofContext.tsx` | Local AsyncStorage state for visits and saved places |
 | `data/places.ts` | Factual source-linked Mission pilot records, with no reviews or ratings |
+| `data/expertise.ts` | Transparent cuisine and source-listed dish path definitions, thresholds, and capture eligibility |
+| `components/ExpertisePathLedger.tsx` | Account-scoped cuisine and dish route progress display in the Taste Dossier |
+| `components/TopVisitors.tsx` | Place-level visitor ledger with a truthful no-server state |
 | `data/expertise.ts` | Transparent cuisine and source-listed dish path definitions, thresholds, and capture eligibility |
 | `components/ExpertisePathLedger.tsx` | Account-scoped cuisine and dish route progress display in the Taste Dossier |
 | `services/location.ts` | Foreground location capture only. It does not claim server validation. |
@@ -40,6 +44,7 @@ pnpm android
 | `contexts/ConnectionsContext.tsx` | Account-scoped encrypted local preview state for follower-list refresh boundaries |
 | `services/connections.ts` | Intentional no-identity preview adapter for authorized connection and follower lists |
 | `services/notifications.ts` | Intentional no-event preview adapter for server-issued follow notifications |
+| `services/rankings.ts` | Intentional no-ranking preview adapter for user, restaurant, and top-visitor aggregates |
 | `contexts/NotificationsContext.tsx` | Account-scoped encrypted local read-state cache for in-app notifications |
 
 ## Account flow and production boundary
@@ -92,6 +97,24 @@ The profile now presents two evidence-led route families. Cuisine paths for Ital
 
 Production should store a canonical `dish_path_id` alongside the unmodified dish text, normalize approved aliases server-side, reject duplicate credit for the same experience, and award a title only after location validation and content moderation. Keep the restaurant source and retrieval date separate from personal visit data so changing a menu does not rewrite someone’s historical record.
 
+## Planning controls and trusted ranking
+
+Save and Favorite are separate private, account-scoped planning actions. Save represents an intention to visit later, while Favorite represents a personal preference. The Places ledger can sort by pilot order, saved places, favorites, or the signed-in person’s visit count. None of these private actions affect any other account, a restaurant’s position, or a public board.
+
+The Trusted Boards screen has distinct user and restaurant surfaces. It begins empty because it needs a server-issued aggregation. A production user leaderboard can include only Public, opt-in profiles and a declared metric such as verified-visit count. A restaurant board needs its own declared aggregate such as verified-visit count. Neither board may convert ratings, reviews, favorites, saves, or implied popularity into a hidden composite score.
+
+Restaurant records reserve a **Top verified visitors** area. It can show only Public, opt-in profiles that the server has authorized for the specific place context. Before an approved aggregate arrives, the screen explains why no visitor identity or rank is shown. The app never derives top visitors from the device’s local history.
+
+Production aggregation requires fixed metric definitions, stable ranking windows, unique verified experience rules, moderation and anti-fraud filters, public-profile consent, block filtering, and auditability. The server should prevent duplicate credit for the same visit, avoid exposing private location or activity details, and reissue affected rankings after account removal, block, moderation, or consent changes.
+
+## Cuisine and dish field paths
+
+The profile now presents two evidence-led route families. Cuisine paths for Italian, Mexican, Thai, and Nepalese require five verified personal visits in their respective cuisine. Source-listed dish paths for Pizza, Burrito, Pad Thai, and Momo require three verified personal visits with a named dish and the matching dish marker. The current marker choices come from sourced restaurant context, including [Pizzeria Delfina’s Mission page](https://www.pizzeriadelfina.com/location/mission-district/), [Papalote’s official site](https://papalote-sf.com/), [Lers Ros’s official site](https://lersros.com/), and [Base Camp’s official menu](https://basecampsf.com/menu/).
+
+“Source-listed” means that a named dish appears in official restaurant context. It does **not** mean that Tasteproof calls it popular, recommended, best, or most ordered. No path, count, rating, review, or title is seeded. The signed-in person advances a path only by creating a verified visit, naming the dish, and deliberately selecting the matching route.
+
+Production should store a canonical `dish_path_id` alongside the unmodified dish text, normalize approved aliases server-side, reject duplicate credit for the same experience, and award a title only after location validation and content moderation. Keep the restaurant source and retrieval date separate from personal visit data so changing a menu does not rewrite someone’s historical record.
+
 No experiences, reviews, ratings, or titles are seeded in the native app. The included restaurant data is factual place context with official source links. Each tester creates their own local visit records.
 
 ## Android validation checklist
@@ -118,6 +141,7 @@ No experiences, reviews, ratings, or titles are seeded in the native app. The in
 | Inline request action | Only a matching pending follow-request event can show Accept or Deny; resolved or stale events receive clear non-actionable feedback |
 | Connections and followers | Both profile ledgers remain empty until the authenticated server returns authorized relationship records; accepted connections and public followers are never conflated |
 | Cuisine and dish paths | Cuisine routes begin at 0/5; source-listed Pizza, Burrito, Pad Thai, and Momo routes begin at 0/3 and require a named marked dish on a verified personal visit |
+| Planning and rankings | Save, Favorite, and personal sort are account-scoped; leaderboards and top visitors begin empty until server-authorized aggregates are available |
 
 ## Bootstrap validation completed
 
