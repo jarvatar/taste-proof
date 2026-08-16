@@ -116,6 +116,8 @@ Selecting **Log this dish** carries the chosen label into the signed-in personâ€
 
 For production, retain canonical menu records with the venue identifier, item label, optional category, official source URL, retrieval timestamp, source version or hash, last verified date, and visibility state. Refresh through a server-owned process, keep a provenance audit trail, hide stale or failed-source results, and require review before material changes become public. Treat user-entered dish notes, uploaded photos, and reviews as separate user-generated records at all times.
 
+Each Official menu sample includes an in-section search field. It performs a local, case-insensitive and accent-insensitive substring match against the displayed dish label and category only. The field supplies a result count, an accessible clear action, and an explicit no-match state. It does not query an external ordering service, search hidden menu data, infer substitutions, correct misspellings, or expand the dated sample into a complete current menu.
+
 A captured location is stored only as a local interaction condition and all saved entries are labelled as pending server validation. A production app must send a signed capture payload to a server, validate the location against a permitted place dataset, upload photos directly to object storage, moderate review content, and have the server issue all Taste Maker and Pizza Expert progress events. Add account recovery, verified email or passkey enrollment, token refresh and revocation, rate limits, deletion/export controls, and cross-device sync before inviting external testers.
 
 ## Cuisine and dish field paths

@@ -189,3 +189,10 @@
 - [x] Define menu-item provenance, retrieval date, and availability boundaries without creating price or popularity claims.
 - [x] Add source-linked menu sections to native place records and a dish-selection handoff into visit capture.
 - [x] Validate each menu source and document production menu sync, refresh, and availability requirements.
+
+# Searchable Menu Samples
+
+- [x] Define local dish-name and category search behavior within each source-linked official menu sample.
+- [x] Add an accessible menu search field, clear action, result count, and no-match state to native place records.
+- [x] Preserve menu provenance, source links, and editable dish handoff for filtered results.
+- [x] Validate matching and empty states, then document the sample-only search limitation.

@@ -62,6 +62,8 @@ Native restaurant discovery includes a **Fire now** filter and **Fire first** so
 
 Every native place record now has a small **Official menu sample**. It carries a specific restaurant-owned source link, retrieval date, and current-menu caveat, then offers an editable handoff into the personal visit-capture dish field. The prototype includes no price, availability, dietary, allergen, or popularity claims, and user-created dish text remains separate from official menu data. Detailed research and source links are retained in `research/official_menu_sources.md`.
 
+Official menu samples now provide local search by visible dish label or category. Search normalizes casing and accents, supplies a result count and clear control, and produces a factual no-match state. It never queries an ordering provider or presents the short cited sample as a live complete menu.
+
 | Production concern | Recommended handoff boundary |
 | --- | --- |
 | Place lookup | Drizzle typed query functions over D1, with geohash lookup plus worker-side haversine filter |
@@ -80,6 +82,7 @@ Every native place record now has a small **Official menu sample**. It carries a
 | Restaurant Heat Check | Compute expiring fire or ice signals only from verified, moderated, deduplicated eligible experiences in a documented recent window with a server-defined confidence rule; never let the client select a signal; suppress raw counts and reviewer identities; and recalculate, revoke, audit, and support appeal whenever review eligibility changes |
 | Fire now discovery controls | Return only current non-expired fire signals from the Heat Check endpoint; intersect Fire now with the selected cuisine filter; preserve private planning and personal-history ordering; keep Fire first stable for non-fire places; and return an empty result rather than inferring a public restaurant signal client-side |
 | Official menu samples | Store first-party menu source URL, retrieval date, optional source hash, item label, category, and visibility state; present a dated non-exhaustive sample without price, availability, dietary, allergen, or popularity claims; refresh and review server-side; and keep user-entered dish notes strictly separate from canonical menu data |
+| Menu sample search | Search only visible current client-side sample labels and categories using case and accent normalization; provide clear and no-match states; do not query hidden, stale, or third-party ordering data; and continue to present the source link and retrieval date with every filtered result set |
 | Private follow approvals | Expose owner-scoped pending requests, approve or decline transactionally, revoke visibility on removal, enforce two-way blocks, audit each transition, and re-evaluate every profile and activity query after a relationship change |
 | In-app follow notifications | Issue immutable account-owned request and approval events, list and mark them read through authenticated endpoints, suppress invalidated relationship events, and use a secure event pointer rather than private content for optional push delivery |
 | Inline follow decisions | Resolve a notification and its matching pending request atomically and idempotently, return a stale state if it was handled elsewhere, then re-authorize profile and activity access after an approval or denial |
