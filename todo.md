@@ -168,3 +168,10 @@
 - [x] Add an account-scoped highlight control to eligible photo-attached visits.
 - [x] Add a food-photo feed with truthful empty, personal, Friends, and Public states.
 - [x] Add authorized image-feed repository contracts and document moderation, signed URLs, and revocation behavior.
+
+# Restaurant Heat Check
+
+- [x] Define a verified recent-review aggregation window, confidence thresholds, and no-signal state for fire and ice treatments.
+- [x] Add fire and ice Heat Check display states to restaurant discovery and place record surfaces without seeded restaurant claims.
+- [x] Add an authenticated restaurant-signal repository contract and an intentionally empty preview adapter.
+- [x] Validate Heat Check visuals and document server-side aggregation, privacy, moderation, and recalculation requirements.
