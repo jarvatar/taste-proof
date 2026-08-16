@@ -225,3 +225,9 @@
 - [x] Add a compact accessible Cocktails filter to native restaurant discovery with a truthful no-result state.
 - [x] Preserve the cocktail source link and current-menu caveat on every matching place record.
 - [x] Validate enabled, combined-filter, and reset states, then document the alcohol-service boundary.
+
+# Browser Prototype Synchronization
+
+- [x] Locate the browser discovery filter state and source-linked restaurant metadata.
+- [x] Add a visible Cocktails filter to the browser prototype using only retained source-supported restaurant eligibility.
+- [x] Verify the browser preview’s default and Cocktails-filtered states.

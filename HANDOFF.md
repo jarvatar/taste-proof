@@ -72,6 +72,8 @@ The compact **Cocktails** shortcut appears only on a place record whose retained
 
 Native restaurant discovery now offers a clickable **Cocktails** filter next to Fire now and cuisine controls. It derives matches only from a retained first-party menu sample that exposes an explicit Cocktail category. It intersects with cuisine and Fire now filtering, retains the selected ordering, and has an explicit no-match state. The control remains a source-sample convenience, never a claim that a venue currently serves alcohol or a recommendation to consume it.
 
+The browser prototype now mirrors the visible Cocktails discovery control in both the default Discover rail and the Places catalogue. Its filter uses source-supported eligibility flags only for Delfina and Beretta Valencia and changes the map and visible place lists together. The active control states that it is based on a dated first-party menu sample and asks users to confirm current drinks with the restaurant.
+
 | Production concern | Recommended handoff boundary |
 | --- | --- |
 | Place lookup | Drizzle typed query functions over D1, with geohash lookup plus worker-side haversine filter |
