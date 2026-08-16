@@ -218,3 +218,10 @@
 - [x] Apply display, screen-title, section, body, caption, and badge rules across core native screens and components.
 - [x] Reduce unnecessary all-caps UI copy and document the friendly, conversational typography system.
 - [x] Validate native font loading, type-checking, and Android bundle export.
+
+# Cocktail Discovery Filter
+
+- [x] Define cocktail eligibility from retained first-party menu sample categories and its interaction with cuisine and Heat Check filters.
+- [x] Add a compact accessible Cocktails filter to native restaurant discovery with a truthful no-result state.
+- [x] Preserve the cocktail source link and current-menu caveat on every matching place record.
+- [x] Validate enabled, combined-filter, and reset states, then document the alcohol-service boundary.
