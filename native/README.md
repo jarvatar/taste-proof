@@ -124,6 +124,12 @@ The menu sample separates two guidance paths. **Your recent searches** is an acc
 
 **Popular dishes** remains server-authorized. The preview adapter returns an honest empty state and never creates highly rated dishes, crowdsourced rankings, review counts, or other-user search activity. In production, the endpoint must derive the viewer from the token, return only current unexpired dish records that map to approved official menu items, and calculate eligibility from verified, moderated, deduplicated reviews under a documented window and minimum-confidence policy. The response should carry a canonical menu-item identifier, display label, timestamps, and expiration, not reviewer identities, free-text reviews, or client-selected scores. It must recalculate and revoke a dish when its menu mapping, review eligibility, moderation, privacy, or aggregation status changes.
 
+## Rounded native typography
+
+The native bootstrap loads **Nunito** at the root before presenting protected routes. It uses a friendly rounded hierarchy: 30px extra-bold display titles, 24px bold screen titles, 20px bold section titles, 16px body copy at 23px leading, 14px captions at 20px leading, and 12px semibold badges. Display and heading text use restrained negative tracking, while regular text keeps a comfortable reading rhythm. The font tokens are centralized in `constants/theme.ts`, and core discovery, menu, place-record, visit-capture, and welcome surfaces consume them.
+
+Ordinary UI language stays in sentence case and uses direct, encouraging phrasing. All-caps is reserved only for genuinely short badge-like cues. The app returns no UI until the bundled font assets have loaded, preventing a visible font swap. The system-rounded fallback token remains available for any platform or future failure boundary.
+
 ## Cocktail menu shortcut
 
 When a dated official menu sample includes an explicit **Cocktails** category, a compact wine-glass shortcut appears beside the menu heading. Selecting it applies the existing visible-sample filter to cocktail labels; selecting it again restores the full sample. The shortcut is rendered only for the source-supported Delfina and Beretta Valencia samples. It does not imply a current bar service, recommendation, price, availability, or age eligibility, and it remains absent for the other pilot restaurants until a first-party menu source supports that category.

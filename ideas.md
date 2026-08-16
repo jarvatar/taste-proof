@@ -45,7 +45,7 @@ Elements enter with a quick upward fade, staggered by 45ms. The verification sta
 
 ### Typography System
 
-**DM Serif Display** carries place names and high-value editorial statements. **Barlow Condensed** gives field labels and navigation a clear, spatial cadence. **Manrope** provides highly legible interface copy. Serif headings have low line-height; labels are letter-spaced and uppercase; interface copy remains concise and direct.
+The browser’s field-journal typography remains editorial, while the **native app uses Nunito** as its rounded, friendly primary family. Native display titles use 30px extra-bold Nunito with slight negative tracking; screen titles use 24px bold; section titles use 20px bold; body copy uses 16px regular at 23px leading; captions use 14px at 20px leading; and compact badges use 12px semibold. Native headings use only modest negative tracking. All-caps is avoided except in exceptionally short badges where it improves scanning.
 
 ### Brand Essence
 
@@ -72,6 +72,7 @@ The mark is an abstract **T formed by a map pin and a folded receipt corner**, a
 - **Evidence rail rule:** Every primary place card must surface a verification cue, a recency cue, and a locality cue before any promotional or taste language.
 - **Saffron Signal rule:** `#E87127` is reserved for verified/action states, selected map evidence, and the primary capture action. Neutral navigation and decorative marks stay ink, parchment, or celadon.
 - **Field-note voice rule:** Microcopy uses observed provenance rather than generic app chrome. “Check required at the table” is preferable to a vague status label.
+- **Friendly native type rule:** Native interface copy uses a rounded Nunito hierarchy with sentence-case labels and conversational encouragement. The app never uses all-caps for ordinary headings, controls, menu categories, or explanatory copy.
 
 ## Expansion: The Taste Loop
 

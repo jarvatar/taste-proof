@@ -210,3 +210,11 @@
 - [x] Add a compact accessible cocktail icon that appears only where the official menu sample contains cocktail options.
 - [x] Add the source-linked cocktail options and shortcut filtering without suggesting current availability elsewhere.
 - [x] Validate eligible and ineligible menu states, then document the cocktail shortcut boundary.
+
+# Rounded Native Typography
+
+- [x] Audit native font usage and define Nunito-based font families, weights, and mobile type-scale tokens.
+- [x] Load the rounded font family at the app root with a resilient fallback before rendering protected routes.
+- [x] Apply display, screen-title, section, body, caption, and badge rules across core native screens and components.
+- [x] Reduce unnecessary all-caps UI copy and document the friendly, conversational typography system.
+- [x] Validate native font loading, type-checking, and Android bundle export.
