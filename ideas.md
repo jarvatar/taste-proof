@@ -197,3 +197,11 @@ Private profiles collect incoming follow requests as an owner-only field queue. 
 ### Request Manager Composition
 
 The request manager sits inside the profile’s privacy panel as a calm administrative ledger, not a gamified social inbox. No incoming people or request counts are fabricated in the initial preview. When server data exists, the owner sees one request at a time with clear Approve, Decline, Remove, and Block actions. Each action receives a short factual confirmation and the client waits for the server’s authorization result before changing what can be viewed.
+
+### Follow-Request Notification Rule
+
+The in-app notification center is an account-owned event ledger, not an engagement stream. It records only a new incoming follow request for the profile owner and an approval result for the requester. Every event has an immutable server ID, event time, read state, and destination action. The preview begins empty until a secure server supplies an event, so it never invents requests, approvals, or social momentum.
+
+### Notification Composition
+
+Notifications are presented as compact, time-stamped field slips. An unread dot denotes an unread event, while opening the request manager or the related profile action marks it read only after the server confirms the read receipt. Notification copy makes the privacy result explicit: “follow request received” or “your request was approved.” Device push delivery is optional and must mirror the same server-authorized event record, not create a separate truth source.

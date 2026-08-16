@@ -117,3 +117,10 @@
 - [x] Add a profile-based incoming request manager with approve and decline controls.
 - [x] Add account-scoped local preview persistence and a server follow-request repository contract.
 - [x] Validate approval feedback and document production authorization, revocation, and block enforcement.
+
+# Native Follow-Request Notifications
+
+- [x] Define account-owned follow-request and approval notification events with read state.
+- [x] Add an in-app notification-center route with unread feedback and direct request management actions.
+- [x] Add local preview persistence and a server notification-event repository contract.
+- [x] Validate notification navigation and document secure delivery, read receipts, and revocation requirements.

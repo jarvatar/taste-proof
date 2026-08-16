@@ -27,12 +27,15 @@ pnpm android
 | `app/(tabs)/profile.tsx` | Account profile, expert paths, and the local Private, Friends, and Public audience selector |
 | `components/FollowRequestManager.tsx` | Owner-only incoming request queue with preview approval, decline, remove, and block controls |
 | `app/(tabs)/friends.tsx` | Friends activity ledger with truthful loading and no-server empty states |
+| `app/notifications.tsx` | In-app notification center for account-owned follow request and approval events |
 | `contexts/TasteproofContext.tsx` | Local AsyncStorage state for visits and saved places |
 | `data/places.ts` | Factual source-linked Mission pilot records, with no reviews or ratings |
 | `services/location.ts` | Foreground location capture only. It does not claim server validation. |
 | `services/repository.ts` | Boundary for a future authenticated backend implementation |
 | `services/friendsFeed.ts` | Intentional empty preview adapter for server-authorized friend activity |
 | `contexts/FollowRequestsContext.tsx` | Account-scoped encrypted local preview state for incoming follow requests |
+| `services/notifications.ts` | Intentional no-event preview adapter for server-issued follow notifications |
+| `contexts/NotificationsContext.tsx` | Account-scoped encrypted local read-state cache for in-app notifications |
 
 ## Account flow and production boundary
 
@@ -53,6 +56,12 @@ For production, visibility must be evaluated on every profile, activity, and fol
 For a **Private** profile, an incoming request moves through `pending`, `approved`, `declined`, `removed`, or `blocked`. Approval must be committed transactionally by the server before the requester can read a private profile or activity. Decline returns no content. Removing a follower revokes subsequent access immediately. Blocking prevents discovery, follow requests, and activity delivery in both directions. The app’s request manager is an account-scoped encrypted preview queue and begins empty, so it never invents people asking to follow a tester.
 
 Production should expose owner-authorized operations to list pending requests, approve or decline a request, remove an approved connection, and block a profile. The API must derive the owner from the token, verify that each request targets that owner, make status transitions idempotent, write an audit event, invalidate relevant authorized-feed cursors, and re-evaluate every subsequent profile or activity query after an approval, removal, or block.
+
+## In-app follow notifications
+
+The notification center accepts two server-issued event kinds: a new incoming follow request for the private-profile owner, and an approval confirmation for the requester. Each event belongs to exactly one account and includes an immutable event ID, actor reference, server event time, optional request reference, and server-owned read state. The local preview cache starts empty and never creates social notifications itself.
+
+In production, the authenticated notification endpoint must return only the current account’s events, ordered by stable server time and paginated by cursor. Read receipts must be idempotent and must not expose the event payload to another account. If a relationship is declined, removed, or blocked before delivery, the server must suppress or revise any actionable notification that would expose private relationship details. Optional device push notifications should carry only an event pointer, then fetch the same authorized in-app event after the app opens.
 
 ## Server-authorized Friends feed
 
@@ -84,6 +93,7 @@ No experiences, reviews, ratings, or titles are seeded in the native app. The in
 | Follow requests | The owner-only request manager begins empty in preview, retains per-account state, and explains approval, decline, removal, and block behavior |
 | Personal ledger refresh | Pulling down reloads the signed-in account’s local activity and only shows that account’s attached photo thumbnails |
 | Friends feed | The preview shows a no-server empty state and never invents friends, follows, activity, ratings, reviews, or media |
+| Follow notifications | The notification center begins empty in preview, displays only server-issued request or approval events, and keeps unread state account-scoped |
 
 ## Bootstrap validation completed
 

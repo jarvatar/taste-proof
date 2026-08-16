@@ -11,3 +11,6 @@ export type AuthorizedFriendActivity = { id: string; actor: FriendActivityActor;
 export type AuthorizedFriendActivityPage = { items: AuthorizedFriendActivity[]; nextCursor: string | null; source: "server-authorized" | "preview-no-server" };
 export type FollowRequestStatus = "pending" | "approved" | "declined" | "removed" | "blocked";
 export type FollowRequest = { id: string; requester: FriendActivityActor; requestedAt: string; status: FollowRequestStatus };
+export type NotificationKind = "follow_request_received" | "follow_request_approved";
+export type InAppNotification = { id: string; kind: NotificationKind; actor: FriendActivityActor; createdAt: string; readAt?: string; requestId?: string };
+export type InAppNotificationPage = { items: InAppNotification[]; nextCursor: string | null; source: "server-authorized" | "preview-no-server" };

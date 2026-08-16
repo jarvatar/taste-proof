@@ -1,6 +1,6 @@
-import type { AuthorizedFriendActivityPage, Experience, FollowRequest, NewExperience } from "@/lib/types";
+import type { AuthorizedFriendActivityPage, Experience, FollowRequest, InAppNotificationPage, NewExperience } from "@/lib/types";
 
-/** Production boundary for the authenticated API that validates locations, expertise eligibility, and social-feed authorization. */
+/** Production boundary for the authenticated API that validates locations, expertise eligibility, social feeds, and account-owned notification events. */
 export interface TasteproofRepository {
   createExperience(input: NewExperience): Promise<Experience>;
   listExperiences(): Promise<Experience[]>;
@@ -11,4 +11,6 @@ export interface TasteproofRepository {
   declineFollowRequest(requestId: string): Promise<void>;
   removeFollower(profileId: string): Promise<void>;
   blockProfile(profileId: string): Promise<void>;
+  listInAppNotifications(input: { cursor?: string; limit?: number }): Promise<InAppNotificationPage>;
+  markNotificationRead(notificationId: string): Promise<void>;
 }
