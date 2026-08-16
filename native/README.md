@@ -124,6 +124,10 @@ The menu sample separates two guidance paths. **Your recent searches** is an acc
 
 **Popular dishes** remains server-authorized. The preview adapter returns an honest empty state and never creates highly rated dishes, crowdsourced rankings, review counts, or other-user search activity. In production, the endpoint must derive the viewer from the token, return only current unexpired dish records that map to approved official menu items, and calculate eligibility from verified, moderated, deduplicated reviews under a documented window and minimum-confidence policy. The response should carry a canonical menu-item identifier, display label, timestamps, and expiration, not reviewer identities, free-text reviews, or client-selected scores. It must recalculate and revoke a dish when its menu mapping, review eligibility, moderation, privacy, or aggregation status changes.
 
+## Cocktail menu shortcut
+
+When a dated official menu sample includes an explicit **Cocktails** category, a compact wine-glass shortcut appears beside the menu heading. Selecting it applies the existing visible-sample filter to cocktail labels; selecting it again restores the full sample. The shortcut is rendered only for the source-supported Delfina and Beretta Valencia samples. It does not imply a current bar service, recommendation, price, availability, or age eligibility, and it remains absent for the other pilot restaurants until a first-party menu source supports that category.
+
 A captured location is stored only as a local interaction condition and all saved entries are labelled as pending server validation. A production app must send a signed capture payload to a server, validate the location against a permitted place dataset, upload photos directly to object storage, moderate review content, and have the server issue all Taste Maker and Pizza Expert progress events. Add account recovery, verified email or passkey enrollment, token refresh and revocation, rate limits, deletion/export controls, and cross-device sync before inviting external testers.
 
 ## Cuisine and dish field paths

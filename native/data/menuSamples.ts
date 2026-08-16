@@ -16,11 +16,11 @@ export const officialMenuSamples: Record<string, OfficialMenuSample> = {
   },
   delfina: {
     placeId: "delfina", sourceName: "Delfina official dinner menu", sourceUrl: "https://www.delfinasf.com/s/Delfina-Dinner-Menu-081526.pdf", retrievedOn: "2026-08-16", notice: "The official dinner menu is dated 08.15.26. This is a short sample, not the current complete menu. Confirm availability with Delfina.",
-    items: [{ label: "Spaghetti Pomodoro", category: "Primi" }, { label: "Paccheri all'Amalfitana", category: "Primi" }, { label: "Tagliatelle al Ragù Nostrano", category: "Primi" }, { label: "Pappardelle & Duck Sugo", category: "Primi" }, { label: "Beef Cheek Agnolotti", category: "Primi" }, { label: "Margherita DOP", category: "Pizza" }]
+    items: [{ label: "Spaghetti Pomodoro", category: "Primi" }, { label: "Paccheri all'Amalfitana", category: "Primi" }, { label: "Tagliatelle al Ragù Nostrano", category: "Primi" }, { label: "Pappardelle & Duck Sugo", category: "Primi" }, { label: "Beef Cheek Agnolotti", category: "Primi" }, { label: "Margherita DOP", category: "Pizza" }, { label: "Poco Tempo", category: "Cocktails" }, { label: "Spritz da Delfina", category: "Cocktails" }]
   },
   beretta: {
     placeId: "beretta", sourceName: "Beretta Valencia official menu", sourceUrl: "https://www.berettasf.com/valencia/", retrievedOn: "2026-08-16", notice: "A short official Valencia menu sample. Service, prices, and availability can change. Confirm details with Beretta.",
-    items: [{ label: "Eggplant Caponatina", category: "Antipastini" }, { label: "Crab Arancini", category: "Antipasti" }, { label: "Linguini alle Vongole", category: "Pasta & risotto" }, { label: "Spaghetti Cacio e Pepe", category: "Pasta & risotto" }, { label: "Margherita", category: "Pizza" }, { label: "Funghi Misti", category: "Pizza" }]
+    items: [{ label: "Eggplant Caponatina", category: "Antipastini" }, { label: "Crab Arancini", category: "Antipasti" }, { label: "Linguini alle Vongole", category: "Pasta & risotto" }, { label: "Spaghetti Cacio e Pepe", category: "Pasta & risotto" }, { label: "Margherita", category: "Pizza" }, { label: "Funghi Misti", category: "Pizza" }, { label: "Sbagliato", category: "Cocktails" }, { label: "Negroni", category: "Cocktails" }]
   },
   "pizzeria-delfina": {
     placeId: "pizzeria-delfina", sourceName: "Pizzeria Delfina Mission official site", sourceUrl: "https://www.pizzeriadelfina.com/location/mission-district/", retrievedOn: "2026-08-16", notice: "The official Mission page confirms these menu groups and links to pickup ordering. Confirm current items, pricing, and availability before ordering.",

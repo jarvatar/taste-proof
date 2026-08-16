@@ -203,3 +203,10 @@
 - [x] Add personal recent-search chips and a truthful empty state for popular dishes within native menu samples.
 - [x] Add local recent-search persistence plus a typed popular-dish repository contract and empty preview adapter.
 - [x] Validate guidance surfaces and document aggregation, rating, privacy, moderation, and revocation requirements.
+
+# Cocktail Menu Shortcut
+
+- [x] Confirm official cocktail-menu support for each eligible pilot restaurant and retain source evidence.
+- [x] Add a compact accessible cocktail icon that appears only where the official menu sample contains cocktail options.
+- [x] Add the source-linked cocktail options and shortcut filtering without suggesting current availability elsewhere.
+- [x] Validate eligible and ineligible menu states, then document the cocktail shortcut boundary.
