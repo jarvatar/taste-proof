@@ -213,3 +213,11 @@ Only an unread or read **incoming follow request** event with a matching pending
 ### Action Feedback
 
 Accept and Deny sit inside the event slip as deliberate, compact actions. The native preview shows a resolved confirmation only after its local state transition completes. Production must make the notification read-state update and follow-request transition one idempotent, server-authorized operation so an offline retry, stale screen, or second device cannot accidentally grant visibility twice.
+
+### Connections and Followers Rule
+
+The profile separates **Accepted connections** from **Followers**. Accepted connections are mutual or owner-approved relationships that can be eligible for Friends visibility. Followers are people who follow a Public profile and do not imply mutual access. Both lists belong to the profile owner and are never populated with test people, counts, or social proof in preview mode.
+
+### List Composition
+
+Connection lists appear as compact, owner-facing field ledgers beneath privacy controls. Each future server-authorized row may show a person’s name, handle, relationship state, and a narrowly scoped management action. The empty state explains what will appear and which audience rule applies. Removing a connection or blocking a person must immediately remove them from these lists and re-evaluate their ability to view private profile activity.

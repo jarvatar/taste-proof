@@ -131,3 +131,10 @@
 - [x] Add Accept and Deny controls to actionable incoming follow-request alerts.
 - [x] Connect local preview actions to request-state and read-state updates with a server transition contract.
 - [x] Validate inline action feedback and document idempotency, revocation, and failure recovery requirements.
+
+# Profile Connections and Followers
+
+- [x] Define accepted-connection and follower list ownership, privacy, and blocking rules.
+- [x] Add profile sections for accepted connections and followers with truthful empty states.
+- [x] Add account-scoped preview persistence and authenticated repository contracts for social lists.
+- [x] Validate profile list states and document server-side query authorization and revocation behavior.

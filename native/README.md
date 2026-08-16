@@ -26,6 +26,7 @@ pnpm android
 | `contexts/AuthContext.tsx` | Encrypted local preview session and the identity-provider integration boundary |
 | `app/(tabs)/profile.tsx` | Account profile, expert paths, and the local Private, Friends, and Public audience selector |
 | `components/FollowRequestManager.tsx` | Owner-only incoming request queue with preview approval, decline, remove, and block controls |
+| `components/ProfileConnections.tsx` | Owner-facing accepted-connections and followers ledger with truthful empty states |
 | `app/(tabs)/friends.tsx` | Friends activity ledger with truthful loading and no-server empty states |
 | `app/notifications.tsx` | In-app notification center for account-owned follow request and approval events |
 | `contexts/TasteproofContext.tsx` | Local AsyncStorage state for visits and saved places |
@@ -34,6 +35,8 @@ pnpm android
 | `services/repository.ts` | Boundary for a future authenticated backend implementation |
 | `services/friendsFeed.ts` | Intentional empty preview adapter for server-authorized friend activity |
 | `contexts/FollowRequestsContext.tsx` | Account-scoped encrypted local preview state for incoming follow requests |
+| `contexts/ConnectionsContext.tsx` | Account-scoped encrypted local preview state for follower-list refresh boundaries |
+| `services/connections.ts` | Intentional no-identity preview adapter for authorized connection and follower lists |
 | `services/notifications.ts` | Intentional no-event preview adapter for server-issued follow notifications |
 | `contexts/NotificationsContext.tsx` | Account-scoped encrypted local read-state cache for in-app notifications |
 
@@ -56,6 +59,12 @@ For production, visibility must be evaluated on every profile, activity, and fol
 For a **Private** profile, an incoming request moves through `pending`, `approved`, `declined`, `removed`, or `blocked`. Approval must be committed transactionally by the server before the requester can read a private profile or activity. Decline returns no content. Removing a follower revokes subsequent access immediately. Blocking prevents discovery, follow requests, and activity delivery in both directions. The app’s request manager is an account-scoped encrypted preview queue and begins empty, so it never invents people asking to follow a tester.
 
 Production should expose owner-authorized operations to list pending requests, approve or decline a request, remove an approved connection, and block a profile. The API must derive the owner from the token, verify that each request targets that owner, make status transitions idempotent, write an audit event, invalidate relevant authorized-feed cursors, and re-evaluate every subsequent profile or activity query after an approval, removal, or block.
+
+## Accepted connections and followers
+
+The profile contains separate owner-facing ledgers for **Accepted connections** and **Followers**. Accepted connections represent approved relationships eligible for Friends visibility. Followers represent server-authorized accounts following a Public profile and do not imply reciprocal private access. Both preview lists begin empty and are never filled with test people, counts, or social proof.
+
+In production, list endpoints must derive the profile owner from the access token, enforce the profile’s current audience, filter blocks and removed relationships, and return only the permitted relationship records. A removal or block must immediately revoke the applicable list membership, invalidate relevant feed cursors, and re-check the person’s ability to view profile activity. The client must not infer a follower from a pending request or a notification.
 
 ## In-app follow notifications
 
@@ -97,6 +106,7 @@ No experiences, reviews, ratings, or titles are seeded in the native app. The in
 | Friends feed | The preview shows a no-server empty state and never invents friends, follows, activity, ratings, reviews, or media |
 | Follow notifications | The notification center begins empty in preview, displays only server-issued request or approval events, and keeps unread state account-scoped |
 | Inline request action | Only a matching pending follow-request event can show Accept or Deny; resolved or stale events receive clear non-actionable feedback |
+| Connections and followers | Both profile ledgers remain empty until the authenticated server returns authorized relationship records; accepted connections and public followers are never conflated |
 
 ## Bootstrap validation completed
 

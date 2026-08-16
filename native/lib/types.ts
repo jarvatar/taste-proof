@@ -15,3 +15,5 @@ export type NotificationKind = "follow_request_received" | "follow_request_appro
 export type NotificationActionOutcome = "approved" | "declined" | "stale";
 export type InAppNotification = { id: string; kind: NotificationKind; actor: FriendActivityActor; createdAt: string; readAt?: string; requestId?: string; actionOutcome?: NotificationActionOutcome; actionedAt?: string };
 export type InAppNotificationPage = { items: InAppNotification[]; nextCursor: string | null; source: "server-authorized" | "preview-no-server" };
+export type ProfileConnection = { profile: FriendActivityActor; connectedAt: string; relationship: "accepted_connection" | "follower" };
+export type ProfileConnectionPage = { items: ProfileConnection[]; nextCursor: string | null; source: "server-authorized" | "preview-no-server" };
