@@ -257,3 +257,17 @@ Each restaurant record reserves a **Top verified visitors** ledger. It can displ
 ### Interaction Principles
 
 Save and Favorite actions respond with a compact state change, not a celebration. Sorting feels like rearranging a personal field notebook. Leaderboards remain visually restrained, with provenance labels and source conditions more prominent than rank. This preserves Tasteproof as an evidence-led journal rather than an engagement-maximizing score board.
+
+## Current-Location Planning Map
+
+### Purpose and Privacy
+
+The map is a **personal planning surface**, not a verification tool and not a social location feed. It centers on foreground location only after the signed-in person asks, and highlights only restaurants they have saved or favorited. Current coordinates are held in memory for map centering in the native preview. They are not written to the saved-place list, public profile, leaderboard, or top-visitor ledger.
+
+### Visual and Interaction Rules
+
+Map markers use saffron for saved places and deep ink with a saffron heart for favorites. If a restaurant is both, the favorite cue wins. A compact ledger beneath the map provides an accessible, distance-sorted list and gives a clear path into the restaurant record. Filter pills allow **Saved**, **Favorites**, and **All planning**. An empty map is useful: it asks the user to build a private future-table list rather than inventing nearby recommendations.
+
+### Boundary Rule
+
+The planning map must never claim that the user is “at” a restaurant. A current-location read is simply a convenience to orient the map and calculate indicative distance. Actual visit verification retains its separate permission, accuracy, server-validation, and moderation requirements.

@@ -16,7 +16,7 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
-      ["expo-location", { "locationWhenInUsePermission": "Tasteproof uses your location while you are checking in at a restaurant." }],
+      ["expo-location", { "locationWhenInUsePermission": "Tasteproof uses your location while you plan nearby tables or check in at a restaurant." }],
       ["expo-image-picker", { "photosPermission": "Tasteproof uses your selected photo only when you attach it to a visit." }]
     ],
     "experiments": { "typedRoutes": false }

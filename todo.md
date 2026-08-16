@@ -154,3 +154,10 @@
 - [x] Add non-fabricated leaderboard and top-visitor empty states plus authorized repository contracts.
 - [x] Add personal sorting to restaurant discovery without claiming restaurant quality or popularity.
 - [x] Validate local planning actions and document aggregation, privacy, and anti-abuse requirements.
+
+# Native Saved and Favorite Map
+
+- [x] Define foreground-location, map display, and saved-or-favorite visibility rules for the signed-in account.
+- [x] Add a native map planning screen with current-location permission and Saved, Favorites, and All planning filters.
+- [x] Show only account-scoped saved and favorited restaurant markers with accessible list fallback.
+- [x] Validate map states and document production map provider, geocoding, and location-retention requirements.

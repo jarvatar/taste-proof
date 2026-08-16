@@ -1,4 +1,5 @@
 export type CuisinePath = "Nepalese" | "Mexican" | "Thai" | "Italian";
+export type Coordinate = { latitude: number; longitude: number };
 export type KudoKey = "food" | "service" | "atmosphere";
 export type PlaceTimelineEntry = { stamp: string; label: string; detail: string };
 export type Place = { id: string; name: string; cuisine: string; cuisinePath: CuisinePath; address: string; district: string; sourceName: string; sourceUrl: string; fieldBrief: string; scenario: string; timeline: PlaceTimelineEntry[] };

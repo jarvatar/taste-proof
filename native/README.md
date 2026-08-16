@@ -30,8 +30,10 @@ pnpm android
 | `app/(tabs)/friends.tsx` | Friends activity ledger with truthful loading and no-server empty states |
 | `app/notifications.tsx` | In-app notification center for account-owned follow request and approval events |
 | `app/leaderboards.tsx` | User and restaurant ranking surfaces backed only by server-authorized aggregates |
+| `app/map.tsx` | Current-location planning map for the signed-in account’s saved and favorited restaurants |
 | `contexts/TasteproofContext.tsx` | Local AsyncStorage state for visits and saved places |
 | `data/places.ts` | Factual source-linked Mission pilot records, with no reviews or ratings |
+| `data/mapCoordinates.ts` | Development marker coordinates for the source-linked Mission pilot |
 | `data/expertise.ts` | Transparent cuisine and source-listed dish path definitions, thresholds, and capture eligibility |
 | `components/ExpertisePathLedger.tsx` | Account-scoped cuisine and dish route progress display in the Taste Dossier |
 | `components/TopVisitors.tsx` | Place-level visitor ledger with a truthful no-server state |
@@ -45,6 +47,7 @@ pnpm android
 | `services/connections.ts` | Intentional no-identity preview adapter for authorized connection and follower lists |
 | `services/notifications.ts` | Intentional no-event preview adapter for server-issued follow notifications |
 | `services/rankings.ts` | Intentional no-ranking preview adapter for user, restaurant, and top-visitor aggregates |
+| `services/location.ts` | Foreground-only location helper used separately by map centering and visit capture |
 | `contexts/NotificationsContext.tsx` | Account-scoped encrypted local read-state cache for in-app notifications |
 
 ## Account flow and production boundary
@@ -107,6 +110,14 @@ Restaurant records reserve a **Top verified visitors** area. It can show only Pu
 
 Production aggregation requires fixed metric definitions, stable ranking windows, unique verified experience rules, moderation and anti-fraud filters, public-profile consent, block filtering, and auditability. The server should prevent duplicate credit for the same visit, avoid exposing private location or activity details, and reissue affected rankings after account removal, block, moderation, or consent changes.
 
+## Current-location planning map
+
+The map route is a private planning aid. It uses `react-native-maps` and asks for foreground location only when the signed-in user selects **Center on my location**. The current coordinate is held in memory to orient the map and calculate indicative distance. It is not persisted as a saved-place property, published to a profile, sent to any leaderboard, or treated as restaurant visit verification.
+
+Map markers are limited to the account’s saved and favorited places. Saffron marks a Favorite, forest marks a saved place, and a map ledger provides an accessible list fallback with the same private markers. If no personal planning places exist, the map presents a useful private empty state instead of recommendations or fabricated nearby results. The six development coordinates, attribution, and place-geocoding caveats are recorded in [`research/native_map_coordinates.md`](../research/native_map_coordinates.md).
+
+For production, select a map provider and comply with its Android API-key, attribution, quota, and caching requirements. Geocode restaurants server-side from the canonical place dataset, retain a source and retrieval timestamp, and request only foreground location for planning. Keep map-centering permission, actual visit verification, and any future location-history retention as separately explained, purpose-specific consent flows.
+
 ## Cuisine and dish field paths
 
 The profile now presents two evidence-led route families. Cuisine paths for Italian, Mexican, Thai, and Nepalese require five verified personal visits in their respective cuisine. Source-listed dish paths for Pizza, Burrito, Pad Thai, and Momo require three verified personal visits with a named dish and the matching dish marker. The current marker choices come from sourced restaurant context, including [Pizzeria Delfina’s Mission page](https://www.pizzeriadelfina.com/location/mission-district/), [Papalote’s official site](https://papalote-sf.com/), [Lers Ros’s official site](https://lersros.com/), and [Base Camp’s official menu](https://basecampsf.com/menu/).
@@ -142,6 +153,7 @@ No experiences, reviews, ratings, or titles are seeded in the native app. The in
 | Connections and followers | Both profile ledgers remain empty until the authenticated server returns authorized relationship records; accepted connections and public followers are never conflated |
 | Cuisine and dish paths | Cuisine routes begin at 0/5; source-listed Pizza, Burrito, Pad Thai, and Momo routes begin at 0/3 and require a named marked dish on a verified personal visit |
 | Planning and rankings | Save, Favorite, and personal sort are account-scoped; leaderboards and top visitors begin empty until server-authorized aggregates are available |
+| Planning map | A signed-in user can center the map with foreground permission and see only saved or favorited private markers plus an accessible planning ledger |
 
 ## Bootstrap validation completed
 
