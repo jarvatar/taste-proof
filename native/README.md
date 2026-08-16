@@ -20,6 +20,7 @@ pnpm android
 | --- | --- |
 | `app/(tabs)/` | Discover, Places, My Visits, and Profile tabs |
 | `app/(auth)/` | Login and signup screens for the protected mobile journey |
+| `app/welcome.tsx` | Personalized post-login field briefing with current expert routes and account-scoped recent activity |
 | `app/place/[id].tsx` | Source-linked place record and personal-history boundary |
 | `app/visit/new.tsx` | Location capture, scoring, Kudos, photo selection, and Pizza Expert trigger |
 | `contexts/AuthContext.tsx` | Encrypted local preview session and the identity-provider integration boundary |
@@ -33,6 +34,8 @@ pnpm android
 The first launch is gated by a login or signup screen. This bootstrap creates an **encrypted local preview session** so the routes, account-scoped local storage, profile identity, and sign-out action can be tested without a backend. The app never saves the entered password. However, this is not production authentication and must not be presented as a secure real-user sign-in system.
 
 In production, replace the preview boundary in `contexts/AuthContext.tsx` with a server-backed OIDC or passwordless identity provider, use PKCE for any browser-based handoff, and exchange credentials only with the provider or your trusted API. The server must map every experience to a verified `account_id`, derive every title after visit validation and moderation, and return authoritative progress to the device. No client-side count can secure an expert title.
+
+The dashboard is intentionally **recent-experience first**. Its short activity ledger contains only the signed-in person’s newest verified experiences, never seeded content or a public rating feed. Each entry opens the sourced place record, where factual venue history and the user’s longer personal visit sequence remain separate. Production should retrieve the account’s recent experiences through a paginated authenticated endpoint and fetch place history independently.
 
 A captured location is stored only as a local interaction condition and all saved entries are labelled as pending server validation. A production app must send a signed capture payload to a server, validate the location against a permitted place dataset, upload photos directly to object storage, moderate review content, and have the server issue all Taste Maker and Pizza Expert progress events. Add account recovery, verified email or passkey enrollment, token refresh and revocation, rate limits, deletion/export controls, and cross-device sync before inviting external testers.
 
@@ -51,6 +54,8 @@ No experiences, reviews, ratings, or titles are seeded in the native app. The in
 | Signed out launch | The route gate sends the user to Login before protected tabs render |
 | Signup | A valid preview account opens the protected dossier and scopes local entries to its local account ID |
 | Sign out | The encrypted preview session clears and protected routes return to Login |
+| Post-login | Login and signup route to the personalized field briefing before the tab navigator |
+| Recent activity | The dashboard stays empty until the signed-in account creates visits, then shows only its newest personal entries |
 
 ## Bootstrap validation completed
 

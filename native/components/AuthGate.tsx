@@ -13,7 +13,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!ready) return;
     if (!user && !inAuthGroup) router.replace("/(auth)/login");
-    if (user && inAuthGroup) router.replace("/(tabs)");
+    if (user && inAuthGroup) router.replace("/welcome");
   }, [inAuthGroup, ready, router, user]);
 
   if (!ready) return <View style={styles.loading}><ActivityIndicator color={colors.saffron} /><Text style={styles.loadingText}>Opening your Tasteproof record…</Text></View>;

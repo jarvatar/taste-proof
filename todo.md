@@ -75,3 +75,17 @@
 - [x] Protect Tasteproof tabs and route progress through the authenticated session.
 - [x] Add account and sign-out controls in the profile experience.
 - [x] Validate the local session flow and document the production identity-provider integration.
+
+# Personalized Native Dashboard
+
+- [x] Define the welcome, protected-account summary, and expert-progress hierarchy after login.
+- [x] Add a personalized dashboard route and redirect successful authentication to it.
+- [x] Show live account-scoped Italian Taste Maker and Pizza Expert progress with next actions.
+- [x] Validate dashboard routing and document the authenticated dashboard boundary.
+
+# Recent Experience and Historical Record Layer
+
+- [x] Define recent verified experience as the primary dashboard content and place history as the supporting record.
+- [x] Add an account-scoped recent activity feed that remains empty until the user creates an entry.
+- [x] Add clear navigation from a recent experience into its full historical place record.
+- [x] Validate the current-versus-historical hierarchy and document the production feed boundary.

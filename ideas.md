@@ -141,3 +141,25 @@ Every sourced place has a compact factual Field Brief in its record: address, ca
 ### Animation Addendum
 
 Rating selection has a gentle spring and a one-step “stamp” response. Advancing a passport path fills with a short saffron sweep and shows a compact confirmation, never a disruptive full-screen celebration. The visual restraint preserves the field-notes tone while making completion satisfying.
+
+## Signed-In Dashboard
+
+### Welcome Rule
+
+The first protected screen is a **personal field briefing**, not a generic home feed. It greets the signed-in person by their dossier name, confirms the account-bound record they are viewing, and leads with the next documented action rather than a crowded list of metrics.
+
+### Progress Rule
+
+Italian Taste Maker and Pizza Expert are shown together as compact evidence paths. Every count comes from the signed-in user’s own account-scoped entries, paired with a clear next action and the remaining threshold. Empty progress is framed as an invitation to record a first verified visit, never as a missing score.
+
+### Dashboard Composition
+
+The native dashboard uses a dark field-note header, a saffron account stamp, a small ledger of personal record counts, then two offset route cards. The primary action opens factual place discovery, while secondary navigation lets a person inspect the full dossier. This preserves the map-and-notes ethos in a narrow mobile frame.
+
+### Recent Experience Rule
+
+Tasteproof is a live **table-now record** as much as a place archive. The protected dashboard therefore leads with the user’s own newest verified experiences, ordered by recorded time and clearly marked as personal. A recent entry can open the full restaurant record, where factual venue history and the user’s longer sequence of experiences remain separate, durable layers. The product does not generate a social feed, crowd rating, or prefilled activity when the account has no entries.
+
+### Current Versus Historical Composition
+
+The current layer is a short, tactile activity ledger that answers “what did I just experience?” The historical layer is accessed by tapping a recent card or a factual place record and answers “how has this place accumulated meaning over time?” Saffron marks the newest captured moment; deep ink and parchment carry the archival context. This makes recent experience feel alive without erasing prior records.
