@@ -98,6 +98,12 @@ The capture flow records the profile’s current audience as a requested maximum
 
 In production, the API must derive the viewer from the access token, authorize the viewer against the highlight owner’s current profile and per-experience audience, require a verified and moderated experience, and separately evaluate the media object’s moderation and deletion state. It should return a stable cursor-paginated page of short-lived, viewer-authorized image URLs only. It must never trust a client-supplied actor, relationship, visibility override, or image URL. Unhighlighting, deleting the image or experience, reducing audience, removing a connection, blocking either party, or a moderation decision must revoke delivery and invalidate relevant cursors promptly.
 
+## Social-first dining home
+
+The protected native welcome screen now leads with the signed-in person’s **Dinner Circle**, a personal food-moment frame, a **Taste Aura** identity summary, and a private **Dinner Draft**. A food moment is either the account owner’s attached visit photo or an intentional empty prompt to capture one. The design does not use stock food images, generated diners, follower counts, likes, restaurant ratings, or fabricated social activity.
+
+A Dinner Draft stores only owner-scoped intent in AsyncStorage: one sourced place, an optional private note, and its local creation time. It is not a reservation, a booking request, an invitation, or an accepted event. The companion Dinner Circle tab remains empty until a server can authorize connections and media. Any production invitation service must derive the owner from the access token, validate every recipient relationship and block state, create idempotent invitation and RSVP transitions, emit only authorized recipient events, and revoke visibility on withdrawal, moderation, audience change, or block.
+
 ## Restaurant Heat Check
 
 Restaurant discovery and factual place records now reserve a **Heat Check** for two server-issued visual treatments. A fire treatment signals a qualifying recent positive-review pattern, while an ice treatment signals a qualifying recent negative-review pattern. Neither is a permanent restaurant rating, popularity measure, nor user-authored claim. When no current server-issued signal exists, the card retains its factual place context and the place record clearly says that Heat Check is unavailable. The preview adapter always returns no signals, so it does not claim that any Mission pilot restaurant is hot, cold, improving, or declining.

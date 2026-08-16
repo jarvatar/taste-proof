@@ -245,3 +245,11 @@
 - [x] Add an explicitly labelled developer-only sandbox control to preview active Fire and Ice filter behavior.
 - [x] Keep synthetic signals outside the Mission pilot list, source-linked place records, maps, saved items, and personal histories.
 - [x] Verify the sandbox boundary and document the production server endpoint replacement path.
+
+# Social-First Tasteproof Redesign
+
+- [x] Update the design brief for a social dining identity that prioritizes food moments, taste status, and dinner invitations.
+- [x] Reframe browser discovery around social sharing and invite-ready plans, while retaining source-linked records as secondary context.
+- [x] Reframe native welcome, Friends, and profile surfaces around personal food moments, status, trusted visibility, and invitation drafts.
+- [x] Add private invitation-draft interactions without seeding friends, acceptance states, reviews, ratings, or activity.
+- [x] Validate browser and Android builds, visual hierarchy, social empty states, and data-provenance boundaries.

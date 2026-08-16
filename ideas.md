@@ -74,6 +74,56 @@ The mark is an abstract **T formed by a map pin and a folded receipt corner**, a
 - **Field-note voice rule:** Microcopy uses observed provenance rather than generic app chrome. “Check required at the table” is preferable to a vague status label.
 - **Friendly native type rule:** Native interface copy uses a rounded Nunito hierarchy with sentence-case labels and conversational encouragement. The app never uses all-caps for ordinary headings, controls, menu categories, or explanatory copy.
 
+## Social Dining Refresh: Dinner Circle
+
+### Design Movement
+
+**Expressive social memoryboard.** The product shifts from a restaurant ledger to a personal social stage inspired by the reviewed mobile social-app reference: food moments, identity, and private dinner plans lead; restaurant evidence becomes supporting context.
+
+### Core Principles
+
+1. **Show the moment, not the reservation.** A food photo or a user’s own empty-state prompt anchors the screen before location details or administrative tools.
+2. **Taste is personal status.** The product highlights self-earned Taste Maker paths, dishes documented, and a person’s own invitation-ready plans without follower counts or fabricated approval.
+3. **A table can become a plan.** Inviting friends is presented as a private dinner draft, never as a confirmed booking or a populated social event.
+4. **Social trust remains earned.** Real friend activity, profile visibility, trend signals, and invitations require an authorized server. Empty states are designed as intentional space, not patched with fake diners.
+
+### Color Philosophy
+
+Warm **citrus coral** becomes the active social color for post, invite, and selected actions. Deep **night plum** grounds profile and media frames, while cloud white and soft lilac keep the feed airy. Saffron Signal survives as the verification accent, distinct from social expression so “verified” never becomes a popularity cue.
+
+### Layout Paradigm
+
+Use a **vertical social stack** rather than map-and-rail as the primary frame. A profile strip, moment canvas, invitation draft, and compact discovery cards form an asymmetric scroll. Maps and factual restaurant records become secondary routes reached from food moments, saved plans, or a discover control.
+
+### Signature Elements
+
+1. Rounded **moment frames** with a visible user-photo or intentional empty media state.
+2. A **Taste Aura** profile ring that represents self-earned expertise progress, not audience size.
+3. A coral **Dinner Draft** slip that carries private invitation intent, selected place, and server-needed caveats.
+
+### Interaction Philosophy
+
+Primary actions should sound social and specific: “Share a food moment,” “Start a dinner draft,” and “Invite when friends are connected.” Every social action displays its privacy boundary before it does anything externally. Tapping a restaurant remains a route into factual source and personal history, not a booking flow.
+
+### Animation
+
+Moment frames enter with a 180ms upward fade; profile and invite actions compress to 0.97 on press; invitation drafts slide from the action origin over 220ms. All nonessential motion respects reduced-motion settings. Avoid celebratory movement until an actual user-created moment, authorized invitation state, or earned expertise transition exists.
+
+### Typography System
+
+Use **Nunito** for native and a rounded friendly sans for browser social surfaces. Display text is direct and compact, while captions read like human context. UI copy is sentence case and encouraging. Small badge labels may use short uppercase only when visually necessary.
+
+### Brand Essence and Voice
+
+**Tasteproof is the private-to-social dining layer for people whose taste is part of their identity.** The personality is **social, confident, and warm**. Headlines favor lines such as “Your next dinner has a story” and “Share the table when you’re ready.”
+
+### Social Refresh Rules
+
+- **No simulated coolness:** Do not seed followers, likes, friend photos, ratings, reviews, dinner acceptances, or popularity claims.
+- **Invitation draft rule:** A browser or native invite draft is private to the owner until an authorized backend creates a recipient-visible invitation.
+- **Photo-first empty state:** When no user image exists, show a design-led prompt to capture or share a food moment, not a stock food image.
+- **Evidence stays secondary:** Source links, check-in verification, and history remain available beneath the social card or in its detail route.
+
 ## Expansion: The Taste Loop
 
 ### Experience Loop
