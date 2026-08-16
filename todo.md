@@ -231,3 +231,10 @@
 - [x] Locate the browser discovery filter state and source-linked restaurant metadata.
 - [x] Add a visible Cocktails filter to the browser prototype using only retained source-supported restaurant eligibility.
 - [x] Verify the browser preview’s default and Cocktails-filtered states.
+
+# Browser Heat Check Controls
+
+- [x] Define source-authorized Fire and Ice eligibility with an intentionally empty browser preview adapter.
+- [x] Add visible Fire now and Ice now controls to browser discovery alongside Cocktails and cuisine filters.
+- [x] Add explanatory no-signal states without creating review, rating, popularity, or trend claims.
+- [x] Verify browser default and no-signal trend states, then document the server aggregation boundary.
