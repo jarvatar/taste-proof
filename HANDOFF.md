@@ -1,5 +1,22 @@
 # Tasteproof Browser Prototype Handoff
 
+## Start here: current state (December 2026)
+
+The latest browser work is a **live-notice redesign**. Read `PRODUCT.md` (who it is for, principles) and `DESIGN.md` (the current visual system) before changing UI. Where older sections below talk about "Neighbourhood Field Notes", parchment, or the warm Circle palette, `DESIGN.md` is the source of truth.
+
+- **Concept:** each restaurant shows a live "placard" (a posted notice in a window) with wait time, food and service readings, re-issued by every report. The map is a wall of tiny placards coloured by the active lens.
+- **Tabs** (`client/src/pages/Home.tsx`): `map` (default), `places`, `circle`, `visits`, `profile`. The tab is mirrored in the URL hash.
+- **Map controls:** a lens (Busy / Service / Food) and a time window (Now / 1h / 3h / Last week). The nearby list sorts by the lens.
+- **Data model** (`client/src/lib/live.ts`): `places` are sourced facts from each restaurant's official site. `sampleReadings` are **invented sample conditions** for demoing the UI and are labelled SAMPLE everywhere. A viewer's own saved report (source `"yours"`) replaces the sample for that place. Experiences now also carry an optional `wait` and `createdAt`.
+- **Sample toggle:** "Show sample conditions" in settings (persisted as `tasteproof-prototype-show-sample` in localStorage). When it's off, places with no personal report show an empty notice.
+- **New components:** `client/src/components/LiveMap.tsx` (the Mission map, a 740×720 coordinate grid) and `client/src/components/Placard.tsx` (`Placard`, `NoticeRow`, `SourceStamp`, `EmptyNotice`). `client/src/social.css` was merged into `client/src/index.css`.
+- **Verified:** `pnpm check` (tsc) and `vite build` both pass as of commit `3e3dcfd`. Not yet re-verified in a mobile viewport after the redesign.
+- **Design artefacts:** `.impeccable/` holds the design-tool config, decision mocks (`mocks/`), and before/after review screenshots (`review/`). It is reference material, not app code.
+
+**Rule to keep:** never present sample readings as real opinions of these businesses. Production live readings must come from verified, moderated, deduplicated reports aggregated server-side (see the production table below).
+
+**Sensible next steps:** check the redesign on a narrow viewport; decide whether the Circle tab keeps its warm palette or moves to the `DESIGN.md` system; port the placard/lens model to `native/`, which still reflects the earlier Circle design.
+
 ## Purpose and implemented scope
 
 This project is a **static, browser-based interaction prototype** for Tasteproof’s app-first product direction. It demonstrates a playful, evidence-led loop: discover a nearby restaurant, perform a transparent simulated visit check, score this exact visit, add Food, Service, and Atmosphere kudos, optionally add a dish, full review, and photo, then see the visit preserved as one page in a repeat-visit journal.
@@ -133,8 +150,12 @@ For visual QA only, the browser now includes a boxed **Developer-only Heat Check
 
 | File | Why it matters |
 | --- | --- |
-| `ideas.md` | Chosen visual system and non-negotiable design decisions |
+| `PRODUCT.md` | Product purpose, users, principles, and constraints |
+| `DESIGN.md` | Current visual system (colours, type, placard, pins, do's and don'ts) |
+| `ideas.md` | Earlier visual direction, superseded by `DESIGN.md` |
 | `client/src/pages/Home.tsx` | All prototype interaction state and screen composition |
+| `client/src/lib/live.ts` | Places, sample live readings, lenses, time windows, and notice derivation |
+| `client/src/components/LiveMap.tsx`, `Placard.tsx` | Live map and placard/notice components |
 | `client/src/index.css` | Complete responsive visual system, map treatment, sheet behavior, and motion rules |
 | `client/src/components/TasteproofMark.tsx` | Reusable brand-mark component with the hosted image asset URL |
 | `native/` | Standalone Expo React Native Android bootstrap. Read `native/README.md` first. |
@@ -143,4 +164,6 @@ For visual QA only, the browser now includes a boxed **Developer-only Heat Check
 
 ## Design constraints to preserve
 
-The selected direction is **Neighbourhood Field Notes with a Taste Loop**. It should continue to emphasize evidence over hype, use parchment and deep ink as the base materials, reserve Saffron Signal (`#E87127`) for verification and primary actions, and keep a map-and-notes composition rather than converting into a generic centered directory layout. The sliced pin-check stamp is the recurring verification motif. The user profile is a personal taste dossier, and its progress display must remain a transparent evidence ledger, never generic gamification. The Pizza Expert meter may use a warm, playful stamp-and-confetti moment after a real qualifying action, but it must remain compact, quick, and provide reduced-motion fallback. Use DM Serif Display for meaningful editorial hierarchy, Barlow Condensed for labels, and Manrope for operational copy.
+**Current:** follow `DESIGN.md`. The paragraph below describes the earlier direction and is kept for history only.
+
+The earlier direction is **Neighbourhood Field Notes with a Taste Loop**. It should continue to emphasize evidence over hype, use parchment and deep ink as the base materials, reserve Saffron Signal (`#E87127`) for verification and primary actions, and keep a map-and-notes composition rather than converting into a generic centered directory layout. The sliced pin-check stamp is the recurring verification motif. The user profile is a personal taste dossier, and its progress display must remain a transparent evidence ledger, never generic gamification. The Pizza Expert meter may use a warm, playful stamp-and-confetti moment after a real qualifying action, but it must remain compact, quick, and provide reduced-motion fallback. Use DM Serif Display for meaningful editorial hierarchy, Barlow Condensed for labels, and Manrope for operational copy.
