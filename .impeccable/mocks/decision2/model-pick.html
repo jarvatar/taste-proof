@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;800;900&family=Chivo+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;background:#0B0716;color:#FFF6D6;font:400 14px/1.4 Chivo,sans-serif;display:flex;flex-direction:column}
+.top{padding:16px 18px 10px;display:flex;justify-content:space-between;align-items:baseline}
+.brand{font:900 21px Chivo;letter-spacing:-.01em}.when{font:600 13px Chivo;color:#C9B7E8}
+.heatmap{margin:0 18px;height:190px;border-radius:14px;position:relative;overflow:hidden;background:#140B2A}
+.blob{position:absolute;border-radius:50%;filter:blur(18px)}
+.scale{display:flex;justify-content:space-between;margin:8px 18px 14px;font:500 11px "Chivo Mono";color:#C9B7E8}
+.scale i{flex:1;height:6px;margin:5px 8px 0;border-radius:3px;background:linear-gradient(90deg,#3B0F6B,#B5179E,#F25C2E,#FFC23A,#FFF6D6)}
+h1{font:900 30px/1 Chivo;padding:0 18px 10px;letter-spacing:-.02em}
+.row{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:11px 18px;border-top:1px solid #241645}
+.temp{height:46px;border-radius:8px;display:grid;place-items:center;font:800 17px Chivo;color:#0B0716}
+.row b{font:800 17px Chivo;display:block}.row small{color:#C9B7E8;font-size:13px}
+.read{font:500 12px "Chivo Mono";color:#FFC23A;text-align:right}
+.cool .read{color:#B48CFF}
+.tabs{margin-top:auto;display:flex;border-top:1px solid #241645}.tabs span{flex:1;text-align:center;padding:11px 0 18px;font:600 11.5px Chivo;color:#8D7BB0}.tabs .on{color:#FFF6D6}
+</style></head><body>
+<div class="top"><div class="brand">Tasteproof</div><div class="when">Mission · 8:42 PM · sample</div></div>
+<div class="heatmap">
+<div class="blob" style="left:20px;top:30px;width:120px;height:90px;background:#FFF6D6"></div>
+<div class="blob" style="left:40px;top:40px;width:160px;height:120px;background:#F25C2E;opacity:.7"></div>
+<div class="blob" style="left:200px;top:20px;width:110px;height:80px;background:#FFC23A;opacity:.8"></div>
+<div class="blob" style="left:150px;top:110px;width:140px;height:90px;background:#B5179E;opacity:.7"></div>
+<div class="blob" style="left:270px;top:110px;width:90px;height:70px;background:#3B0F6B"></div>
+</div>
+<div class="scale">COLD<i></i>HOT</div>
+<h1>Hottest right now</h1>
+<div class="row"><div class="temp" style="background:#FFF6D6">98°</div><div><b>Delfina</b><small>25 min wait · Food 4.6</small></div><div class="read">+12/hr</div></div>
+<div class="row"><div class="temp" style="background:#FFC23A">91°</div><div><b>Lers Ros Thai</b><small>5 min wait · Food 4.5</small></div><div class="read">rising</div></div>
+<div class="row"><div class="temp" style="background:#F25C2E">78°</div><div><b>Beretta</b><small>20 min wait · Food 4.0</small></div><div class="read">steady</div></div>
+<div class="row cool"><div class="temp" style="background:#B5179E;color:#FFF6D6">54°</div><div><b>Pizzeria Delfina</b><small>Service slipping</small></div><div class="read">cooling</div></div>
+<div class="tabs"><span class="on">Heat</span><span>Map</span><span>Circle</span><span>Visits</span><span>You</span></div>
+</body></html>

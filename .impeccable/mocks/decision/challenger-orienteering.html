@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@500;700;800&family=Sofia+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;background:#fff;color:#1A1A1A;font:500 14px/1.3 "Sofia Sans",sans-serif;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px;border-bottom:2px solid #C0177E}
+.brand{font:800 20px "Sofia Sans Condensed"}.top small{font:700 12px "Sofia Sans";color:#C0177E}
+.map{position:relative;height:430px;background:#fff;overflow:hidden;background-image:repeating-radial-gradient(circle at 70% 60%,transparent 0 22px,#B86B2C55 22px 23px)}
+.f{position:absolute;border-radius:40%}
+.road{position:absolute;background:#1A1A1A}
+.c{position:absolute;width:34px;height:34px;border:3px solid #C0177E;border-radius:50%}
+.n{position:absolute;font:800 17px "Sofia Sans Condensed";color:#C0177E}
+svg{position:absolute;inset:0}
+.desc{padding:10px 16px}
+.desc h3{font:800 13px "Sofia Sans Condensed";letter-spacing:.08em;text-transform:uppercase;color:#C0177E;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font:600 13px "Sofia Sans"}
+td{border:1px solid #1A1A1A;padding:6px 6px}td.k{font:800 15px "Sofia Sans Condensed";color:#C0177E;width:28px;text-align:center}
+.tag{font:800 9px "Sofia Sans";background:#F9D873;padding:1px 4px}
+.tabs{margin-top:auto;display:flex;border-top:1px solid #1A1A1A}.tabs span{flex:1;text-align:center;padding:11px 0 18px;font:700 11px "Sofia Sans"}.tabs .on{color:#C0177E}
+</style></head><body>
+<div class="top"><span class="brand">Tasteproof</span><small>Tonight's course · 3 controls</small></div>
+<div class="map">
+  <div class="f" style="left:-20px;top:30px;width:160px;height:120px;background:#A9C76B"></div>
+  <div class="f" style="left:220px;top:250px;width:200px;height:140px;background:#F9D873"></div>
+  <div class="f" style="left:40px;top:300px;width:90px;height:60px;background:#2D97CF66"></div>
+  <div class="road" style="left:0;right:0;top:120px;height:3px"></div><div class="road" style="left:0;right:0;top:250px;height:3px"></div>
+  <div class="road" style="top:0;bottom:0;left:120px;width:3px"></div><div class="road" style="top:0;bottom:0;left:270px;width:3px"></div>
+  <svg width="390" height="430"><polyline points="190,380 102,205 245,95 300,300" fill="none" stroke="#C0177E" stroke-width="3"/><polygon points="180,395 200,395 190,375" fill="none" stroke="#C0177E" stroke-width="3"/></svg>
+  <div class="c" style="left:85px;top:188px"></div><div class="n" style="left:58px;top:180px">1</div>
+  <div class="c" style="left:228px;top:78px"></div><div class="n" style="left:266px;top:66px">2</div>
+  <div class="c" style="left:283px;top:283px"></div><div class="n" style="left:322px;top:276px">3</div>
+</div>
+<div class="desc"><h3>Control descriptions <span class="tag">SAMPLE</span></h3>
+<table>
+<tr><td class="k">1</td><td>Delfina</td><td>Wait 25m</td><td>Food 4.6</td></tr>
+<tr><td class="k">2</td><td>Lers Ros Thai</td><td>Wait 5m</td><td>Food 4.4</td></tr>
+<tr><td class="k">3</td><td>Papalote</td><td>No wait</td><td>Food 4.2</td></tr>
+</table></div>
+<div class="tabs"><span class="on">Course</span><span>Circle</span><span>Visits</span><span>You</span></div>
+</body></html>

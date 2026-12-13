@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;background:#E9EEF2;color:#1F2937;font:400 14px/1.35 Rubik,sans-serif;position:relative}
+.map{position:absolute;inset:0;background:#E9EEF2}
+.r{position:absolute;background:#fff}
+.search{position:absolute;left:16px;right:16px;top:16px;background:#fff;border-radius:24px;padding:13px 18px;box-shadow:0 4px 14px rgba(0,0,0,.12);font:500 15px Rubik;color:#6B7280}
+.pin{position:absolute;background:#fff;border-radius:16px;padding:5px 10px;font:600 12px Rubik;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.pin i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.sheet{position:absolute;left:0;right:0;bottom:64px;background:#fff;border-radius:20px 20px 0 0;padding:10px 16px;box-shadow:0 -4px 20px rgba(0,0,0,.1)}
+.grab{width:40px;height:4px;border-radius:2px;background:#D1D5DB;margin:0 auto 10px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #F2F4F7}
+.item b{font:600 16px Rubik}.item small{display:block;color:#6B7280;font-size:12.5px}
+.chip{background:#E0F7FF;color:#0077A8;border-radius:12px;padding:4px 10px;font:600 12px Rubik}
+.btn{margin-top:10px;background:#33CCFF;color:#fff;text-align:center;border-radius:24px;padding:13px;font:600 15px Rubik}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:64px;background:#fff;display:flex;border-top:1px solid #E5E7EB}
+.tabs span{flex:1;text-align:center;padding-top:22px;font:500 11px Rubik;color:#9CA3AF}.tabs .on{color:#33CCFF}
+</style></head><body>
+<div class="map"><div class="r" style="left:0;right:0;top:160px;height:10px"></div><div class="r" style="left:0;right:0;top:300px;height:10px"></div><div class="r" style="top:0;bottom:0;left:120px;width:10px"></div><div class="r" style="top:0;bottom:0;left:270px;width:10px"></div></div>
+<div class="search">Search restaurants near you</div>
+<div class="pin" style="left:40px;top:200px"><i style="background:#F59E0B"></i>Delfina · 25m</div>
+<div class="pin" style="left:200px;top:110px"><i style="background:#10B981"></i>Lers Ros · 5m</div>
+<div class="pin" style="left:150px;top:330px"><i style="background:#EF4444"></i>Pizzeria · 50m</div>
+<div class="sheet"><div class="grab"></div>
+  <div class="item"><div><b>Delfina</b><small>Italian · 0.2 mi · Food 4.6</small></div><span class="chip">25 min wait</span></div>
+  <div class="item"><div><b>Lers Ros Thai</b><small>Thai · 0.3 mi · Food 4.4</small></div><span class="chip">5 min wait</span></div>
+  <div class="item"><div><b>Beretta Valencia</b><small>Italian · 0.4 mi · Food 4.1</small></div><span class="chip">20 min wait</span></div>
+  <div class="btn">Report conditions</div>
+</div>
+<div class="tabs"><span class="on">Map</span><span>Circle</span><span>Visits</span><span>You</span></div>
+</body></html>

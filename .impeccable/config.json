@@ -1,0 +1,233 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-10-12T00:09:22.700Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-10-12T00:09:22.858Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-10-12T00:09:23.001Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-10-12T00:09:23.145Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-10-12T00:09:23.290Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-10-12T00:09:23.439Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-10-12T00:09:23.594Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-10-12T00:09:23.750Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-terminal.html"
+        ],
+        "createdAt": "2026-10-12T00:09:23.903Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-terminal.html"
+        ],
+        "createdAt": "2026-10-12T00:09:24.054Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-terminal.html"
+        ],
+        "createdAt": "2026-10-12T00:09:24.210Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-terminal.html"
+        ],
+        "createdAt": "2026-10-12T00:09:24.372Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-orienteering.html"
+        ],
+        "createdAt": "2026-10-12T00:09:24.522Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-orienteering.html"
+        ],
+        "createdAt": "2026-10-12T00:09:24.670Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-orienteering.html"
+        ],
+        "createdAt": "2026-10-12T00:09:24.822Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-orienteering.html"
+        ],
+        "createdAt": "2026-10-12T00:09:24.980Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/canon.html"
+        ],
+        "createdAt": "2026-10-12T00:09:25.126Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/canon.html"
+        ],
+        "createdAt": "2026-10-12T00:09:25.276Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/canon.html"
+        ],
+        "createdAt": "2026-10-12T00:09:25.420Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/canon.html"
+        ],
+        "createdAt": "2026-10-12T00:09:25.576Z",
+        "reason": "agent decision: throwaway decision-page sketch, rendered as skeleton bars, never shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-10-12T00:15:11.172Z",
+        "reason": "agent decision: unchosen/decision-page sketches predate DESIGN.md, never shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-10-12T00:15:11.324Z",
+        "reason": "agent decision: unchosen/decision-page sketches predate DESIGN.md, never shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-terminal.html"
+        ],
+        "createdAt": "2026-10-12T00:15:11.470Z",
+        "reason": "agent decision: unchosen/decision-page sketches predate DESIGN.md, never shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-orienteering.html"
+        ],
+        "createdAt": "2026-10-12T00:15:11.621Z",
+        "reason": "agent decision: unchosen/decision-page sketches predate DESIGN.md, never shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/canon.html"
+        ],
+        "createdAt": "2026-10-12T00:15:11.774Z",
+        "reason": "agent decision: unchosen/decision-page sketches predate DESIGN.md, never shipped"
+      }
+    ]
+  }
+}

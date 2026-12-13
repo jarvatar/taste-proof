@@ -1,77 +1,107 @@
 /**
- * Tasteproof design reminder: Neighbourhood Field Notes with a Taste Loop.
- * This page treats every restaurant as a sourced place record and every user
- * entry as a separate verified experience, never as seeded crowd opinion.
+ * Tasteproof: a live, crowd-reported read on nearby restaurants. Each restaurant
+ * posts tonight's notice; every report re-issues it. Place records are sourced
+ * facts, live conditions are labelled sample data, and the viewer's own reports
+ * stay separate, dated entries.
  */
 import {
-  ArrowLeft, ArrowUpRight, Bookmark, Camera, Check, ChevronRight, CircleUserRound,
-  Compass, Crown, FileImage, FileText, Flame, Footprints, LocateFixed, MapPin,
-  Navigation, PencilLine, Plus, Search, ShieldCheck, Sparkles, Star,
-  Snowflake, TimerReset, Trophy, UtensilsCrossed, Wine, X,
+  ArrowLeft, ArrowUpRight, Bookmark, Camera, Check, ChevronRight, Crown, FileImage,
+  LocateFixed, Map as MapIcon, TriangleAlert, Plus, Search, Sparkles, Trophy, UserRound, UsersRound,
+  UtensilsCrossed, Wine, X, NotebookPen, List,
 } from "lucide-react";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { TasteproofMark } from "@/components/TasteproofMark";
-import { HeatCheckSandbox } from "@/components/HeatCheckSandbox";
 import { SocialHome } from "@/components/SocialHome";
-import "../social.css";
+import { LiveMap } from "@/components/LiveMap";
+import { EmptyNotice, NoticeRow, Placard, SourceStamp } from "@/components/Placard";
+import {
+  busyLevel, busyWords, Experience, KudoKey, Lens, legend, lenses, noticeFor, Notice, overallRead, places,
+  prettyDate, scoreLevel, TimeWindow, windows,
+} from "@/lib/live";
 
-type Tab = "explore" | "places" | "visits" | "profile";
-type KudoKey = "food" | "service" | "atmosphere";
-type TrendFilter = "all" | "fire" | "ice";
-type Place = {
-  id: string; name: string; cuisine: string; cuisinePath: string; address: string;
-  district: string; tone: string; dishPrompt: string; sourceName: string; sourceUrl: string;
-  scenario: string; scenarioDetail: string; fieldBrief: string; hasOfficialCocktailSample?: boolean;
-  timeline: { stamp: string; label: string; detail: string }[];
-};
-type Experience = {
-  id: string; placeId: string; place: string; cuisinePath: string; overall: number;
-  kudos: Record<KudoKey, number>; dish: string; review: string; photoName?: string;
-  photoUrl?: string; pizzaVisit?: boolean; savedAt: string;
-};
+type Tab = "map" | "places" | "circle" | "visits" | "profile";
+type SortKey = "wait" | "food" | "service" | "name";
 
-const places: Place[] = [
-  { id: "base-camp", name: "Base Camp", cuisine: "Nepalese cuisine", cuisinePath: "Nepalese", address: "2400 Folsom Street", district: "Mission", tone: "celadon", dishPrompt: "Name the dish you tried", sourceName: "Official site", sourceUrl: "https://basecampsf.com/", scenario: "Route anchor", scenarioDetail: "Prototype state: use this record to explore a high-interest discovery stop.", fieldBrief: "The official restaurant site presents Base Camp as a Nepali cuisine restaurant in San Francisco.", timeline: [{ stamp: "SOURCE RECORD", label: "Folsom Street location", detail: "The official site identifies Base Camp at 2400 Folsom Street and describes a blend of Nepali spices, California produce, and hospitality." }] },
-  { id: "papalote", name: "Papalote Mexican Grill", cuisine: "Mission District Mexican grill", cuisinePath: "Mexican", address: "3409 24th Street", district: "Mission", tone: "paper", dishPrompt: "Name the burrito, taco, or dish you tried", sourceName: "Official site", sourceUrl: "https://papalote-sf.com/", scenario: "Off-night prompt", scenarioDetail: "Prototype state: show how one checked-in visit can feel different without rewriting the whole place record.", fieldBrief: "Its official site identifies Papalote as a Mission District Mexican grill founded in 1999.", timeline: [{ stamp: "MID-1960s", label: "Family culinary tradition", detail: "Papalote’s official site traces a family culinary tradition in San Francisco to its Grand-Aunt Celia." }, { stamp: "1999", label: "Mission doors open", detail: "The official site states Papalote opened in the Mission District on March 17, 1999." }] },
-  { id: "lers-ros", name: "Lers Ros Thai", cuisine: "Thai cuisine", cuisinePath: "Thai", address: "3189 16th Street", district: "Mission", tone: "ink", dishPrompt: "Name the dish you came for", sourceName: "Official location page", sourceUrl: "https://lersros.com/16th.html", scenario: "Repeat-visit route", scenarioDetail: "Prototype state: use repeat dish entries to explore a Dish Expert pathway.", fieldBrief: "The official 16th Street location page lists this Mission address and daily service hours.", timeline: [{ stamp: "2008", label: "San Francisco origin", detail: "Lers Ros states it originated in San Francisco in 2008 under chef-owner Tom Silargorn." }, { stamp: "SOURCE RECORD", label: "16th Street location", detail: "The official location page identifies the 3189 16th Street restaurant and its service hours." }] },
-  { id: "delfina", name: "Delfina", cuisine: "Cal-Italian trattoria", cuisinePath: "Italian", address: "3621 18th Street", district: "Mission", tone: "celadon", dishPrompt: "Name the pasta, pizza, antipasto, or dish you tried", sourceName: "Official site", sourceUrl: "https://www.delfinasf.com/", scenario: "Italian badge lane", scenarioDetail: "Prototype test lane: log your own verified Italian visits here to advance the Italian Taste Maker route.", fieldBrief: "The official site lists Delfina at 3621 18th Street, between Guerrero and Dolores in San Francisco.", hasOfficialCocktailSample: true, timeline: [{ stamp: "1998", label: "Cal-Italian table", detail: "Delfina’s official description identifies the Mission restaurant as serving Cal-Italian cuisine since 1998." }, { stamp: "SOURCE RECORD", label: "18th Street location", detail: "The official site lists the current Mission address and dinner service hours." }] },
-  { id: "beretta", name: "Beretta Valencia", cuisine: "Italian plates, pasta and pizza", cuisinePath: "Italian", address: "1199 Valencia Street", district: "Mission", tone: "paper", dishPrompt: "Name the pasta, pizza, or dish you tried", sourceName: "Official Valencia site", sourceUrl: "https://www.berettasf.com/valencia/", scenario: "Italian comparison lane", scenarioDetail: "Prototype test lane: revisit on a different day and compare only your own documented scores.", fieldBrief: "The official Valencia menu includes Italian antipasti, pasta, risotto, and pizza offerings.", hasOfficialCocktailSample: true, timeline: [{ stamp: "SOURCE RECORD", label: "Valencia at 23rd", detail: "Beretta’s official site identifies the restaurant as a long-standing Mission presence at Valencia Street and 23rd." }, { stamp: "MENU RECORD", label: "Italian menu context", detail: "The official Valencia menu documents pasta, risotto, pizza, and antipasti categories." }] },
-  { id: "pizzeria-delfina", name: "Pizzeria Delfina", cuisine: "Neapolitan-style pizza and pasta", cuisinePath: "Italian", address: "3611 18th Street", district: "Mission", tone: "ink", dishPrompt: "Name the pizza, pasta, or dish you tried", sourceName: "Official Mission page", sourceUrl: "https://www.pizzeriadelfina.com/location/mission-district/", scenario: "Italian dish route", scenarioDetail: "Prototype test lane: repeat a named Italian dish to exercise the Dish Expert path alongside cuisine progress.", fieldBrief: "The official Mission page describes this 18th Street record as the original Pizzeria Delfina, next to the Delfina trattoria.", timeline: [{ stamp: "ORIGINAL", label: "18th Street window", detail: "The official site identifies this as the original Pizzeria Delfina location in the Mission." }, { stamp: "SOURCE RECORD", label: "Wood-fired style", detail: "The official page describes wood-fired Neapolitan-style pizzas, salads, and pastas for pickup or delivery." }] },
+const kudoLabels: { key: KudoKey; label: string }[] = [{ key: "food", label: "Food" }, { key: "service", label: "Service" }, { key: "atmosphere", label: "Atmosphere" }];
+const waitOptions = [{ value: 0, label: "No wait" }, { value: 10, label: "~10 min" }, { value: 20, label: "~20 min" }, { value: 30, label: "~30 min" }, { value: 45, label: "45+ min" }];
+const navItems: { id: Tab; label: string; icon: typeof MapIcon }[] = [
+  { id: "map", label: "Map", icon: MapIcon }, { id: "places", label: "Places", icon: List }, { id: "circle", label: "Circle", icon: UsersRound },
+  { id: "visits", label: "My visits", icon: NotebookPen }, { id: "profile", label: "You", icon: UserRound },
 ];
 
-// The browser preview has no server-authorized Heat Check signal records.
-const previewHeatCheckSignals = new Map<string, Exclude<TrendFilter, "all">>();
+function read<T>(key: string, fallback: T): T { try { const raw = window.localStorage.getItem(key); return raw ? (JSON.parse(raw) as T) : fallback; } catch { return fallback; } }
+function write(key: string, value: unknown) { try { window.localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ } }
 
-const kudoLabels: { key: KudoKey; label: string; icon: typeof UtensilsCrossed }[] = [
-  { key: "food", label: "Food", icon: UtensilsCrossed }, { key: "service", label: "Service", icon: Sparkles }, { key: "atmosphere", label: "Atmosphere", icon: Footprints },
-];
+/** A 1–5 score set like the wait strip: numbered cells, the picked one filled in its status colour. */
+function ScoreStrip({ value, onChange, label }: { value: number; onChange: (score: number) => void; label: string }) {
+  return <div className="segmented is-score" role="radiogroup" aria-label={label}>{[1, 2, 3, 4, 5].map((score) => <button key={score} type="button" role="radio" aria-checked={score === value} className={score === value ? `is-on level-${scoreLevel(score)}` : ""} onClick={() => onChange(score)} aria-label={`${score} out of 5`}>{score}</button>)}</div>;
+}
+/** Read-only score: five pips. */
+function Pips({ value, label }: { value: number; label: string }) {
+  return <span className="pips" role="img" aria-label={`${label}: ${value} out of 5`}>{[1, 2, 3, 4, 5].map((score) => <i key={score} className={score <= value ? `is-on level-${scoreLevel(value)}` : ""} />)}</span>;
+}
 
-function prettyDate(date = new Date()) { return date.toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
-function overallRead(score: number) { return ["", "Not for me", "A few bright spots", "Glad I tried it", "Worth another table", "A keeper"][score] ?? ""; }
-
-function TasteScore({ value, onChange, compact = false, label }: { value: number; onChange?: (score: number) => void; compact?: boolean; label: string }) {
-  return <div className={`taste-score ${compact ? "is-compact" : ""}`} aria-label={label} role="group">{[1, 2, 3, 4, 5].map((score) => <button key={score} type="button" className={score <= value ? "is-picked" : ""} onClick={() => onChange?.(score)} disabled={!onChange} aria-pressed={score === value} aria-label={`${score} out of 5`}><Star size={compact ? 17 : 21} fill={score <= value ? "currentColor" : "none"} />{!compact && <span>{score}</span>}</button>)}</div>;
+function useClock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => { const id = window.setInterval(() => setNow(new Date()), 30000); return () => window.clearInterval(id); }, []);
+  return now.toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" });
 }
 
 export default function Home() {
-  const [tab, setTab] = useState<Tab>("explore");
-  const [selectedPlaceId, setSelectedPlaceId] = useState("base-camp");
+  const clock = useClock();
+  const [tab, setTab] = useState<Tab>(() => { const hash = window.location.hash.slice(1); return navItems.some((item) => item.id === hash) ? (hash as Tab) : "map"; });
+  const [lens, setLens] = useState<Lens>("busy");
+  const [timeWindow, setTimeWindow] = useState<TimeWindow>("now");
+  const [showSample, setShowSample] = useState(true);
+  const [restamp, setRestamp] = useState("");
+  const [selectedPlaceId, setSelectedPlaceId] = useState("delfina");
   const [isRecordOpen, setIsRecordOpen] = useState(false);
   const [isCaptureOpen, setIsCaptureOpen] = useState(false);
   const [isChecking, setIsChecking] = useState(false);
   const [isVerified, setIsVerified] = useState(false);
   const [overall, setOverall] = useState(0);
+  const [wait, setWait] = useState<number | null>(null);
   const [kudos, setKudos] = useState<Record<KudoKey, number>>({ food: 0, service: 0, atmosphere: 0 });
   const [review, setReview] = useState(""); const [dish, setDish] = useState(""); const [isPizzaDish, setIsPizzaDish] = useState(false);
   const [photoName, setPhotoName] = useState(""); const [photoUrl, setPhotoUrl] = useState("");
-  const [experiences, setExperiences] = useState<Experience[]>([]); const [query, setQuery] = useState("");
-  const [savedPlaceIds, setSavedPlaceIds] = useState<string[]>([]); const [cuisineFilter, setCuisineFilter] = useState("All"); const [cocktailFilter, setCocktailFilter] = useState(false); const [trendFilter, setTrendFilter] = useState<TrendFilter>("all");
-  const [planningNotes, setPlanningNotes] = useState<Record<string, string>>({}); const [dinnerDraftPlaceId, setDinnerDraftPlaceId] = useState(""); const [dinnerDraftNote, setDinnerDraftNote] = useState(""); const [circleComposerExperienceId, setCircleComposerExperienceId] = useState<string | undefined>(); const [isProofCardOpen, setIsProofCardOpen] = useState(false); const [pizzaCelebration, setPizzaCelebration] = useState<{ count: number; earned: boolean } | null>(null);
+  const [experiences, setExperiences] = useState<Experience[]>([]);
+  const [query, setQuery] = useState(""); const [sortKey, setSortKey] = useState<SortKey>("wait");
+  const [savedPlaceIds, setSavedPlaceIds] = useState<string[]>([]);
+  const [cuisineFilter, setCuisineFilter] = useState("All"); const [cocktailFilter, setCocktailFilter] = useState(false);
+  const [planningNotes, setPlanningNotes] = useState<Record<string, string>>({});
+  const [dinnerDraftPlaceId, setDinnerDraftPlaceId] = useState(""); const [dinnerDraftNote, setDinnerDraftNote] = useState("");
+  const [circleComposerExperienceId, setCircleComposerExperienceId] = useState<string | undefined>();
+  const [isProofCardOpen, setIsProofCardOpen] = useState(false);
+  const [pizzaCelebration, setPizzaCelebration] = useState<{ count: number; earned: boolean } | null>(null);
 
-  useEffect(() => { const stored = window.localStorage.getItem("tasteproof-prototype-experiences"); const saved = window.localStorage.getItem("tasteproof-prototype-saved-places"); const notes = window.localStorage.getItem("tasteproof-prototype-planning-notes"); const dinnerDraft = window.localStorage.getItem("tasteproof-prototype-dinner-draft"); if (stored) setExperiences(JSON.parse(stored) as Experience[]); if (saved) setSavedPlaceIds(JSON.parse(saved) as string[]); if (notes) setPlanningNotes(JSON.parse(notes) as Record<string, string>); if (dinnerDraft) { const parsed = JSON.parse(dinnerDraft) as { placeId?: string; note?: string }; setDinnerDraftPlaceId(parsed.placeId ?? ""); setDinnerDraftNote(parsed.note ?? ""); } }, []);
+  useEffect(() => {
+    setExperiences(read<Experience[]>("tasteproof-prototype-experiences", []));
+    setSavedPlaceIds(read<string[]>("tasteproof-prototype-saved-places", []));
+    setPlanningNotes(read<Record<string, string>>("tasteproof-prototype-planning-notes", {}));
+    setShowSample(read<boolean>("tasteproof-prototype-show-sample", true));
+    const draft = read<{ placeId?: string; note?: string }>("tasteproof-prototype-dinner-draft", {});
+    setDinnerDraftPlaceId(draft.placeId ?? ""); setDinnerDraftNote(draft.note ?? "");
+  }, []);
+
   const selectedPlace = places.find((place) => place.id === selectedPlaceId) ?? places[0];
-  const filteredPlaces = useMemo(() => { let scoped = cuisineFilter === "All" ? places : places.filter((place) => place.cuisinePath === cuisineFilter); if (cocktailFilter) scoped = scoped.filter((place) => place.hasOfficialCocktailSample); if (trendFilter !== "all") scoped = scoped.filter((place) => previewHeatCheckSignals.get(place.id) === trendFilter); return scoped; }, [cocktailFilter, cuisineFilter, trendFilter]);
-  const results = useMemo(() => filteredPlaces.filter((place) => `${place.name} ${place.cuisine} ${place.district}`.toLowerCase().includes(query.toLowerCase())), [filteredPlaces, query]);
+  const notices = useMemo(() => Object.fromEntries(places.map((place) => [place.id, noticeFor(place.id, timeWindow, showSample, experiences)])) as Record<string, Notice | null>, [timeWindow, showSample, experiences]);
+  const nowNotices = useMemo(() => Object.fromEntries(places.map((place) => [place.id, noticeFor(place.id, "now", showSample, experiences)])) as Record<string, Notice | null>, [showSample, experiences]);
+  const lensSorted = useMemo(() => [...places].sort((a, b) => {
+    const na = notices[a.id], nb = notices[b.id];
+    if (!na || !nb) return na ? -1 : nb ? 1 : 0;
+    return lens === "busy" ? na.wait - nb.wait : lens === "food" ? nb.food - na.food : nb.service - na.service;
+  }), [notices, lens]);
+  const filteredPlaces = useMemo(() => {
+    let scoped = cuisineFilter === "All" ? places : places.filter((place) => place.cuisinePath === cuisineFilter);
+    if (cocktailFilter) scoped = scoped.filter((place) => place.hasOfficialCocktailSample);
+    scoped = scoped.filter((place) => `${place.name} ${place.cuisine} ${place.address}`.toLowerCase().includes(query.toLowerCase()));
+    return [...scoped].sort((a, b) => {
+      if (sortKey === "name") return a.name.localeCompare(b.name);
+      const na = nowNotices[a.id], nb = nowNotices[b.id];
+      if (!na || !nb) return na ? -1 : nb ? 1 : a.name.localeCompare(b.name);
+      return sortKey === "wait" ? na.wait - nb.wait : sortKey === "food" ? nb.food - na.food : nb.service - na.service;
+    });
+  }, [cocktailFilter, cuisineFilter, query, sortKey, nowNotices]);
   const selectedExperiences = experiences.filter((experience) => experience.placeId === selectedPlaceId);
   const uniqueVisitedPlaces = new Set(experiences.map((experience) => experience.placeId)).size;
   const dishPaths = useMemo(() => { const tally = new Map<string, number>(); experiences.filter((experience) => experience.dish.trim()).forEach((experience) => tally.set(experience.dish.trim(), (tally.get(experience.dish.trim()) ?? 0) + 1)); return Array.from(tally.entries()).sort((a, b) => b[1] - a[1]); }, [experiences]);
@@ -80,47 +110,264 @@ export default function Home() {
   const pizzaExpertEarned = pizzaVisits.length >= 3;
   const cuisineFilters = ["All", ...Array.from(new Set(places.map((place) => place.cuisinePath)))];
   const comparison = selectedExperiences.length >= 2 ? { latest: selectedExperiences[0], previous: selectedExperiences[1], delta: selectedExperiences[0].overall - selectedExperiences[1].overall } : null;
+  const italianCount = experiences.filter((experience) => experience.cuisinePath === "Italian").length;
 
+  function go(next: Tab) { setTab(next); setIsRecordOpen(false); window.history.replaceState(null, "", next === "map" ? window.location.pathname : `#${next}`); window.scrollTo({ top: 0 }); }
   function openRecord(placeId: string) { setSelectedPlaceId(placeId); setIsRecordOpen(true); }
-  function openCapture() { setIsRecordOpen(false); setIsCaptureOpen(true); setIsChecking(false); setIsVerified(false); setOverall(0); setKudos({ food: 0, service: 0, atmosphere: 0 }); setReview(""); setDish(""); setIsPizzaDish(false); setPhotoName(""); setPhotoUrl(""); }
+  function openCapture(placeId = selectedPlaceId) { setSelectedPlaceId(placeId); setIsRecordOpen(false); setIsCaptureOpen(true); setIsChecking(false); setIsVerified(false); setOverall(0); setWait(null); setKudos({ food: 0, service: 0, atmosphere: 0 }); setReview(""); setDish(""); setIsPizzaDish(false); setPhotoName(""); setPhotoUrl(""); }
   function testVisitCheck() { setIsChecking(true); window.setTimeout(() => { setIsChecking(false); setIsVerified(true); }, 900); }
   function selectImage(event: React.ChangeEvent<HTMLInputElement>) { const file = event.currentTarget.files?.[0]; if (!file) return; setPhotoName(file.name); setPhotoUrl(URL.createObjectURL(file)); }
-  function saveExperience(event: FormEvent<HTMLFormElement>) { event.preventDefault(); if (!isVerified || !overall) return; const qualifiesPizza = selectedPlace.cuisinePath === "Italian" && isPizzaDish && Boolean(dish.trim()); const nextPizzaCount = pizzaVisits.length + (qualifiesPizza ? 1 : 0); const created: Experience = { id: crypto.randomUUID(), placeId: selectedPlace.id, place: selectedPlace.name, cuisinePath: selectedPlace.cuisinePath, overall, kudos, dish: dish.trim(), review: review.trim(), photoName: photoName || undefined, photoUrl: photoUrl || undefined, pizzaVisit: qualifiesPizza, savedAt: prettyDate() }; const next = [created, ...experiences]; setExperiences(next); window.localStorage.setItem("tasteproof-prototype-experiences", JSON.stringify(next)); setIsCaptureOpen(false); if (qualifiesPizza) { setTab("profile"); setPizzaCelebration({ count: nextPizzaCount, earned: nextPizzaCount >= 3 }); } else { setTab("visits"); } }
-  function clearExperiences() { window.localStorage.removeItem("tasteproof-prototype-experiences"); setExperiences([]); }
-  function toggleSavedPlace(placeId: string) { setSavedPlaceIds((current) => { const next = current.includes(placeId) ? current.filter((id) => id !== placeId) : [...current, placeId]; window.localStorage.setItem("tasteproof-prototype-saved-places", JSON.stringify(next)); return next; }); }
-  function savePlanningNote(placeId: string, note: string) { setPlanningNotes((current) => { const next = { ...current, [placeId]: note }; window.localStorage.setItem("tasteproof-prototype-planning-notes", JSON.stringify(next)); return next; }); }
-  function saveDinnerDraft(placeId: string, note: string) { setDinnerDraftPlaceId(placeId); setDinnerDraftNote(note); window.localStorage.setItem("tasteproof-prototype-dinner-draft", JSON.stringify({ placeId, note })); }
+  function toggleSample() { setShowSample((current) => { write("tasteproof-prototype-show-sample", !current); return !current; }); }
+  function saveExperience(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!isVerified || !overall) return;
+    const qualifiesPizza = selectedPlace.cuisinePath === "Italian" && isPizzaDish && Boolean(dish.trim());
+    const nextPizzaCount = pizzaVisits.length + (qualifiesPizza ? 1 : 0);
+    const created: Experience = { id: crypto.randomUUID(), placeId: selectedPlace.id, place: selectedPlace.name, cuisinePath: selectedPlace.cuisinePath, overall, kudos, dish: dish.trim(), review: review.trim(), photoName: photoName || undefined, photoUrl: photoUrl || undefined, pizzaVisit: qualifiesPizza, savedAt: prettyDate(), wait: wait ?? undefined, createdAt: new Date().toISOString() };
+    const next = [created, ...experiences];
+    setExperiences(next); write("tasteproof-prototype-experiences", next);
+    setIsCaptureOpen(false); setTimeWindow("now"); setRestamp(created.id);
+    if (qualifiesPizza) { setTab("profile"); setPizzaCelebration({ count: nextPizzaCount, earned: nextPizzaCount >= 3 }); } else { go("map"); }
+  }
+  function clearExperiences() { try { window.localStorage.removeItem("tasteproof-prototype-experiences"); } catch { /* storage unavailable */ } setExperiences([]); }
+  function toggleSavedPlace(placeId: string) { setSavedPlaceIds((current) => { const next = current.includes(placeId) ? current.filter((id) => id !== placeId) : [...current, placeId]; write("tasteproof-prototype-saved-places", next); return next; }); }
+  function savePlanningNote(placeId: string, note: string) { setPlanningNotes((current) => { const next = { ...current, [placeId]: note }; write("tasteproof-prototype-planning-notes", next); return next; }); }
+  function saveDinnerDraft(placeId: string, note: string) { setDinnerDraftPlaceId(placeId); setDinnerDraftNote(note); write("tasteproof-prototype-dinner-draft", { placeId, note }); }
 
-  return <div className="tasteproof-shell taste-loop-shell">
-    <header className="site-header"><button className="brand-lockup" type="button" onClick={() => { setTab("explore"); setIsRecordOpen(false); }} aria-label="Tasteproof home"><TasteproofMark className="brand-mark" /><span><strong>Tasteproof</strong><small>Your dinners. Your story.</small></span></button><button className="header-location" type="button" onClick={() => setTab("places")}><MapPin size={15} /> Explore sourced places <ChevronRight size={15} /></button><button className="header-action" type="button" onClick={openCapture}><Camera size={18} /> <span>Share a moment</span></button></header>
-    <main className="app-canvas">
-      {tab === "explore" && <SocialHome places={places} experiences={experiences} savedPlaceIds={savedPlaceIds} draftPlaceId={dinnerDraftPlaceId} draftNote={dinnerDraftNote} composerExperienceId={circleComposerExperienceId} onComposerHandled={() => setCircleComposerExperienceId(undefined)} onDraftPlaceChange={(placeId) => saveDinnerDraft(placeId, dinnerDraftNote)} onDraftNoteChange={(note) => saveDinnerDraft(dinnerDraftPlaceId, note)} onOpenPlace={openRecord} onOpenPlaces={() => setTab("places")} onOpenProfile={() => setTab("profile")} onCapture={openCapture} />}{false && <section className="explore-view" aria-label="Explore nearby places">
-        <aside className="explore-rail"><p className="eyebrow"><ShieldCheck size={14} /> Real-place pilot · Mission</p><h1>You were here. Keep the record.</h1><p className="rail-intro">These source-linked records show how a verified visit could outlive the crowd opinion and tell a more useful personal story.</p>
-          <div className="route-passport"><span className="passport-stamp"><CircleUserRound size={16} /></span><div><b>JJ’s taste dossier</b><small>{savedPlaceIds.length} saved table{savedPlaceIds.length === 1 ? "" : "s"} · {experiences.length} visit record{experiences.length === 1 ? "" : "s"}</small></div><button type="button" onClick={() => setTab("profile")}>View profile <ChevronRight size={15} /></button></div>
-          <div className="explore-filter-row"><label className="search-box"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a place" aria-label="Find a place" /></label><button className={`explore-cocktail-filter ${cocktailFilter ? "is-active" : ""}`} type="button" onClick={() => setCocktailFilter((current) => !current)} aria-pressed={cocktailFilter} aria-label="Filter to source-supported cocktail menu samples"><Wine size={17} /><span>Cocktails</span></button></div><div style={{ display: "flex", gap: 6, margin: "-5px 0 12px" }} aria-label="Filter by authorized recent review trends"><button type="button" onClick={() => setTrendFilter((current) => current === "fire" ? "all" : "fire")} aria-pressed={trendFilter === "fire"} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "7px 9px", color: trendFilter === "fire" ? "#fff" : "#b54117", background: trendFilter === "fire" ? "#c55316" : "#f9e1ce", border: "1px solid #e6a071", fontSize: 10, fontWeight: 800 }}><Flame size={14} /> Fire now</button><button type="button" onClick={() => setTrendFilter((current) => current === "ice" ? "all" : "ice")} aria-pressed={trendFilter === "ice"} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "7px 9px", color: trendFilter === "ice" ? "#fff" : "#276b8a", background: trendFilter === "ice" ? "#276b8a" : "#dceef4", border: "1px solid #8ec7dc", fontSize: 10, fontWeight: 800 }}><Snowflake size={14} /> Ice now</button></div>{trendFilter !== "all" && <p style={{ display: "flex", alignItems: "flex-start", gap: 6, margin: "-2px 0 11px", color: "var(--ink-soft)", fontSize: 10, lineHeight: 1.45 }}>{trendFilter === "fire" ? <Flame size={14} color="#c55316" /> : <Snowflake size={14} color="#276b8a" />} This preview has no authorized review-signal service connected, so it will not label any restaurant as {trendFilter === "fire" ? "hot" : "cold"}.</p>}
-          <div className="place-list" aria-label="Source-linked pilot locations">{results.map((place, index) => <button key={place.id} className={`place-list-item ${place.id === selectedPlaceId ? "is-selected" : ""}`} type="button" onClick={() => openRecord(place.id)}><span className={`place-index tone-${place.tone}`}>0{index + 1}</span><span className="place-list-copy"><strong>{place.name}</strong><small>{place.address} · {place.district}</small><em><span className="mini-stamp"><ShieldCheck size={10} /></span> {place.scenario} · prototype state</em></span><ChevronRight size={18} /></button>)}{results.length === 0 && <p className="empty-search">{trendFilter !== "all" ? `No current ${trendFilter === "fire" ? "Fire" : "Ice"} signals are available in this preview. Clear the trend filter to see sourced places.` : cocktailFilter ? "No source-supported cocktail sample matches this search. Clear Cocktails or try another term." : "No pilot location matches that search."}</p>}</div><HeatCheckSandbox />
-          <div className="proof-legend"><ShieldCheck size={17} /><span><b>Factual place context, not seeded opinion.</b> Names, category, and address are sourced. Prototype states are illustrative only.</span></div>
+  const selectedNotice = notices[selectedPlace.id];
+
+  return <div className="app">
+    <a className="skip-link" href="#main">Skip to content</a>
+    <header className="topbar">
+      <button className="brand" type="button" onClick={() => go("map")} aria-label="Tasteproof, back to the map"><TasteproofMark className="brand-mark" /><span>Tasteproof</span></button>
+      <nav className="topnav" aria-label="Primary">{navItems.map(({ id, label }) => <button key={id} type="button" className={tab === id ? "is-active" : ""} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}>{label}</button>)}</nav>
+      <div className="topbar-end">
+        <span className="where"><b>Mission, SF</b><span>{clock}</span></span>
+        <button className="btn btn-ink topbar-report" type="button" onClick={() => openCapture()}><Plus size={18} /> <span>Post a report</span></button>
+      </div>
+    </header>
+
+    <main id="main" className="main">
+      {tab === "map" && <section className="map-page" aria-labelledby="map-title">
+        <h1 id="map-title" className="sr-only">Live notices near you</h1>
+        <div className="map-column">
+          <div className="map-controls">
+            <div className="segmented" role="radiogroup" aria-label="Time">{windows.map((item) => <button key={item.id} type="button" role="radio" aria-checked={timeWindow === item.id} className={timeWindow === item.id ? "is-on" : ""} onClick={() => setTimeWindow(item.id)}><span className="label-long">{item.label}</span><span className="label-short" aria-hidden>{item.short}</span></button>)}</div>
+            <div className="segmented is-lens" role="radiogroup" aria-label="Colour the map by">{lenses.map((item) => <button key={item.id} type="button" role="radio" aria-checked={lens === item.id} className={lens === item.id ? "is-on" : ""} onClick={() => setLens(item.id)}>{item.label}</button>)}</div>
+          </div>
+          <div className="map-frame">
+            <LiveMap places={places} notices={notices} lens={lens} selectedId={selectedPlace.id} onSelect={setSelectedPlaceId} issueKey={`${lens}-${timeWindow}-${showSample}`} showSample={showSample} />
+          </div>
+          <div className="map-legend" aria-label="Map key">
+            {legend[lens].map((item) => <span key={item.level}><i className={`swatch level-${item.level}`} aria-hidden /> <span className="label-long">{item.label}</span><span className="label-short">{item.label.split(" · ")[0]}</span></span>)}
+            <span><i className="flag-key" aria-hidden><TriangleAlert size={11} strokeWidth={2.5} /></i> <span className="label-long">Service struggling</span><span className="label-short">Service</span></span>
+          </div>
+        </div>
+        <aside className="map-rail" aria-label="Selected place">
+          <Placard place={selectedPlace} notice={selectedNotice} window={timeWindow} saved={savedPlaceIds.includes(selectedPlace.id)} onReport={() => openCapture(selectedPlace.id)} onOpen={() => openRecord(selectedPlace.id)} onSave={() => toggleSavedPlace(selectedPlace.id)} restamp={restamp} />
+          <section className="nearby" aria-labelledby="nearby-title">
+            <div className="nearby-head"><h2 id="nearby-title">Nearby, by {lens === "busy" ? "shortest wait" : lens === "food" ? "best food" : "best service"}</h2>{showSample && <SourceStamp source="sample" />}</div>
+            <div className="notice-list">{lensSorted.map((place) => <NoticeRow key={place.id} place={place} notice={notices[place.id]} lens={lens} selected={place.id === selectedPlace.id} onSelect={() => setSelectedPlaceId(place.id)} />)}</div>
+          </section>
+          <p className="sample-note">{showSample ? <>Live conditions shown here are <b>sample data</b> for this prototype, not real opinions of these restaurants. Your own reports replace them.</> : <>Sample conditions are off. Only your own reports appear.</>} <button className="link-btn" type="button" onClick={toggleSample}>{showSample ? "Hide sample data" : "Show sample data"}</button></p>
         </aside>
-        <section className="map-stage" aria-label="Illustrated Mission District pilot map"><img className="map-art" src="/manus-storage/tasteproof-neighbourhood-map_15cf7f92.jpg" alt="Editorial map texture for San Francisco’s Mission District" /><div className="map-grid" aria-hidden="true" /><div className="map-label map-label-top">MISSION PILOT / {String(filteredPlaces.length).padStart(2, "0")} SOURCED PLACES</div><div className="map-label map-label-bottom">YOU ARE HERE · TEST MODE</div><div className="map-coordinate coordinate-one">N 37°45.12′ · W 122°25.33′</div><div className="map-coordinate coordinate-two">M-07 / FIELD GRID</div><div className="receipt-fragment"><span>PILOT LOG</span><b>{String(filteredPlaces.length).padStart(2, "0")}</b><small>SOURCED PLACES</small></div><div className="route-line route-one" aria-hidden="true" /><div className="route-line route-two" aria-hidden="true" />{filteredPlaces.map((place, index) => <button key={place.id} className={`map-pin pin-${index + 1} ${place.id === selectedPlaceId ? "is-active" : ""}`} type="button" onClick={() => openRecord(place.id)} aria-label={`Open ${place.name}`}><MapPin size={19} fill="currentColor" /><span>{place.name}</span></button>)}<div className="you-are-here"><span /><LocateFixed size={18} /> Your test location</div><div className="map-toolbox"><button type="button" aria-label="Recenter prototype map"><Navigation size={19} /></button><button type="button" aria-label="Map layer details"><span>+</span></button></div><div className="map-microcard"><span className="stamp-icon"><ShieldCheck size={13} /></span><div><b>Check in, then compare your own visits.</b><small>Source-linked place details appear in every record.</small></div></div></section>
       </section>}
 
-      {tab === "places" && <section className="places-view" aria-label="Mission pilot places"><section className="places-hero"><div><p className="eyebrow"><MapPin size={14} /> Mission District location pilot</p><h1>Six sourced places. One record at a time.</h1><p>Browse the source-linked location records in this test set. The Italian route includes three distinct tables for testing a user-earned Taste Maker path, never a borrowed crowd rating.</p></div><div className="place-count-card"><b>{String(filteredPlaces.length).padStart(2, "0")}</b><span>matching places<br />in this pilot</span></div></section><section className="places-catalogue"><div className="catalogue-intro"><p className="eyebrow"><Compass size={14} /> Explore a documented place</p><h2>Choose the table, then make the record yours.</h2><p>Use the map for neighbourhood context or open a card for address, official source, and the visit scenario to test.</p><div className="cuisine-filter" aria-label="Filter places by cuisine and sourced menu category"><button type="button" className={`cocktail-catalogue-filter ${cocktailFilter ? "is-active" : ""}`} onClick={() => setCocktailFilter((current) => !current)} aria-pressed={cocktailFilter}><Wine size={13} /> Cocktails</button>{cuisineFilters.map((filter) => <button type="button" key={filter} className={cuisineFilter === filter ? "is-active" : ""} onClick={() => setCuisineFilter(filter)}>{filter}</button>)}</div>{cocktailFilter && <p className="cocktail-filter-note"><Wine size={14} /> Showing only places with an explicit Cocktails category in a dated first-party menu sample. Confirm current drinks with the restaurant.</p>}</div><div className="catalogue-list">{filteredPlaces.map((place, index) => { const personalExperience = experiences.find((experience) => experience.placeId === place.id); return <article className={`catalogue-card tone-${place.tone}`} key={place.id}><div className="catalogue-number">0{index + 1}</div><div><p className="catalogue-type">{place.cuisine}</p><h3>{place.name}</h3><p className="catalogue-address"><MapPin size={15} /> {place.address} · {place.district}</p><div className="catalogue-scenario"><span className="mini-stamp"><ShieldCheck size={10} /></span><span><b>{place.scenario}</b><small>Prototype scenario, not a business claim</small></span></div></div><div className="catalogue-actions"><button type="button" onClick={() => toggleSavedPlace(place.id)}><Bookmark size={14} fill={savedPlaceIds.includes(place.id) ? "currentColor" : "none"} /> {savedPlaceIds.includes(place.id) ? "Saved" : "Save table"}</button><button type="button" onClick={() => { if (personalExperience) { setCircleComposerExperienceId(personalExperience.id); setTab("explore"); } else { setSelectedPlaceId(place.id); openCapture(); } }}><Camera size={14} /> {personalExperience ? "Share your moment" : "Log a moment"}</button><button type="button" onClick={() => openRecord(place.id)}>Open record <ChevronRight size={15} /></button><a href={place.sourceUrl} target="_blank" rel="noreferrer">View source <ArrowUpRight size={13} /></a></div></article>; })}{filteredPlaces.length === 0 && <div className="catalogue-empty"><Wine size={22} /><b>No sourced cocktail sample matches.</b><span>Try another cuisine or clear Cocktails. This filter does not make a current availability claim.</span><button type="button" onClick={() => setCocktailFilter(false)}>Clear Cocktails</button></div>}</div></section><aside className="source-disclaimer places-disclaimer"><ShieldCheck size={18} /><div><b>What is real in this pilot</b><p>Restaurant name, category, address, and official source link are factual location context. All scenario labels are interface demonstrations only. This view intentionally contains no seeded reviews, ratings, popularity data, or fabricated visit history.</p></div></aside></section>}
-      {tab === "visits" && <section className="visits-view" aria-label="Your logged experiences"><div className="visits-intro"><p className="eyebrow"><FileText size={14} /> JJ’s living restaurant journal</p><h1>Every visit gets its own page.</h1><p>Come back to the same place next week and log a different mood, dish, or table. Tasteproof keeps the record in sequence.</p><button className="ink-button" type="button" onClick={openCapture}><Plus size={17} /> Log today’s visit</button></div><div className="visit-timeline">{experiences.length === 0 ? <article className="empty-note-card"><div className="empty-note-icon"><PencilLine size={29} /></div><h2>First page waiting.</h2><p>Open a source-linked place record, pass the prototype table check, then add the score and kudos for this meal.</p><button className="saffron-button" type="button" onClick={() => setTab("places")}>Browse places <ArrowUpRight size={17} /></button></article> : experiences.map((experience, index) => <article key={experience.id} className="experience-card"><div className="experience-date"><span>VISIT {String(experiences.length - index).padStart(2, "0")}</span><b>{experience.savedAt}</b></div><div className="experience-main"><p className="note-place"><MapPin size={17} /> {experience.place}</p><div className="experience-scoreline"><TasteScore value={experience.overall} label="Overall score" compact /><strong>{experience.overall}/5</strong><span>{overallRead(experience.overall)}</span></div>{experience.dish && <p className="dish-line"><UtensilsCrossed size={15} /> {experience.dish}</p>}{experience.pizzaVisit && <p className="pizza-visit-stamp"><Sparkles size={14} /> Counts toward Pizza Expert</p>}{experience.review ? <p className="review-copy">“{experience.review}”</p> : <p className="review-copy muted-note">Score and kudos saved without a full review.</p>}</div><div className="kudo-summary">{kudoLabels.map(({ key, label, icon: Icon }) => experience.kudos[key] ? <span key={key}><Icon size={14} /> {label} {experience.kudos[key]}/5</span> : null)}</div>{experience.photoUrl ? <div className="visit-photo"><img src={experience.photoUrl} alt={`User-selected upload for ${experience.place}`} /><small><FileImage size={13} /> {experience.photoName}</small></div> : null}</article>)}{experiences.length > 0 && <button className="text-button clear-history" type="button" onClick={clearExperiences}>Clear browser test history</button>}</div></section>}
+      {tab === "places" && <section className="page" aria-labelledby="places-title">
+        <header className="page-head"><div><h1 id="places-title">Places</h1><p>Six source-linked Mission restaurants, with tonight’s notice on each.</p></div></header>
+        <div className="toolbar">
+          <label className="search"><Search size={18} aria-hidden /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, cuisine, or street" aria-label="Search places" /></label>
+          <label className="sort"><span>Sort</span><select value={sortKey} onChange={(event) => setSortKey(event.target.value as SortKey)}><option value="wait">Shortest wait</option><option value="food">Best food tonight</option><option value="service">Best service tonight</option><option value="name">A to Z</option></select></label>
+        </div>
+        <div className="chips" role="group" aria-label="Filter places">{cuisineFilters.map((filter) => <button type="button" key={filter} className={cuisineFilter === filter ? "is-on" : ""} aria-pressed={cuisineFilter === filter} onClick={() => setCuisineFilter(filter)}>{filter}</button>)}<button type="button" className={cocktailFilter ? "is-on" : ""} aria-pressed={cocktailFilter} onClick={() => setCocktailFilter((current) => !current)}><Wine size={15} aria-hidden /> Cocktails</button></div>
+        {cocktailFilter && <p className="field-help">Cocktails uses a dated first-party menu sample. Check current drinks with the restaurant.</p>}
+        <div className="place-table" role="list">{filteredPlaces.map((place) => {
+          const notice = nowNotices[place.id];
+          const personal = experiences.find((experience) => experience.placeId === place.id);
+          const level = notice ? busyLevel(notice.wait) : "none";
+          return <article className="place-row" role="listitem" key={place.id}>
+            <span className={`place-row-status level-${level}`}><b>{notice ? `${notice.wait}m` : "—"}</b><small>{busyWords[level]}</small></span>
+            <div className="place-row-copy">
+              <h3><button type="button" className="link-title" onClick={() => openRecord(place.id)}>{place.name}</button></h3>
+              <p>{place.cuisine} · {place.address} · {place.walkMinutes} min walk</p>
+              {notice && <p className="place-row-scores"><span><i className={`swatch level-${scoreLevel(notice.food)}`} aria-hidden /> Food {notice.food.toFixed(1)}</span><span><i className={`swatch level-${scoreLevel(notice.service)}`} aria-hidden /> Service {notice.service.toFixed(1)}</span><SourceStamp source={notice.source} /></p>}
+            </div>
+            <div className="place-row-actions">
+              <button className={`btn btn-icon ${savedPlaceIds.includes(place.id) ? "is-on" : ""}`} type="button" onClick={() => toggleSavedPlace(place.id)} aria-pressed={savedPlaceIds.includes(place.id)} aria-label={savedPlaceIds.includes(place.id) ? `Remove ${place.name} from saved` : `Save ${place.name}`}><Bookmark size={18} fill={savedPlaceIds.includes(place.id) ? "currentColor" : "none"} /></button>
+              {personal && <button className="btn btn-line" type="button" onClick={() => { setCircleComposerExperienceId(personal.id); go("circle"); }}>Share</button>}
+              <button className="btn btn-ink" type="button" onClick={() => openCapture(place.id)}>Report</button>
+            </div>
+          </article>;
+        })}
+          {filteredPlaces.length === 0 && <EmptyNotice band="No match" title="No places match" action={<button className="btn btn-line" type="button" onClick={() => { setQuery(""); setCuisineFilter("All"); setCocktailFilter(false); }}>Clear filters</button>}>{cocktailFilter ? "No place with a sourced cocktail menu matches. Clear Cocktails or try another search." : "Try another name or cuisine."}</EmptyNotice>}
+        </div>
+        <p className="sample-note">Names, cuisines, addresses, and links come from each restaurant’s official site. {showSample ? "Waits and scores are sample data." : "Waits and scores appear once you report."}</p>
+      </section>}
 
-      {tab === "profile" && <section className="profile-view" aria-label="JJ’s Tasteproof profile"><section className="profile-hero"><div className="profile-identity"><div className="profile-avatar">JJ</div><div><p className="eyebrow">Taste dossier · prototype profile</p><h1>JJ’s table record.</h1><p>Built from documented local experiences. A title is earned through consistent checked-in visits, never pre-filled.</p></div></div><div className="profile-count"><b>{String(experiences.length).padStart(2, "0")}</b><span>verified visit<br />record{experiences.length === 1 ? "" : "s"}</span></div></section>
-        <section className="profile-strip"><div><span className="profile-strip-icon"><Bookmark size={17} /></span><b>{savedPlaceIds.length}</b><small>tables saved for later</small></div><div><span className="profile-strip-icon"><MapPin size={17} /></span><b>{uniqueVisitedPlaces}</b><small>places personally logged</small></div><div><span className="profile-strip-icon"><Trophy size={17} /></span><b>{experiences.filter((experience) => experience.cuisinePath === "Italian").length}/5</b><small>Italian Taste Maker test path</small></div><div><span className="profile-strip-icon"><UtensilsCrossed size={17} /></span><b>{pizzaVisits.length}/3</b><small>Pizza Expert test path</small></div></section>
-        <section className="proof-card-preview"><div><p className="eyebrow"><CircleUserRound size={14} /> Public profile preview</p><h2>What a Taste Maker proof card could show.</h2><p>This preview has no earned title yet. It demonstrates how an individual’s verified record can be presented without using follower counts or seeded endorsement.</p></div><button className="ink-button" type="button" onClick={() => setIsProofCardOpen(true)}>Preview JJ’s proof card <ArrowUpRight size={17} /></button></section>
-        <section className="saved-tables"><div><p className="eyebrow"><Bookmark size={14} /> Saved tables</p><h2>Places waiting for a visit.</h2></div><div className="saved-table-list">{savedPlaceIds.length ? places.filter((place) => savedPlaceIds.includes(place.id)).map((place) => <article key={place.id} className="saved-table-card"><button type="button" onClick={() => openRecord(place.id)}><MapPin size={16} /><span><b>{place.name}</b><small>{place.cuisine} · {place.address}</small></span><ChevronRight size={16} /></button><label><span>Private planning note</span><textarea value={planningNotes[place.id] ?? ""} onChange={(event) => savePlanningNote(place.id, event.target.value)} placeholder="Dish to try, reason to return, or occasion…" maxLength={180} /></label><button className="log-saved-visit" type="button" onClick={() => { setSelectedPlaceId(place.id); openCapture(); }}><Plus size={15} /> Log this visit</button></article>) : <p className="saved-empty">Save a place from the Places catalogue to keep it in your personal dossier.</p>}</div></section>
-        <section className="profile-ledger"><div className="profile-ledger-intro"><p className="eyebrow"><Trophy size={14} /> Taste Maker pathways</p><h2>Earn the title by showing up.</h2><p>Five dated, local, verified visits within a cuisine earn a Taste Maker title in this prototype. The Italian lane is ready for you to test with your own logged visits. The logic is visible so the status never feels mysterious.</p></div><div className="path-cards">{["Nepalese", "Mexican", "Thai", "Italian"].map((path) => { const count = experiences.filter((experience) => experience.cuisinePath === path).length; const earned = count >= 5; return <article key={path} className={`path-card ${earned ? "is-earned" : ""} ${path === "Italian" ? "is-test-route" : ""}`}><div className="path-icon">{earned ? <Crown size={20} /> : <ShieldCheck size={20} />}</div><p>{earned ? "Taste Maker earned" : path === "Italian" ? "Badge test route" : "Verified cuisine route"}</p><h3>{path} {earned ? "Taste Maker" : "Taste Maker path"}</h3><div className="progress-track"><span style={{ width: `${Math.min(count / 5, 1) * 100}%` }} /></div><small>{count} of 5 local verified visits</small><button type="button" onClick={() => { setSelectedPlaceId(path === "Nepalese" ? "base-camp" : path === "Mexican" ? "papalote" : path === "Thai" ? "lers-ros" : "delfina"); setTab("explore"); }}>Inspect route <ChevronRight size={14} /></button></article>; })}</div></section>
-        <section className="pizza-expert-section"><div><p className="eyebrow"><UtensilsCrossed size={14} /> Italian dish route</p><h2>Pizza Expert begins with a named pie.</h2><p>Mark an Italian visit as a pizza dish and name what you ate. Three of your own verified pizza entries earn the Pizza Expert title in this prototype.</p><button className="ink-button" type="button" onClick={() => { setSelectedPlaceId("pizzeria-delfina"); openCapture(); }}>Log a pizza visit <ArrowUpRight size={17} /></button></div><article className={`pizza-expert-card ${pizzaExpertEarned ? "is-earned" : ""} ${pizzaCelebration ? "is-celebrating" : ""}`}><div className="pizza-expert-mark">{pizzaExpertEarned ? <Crown size={25} /> : <UtensilsCrossed size={25} />}</div><p>{pizzaExpertEarned ? "Dish Expert earned" : "Dish Expert route"}</p><h3>{pizzaExpertEarned ? "Pizza Expert" : "Pizza Expert in progress"}</h3><div className="pizza-progress-wrap" aria-label={`${pizzaVisits.length} of 3 Pizza Expert entries`}><div className="pizza-progress-rail"><span className="pizza-progress-fill" style={{ width: `${Math.min(pizzaVisits.length / 3, 1) * 100}%` }} /></div><div className="pizza-progress-steps" aria-hidden="true">{[1, 2, 3].map((step) => <span key={step} className={pizzaVisits.length >= step ? "is-complete" : ""}>{pizzaVisits.length >= step ? <Check size={12} /> : step}</span>)}</div></div><small>{pizzaVisits.length} of 3 verified pizza entries · {pizzaPlaceCount} Italian place{pizzaPlaceCount === 1 ? "" : "s"} represented</small><div className="pizza-route-rule"><ShieldCheck size={16} /><span>Only user-created, verified Italian entries with a named pizza dish count. No seeded score or review data is used.</span></div></article></section>
-        <section className="dish-path-section profile-dish-section"><div><p className="eyebrow"><Sparkles size={14} /> Other dish detail routes</p><h2>Become the person who knows the dish.</h2><p>Repeat the same named dish at any restaurant three times to earn a Dish Expert title. The route starts only after you name a dish in your own logged visit.</p></div><div className="dish-path-list">{dishPaths.length === 0 ? <div className="dish-empty"><UtensilsCrossed size={22} /><b>No dish route has started.</b><span>Log a visit, name a dish, and return to compare the next table.</span></div> : dishPaths.map(([dishName, count]) => <div className="dish-row" key={dishName}><span className="dish-chip">{dishName}</span><div className="progress-track"><span style={{ width: `${Math.min(count / 3, 1) * 100}%` }} /></div><small>{count} of 3 visits</small></div>)}</div></section>
-        <aside className="source-disclaimer"><ShieldCheck size={18} /><div><b>Data provenance in this pilot</b><p>Restaurant name, category, address, and official source link are factual research context. Every route label, including the Italian badge, comparison, and dish lanes, is an interaction scenario only, not a crowd rating or claim about the business.</p></div></aside>
+      {tab === "circle" && <SocialHome places={places} experiences={experiences} savedPlaceIds={savedPlaceIds} draftPlaceId={dinnerDraftPlaceId} draftNote={dinnerDraftNote} composerExperienceId={circleComposerExperienceId} onComposerHandled={() => setCircleComposerExperienceId(undefined)} onDraftPlaceChange={(placeId) => saveDinnerDraft(placeId, dinnerDraftNote)} onDraftNoteChange={(note) => saveDinnerDraft(dinnerDraftPlaceId, note)} onOpenPlace={openRecord} onOpenPlaces={() => go("map")} onCapture={() => openCapture()} />}
+
+      {tab === "visits" && <section className="page" aria-labelledby="visits-title">
+        <header className="page-head"><div><h1 id="visits-title">My visits</h1><p>Every report is its own dated page. Go back next week and the record keeps both.</p></div><button className="btn btn-ink" type="button" onClick={() => openCapture()}><Plus size={18} /> Post a report</button></header>
+        {experiences.length === 0 ? <EmptyNotice band="No notice yet" title="Your first report goes here" action={<button className="btn btn-ink" type="button" onClick={() => go("map")}>Open the map</button>}>Pick a place on the map, check in, and say how tonight is going. It takes about ten seconds.</EmptyNotice>
+          : <ol className="visit-list">{experiences.map((experience, index) => <li key={experience.id} className="visit">
+            <div className="visit-date"><b>{experience.savedAt}</b><span>Visit {experiences.length - index}</span></div>
+            <div className="visit-body">
+              <h3><button type="button" className="link-title" onClick={() => openRecord(experience.placeId)}>{experience.place}</button></h3>
+              <div className="visit-score"><Pips value={experience.overall} label="Overall" /><b>{experience.overall}/5</b><span>{overallRead(experience.overall)}</span></div>
+              <p className="visit-facts">
+                {experience.wait !== undefined && <span>Wait {experience.wait ? `${experience.wait} min` : "none"}</span>}
+                {kudoLabels.map(({ key, label }) => experience.kudos[key] ? <span key={key}>{label} {experience.kudos[key]}/5</span> : null)}
+                {experience.dish && <span><UtensilsCrossed size={14} aria-hidden /> {experience.dish}</span>}
+              </p>
+              {experience.pizzaVisit && <p className="tag-line"><Sparkles size={14} aria-hidden /> Counts toward Pizza Expert</p>}
+              {experience.review && <blockquote>{experience.review}</blockquote>}
+            </div>
+            {experience.photoUrl && <figure className="visit-photo"><img src={experience.photoUrl} alt={`Your photo from ${experience.place}`} /><figcaption><FileImage size={13} aria-hidden /> {experience.photoName}</figcaption></figure>}
+          </li>)}</ol>}
+        {experiences.length > 0 && <button className="link-btn is-danger" type="button" onClick={clearExperiences}>Clear test history in this browser</button>}
+      </section>}
+
+      {tab === "profile" && <section className="page" aria-labelledby="profile-title">
+        <header className="page-head profile-head"><div className="identity"><span className="avatar">JJ</span><div><h1 id="profile-title">JJ</h1><p>Titles are earned by showing up, report by report.</p></div></div><button className="btn btn-line" type="button" onClick={() => setIsProofCardOpen(true)}>Preview proof card <ArrowUpRight size={16} /></button></header>
+        {experiences.length === 0 && savedPlaceIds.length === 0 ? <p className="profile-line">No reports yet. Your first one starts every path below.</p> : <dl className="stats">
+          <div><dt>Reports filed</dt><dd>{experiences.length}</dd></div>
+          <div><dt>Places reported</dt><dd>{uniqueVisitedPlaces}</dd></div>
+          <div><dt>Saved</dt><dd>{savedPlaceIds.length}</dd></div>
+          <div><dt>Pizza Expert</dt><dd>{pizzaVisits.length}<small>/3</small></dd></div>
+        </dl>}
+        <div className="profile-grid">
+          <section className="panel" aria-labelledby="paths-title">
+            <h2 id="paths-title">Taste Maker paths</h2>
+            <p className="panel-intro">Five checked-in reports within one cuisine earn its Taste Maker title.</p>
+            <ul className="paths">{["Italian", "Mexican", "Thai", "Nepalese"].map((path) => { const count = experiences.filter((experience) => experience.cuisinePath === path).length; const earned = count >= 5; return <li key={path} className={earned ? "is-earned" : ""}>
+              <span className="path-name">{earned && <Crown size={16} aria-hidden />}{path}</span>
+              <span className="meter" aria-hidden><span style={{ width: `${Math.min(count / 5, 1) * 100}%` }} /></span>
+              <span className="path-count">{Math.min(count, 5)}/5</span>
+              <button className="link-btn" type="button" onClick={() => { setSelectedPlaceId(path === "Nepalese" ? "base-camp" : path === "Mexican" ? "papalote" : path === "Thai" ? "lers-ros" : "delfina"); go("map"); }}>Find on map</button>
+            </li>; })}</ul>
+          </section>
+          <section className={`panel pizza-panel ${pizzaExpertEarned ? "is-earned" : ""} ${pizzaCelebration ? "is-celebrating" : ""}`} aria-labelledby="pizza-title">
+            <h2 id="pizza-title">{pizzaExpertEarned ? <><Crown size={20} aria-hidden /> Pizza Expert</> : "Pizza Expert"}</h2>
+            <p className="panel-intro">Three checked-in Italian reports with a named pizza. {pizzaPlaceCount} place{pizzaPlaceCount === 1 ? "" : "s"} so far.</p>
+            <div className="steps" aria-label={`${pizzaVisits.length} of 3 pizza reports`}>{[1, 2, 3].map((step) => <span key={step} className={pizzaVisits.length >= step ? "is-done" : ""}>{pizzaVisits.length >= step ? <Check size={16} /> : step}</span>)}</div>
+            <button className="btn btn-ink" type="button" onClick={() => openCapture("pizzeria-delfina")}>Report a pizza</button>
+          </section>
+          <section className="panel" aria-labelledby="dish-title">
+            <h2 id="dish-title">Dish routes</h2>
+            <p className="panel-intro">Name the same dish on three reports to become the person who knows it.</p>
+            {dishPaths.length === 0 ? <p className="quiet">No dish named yet. Add one next time you report.</p> : <ul className="paths">{dishPaths.map(([dishName, count]) => <li key={dishName}><span className="path-name">{dishName}</span><span className="meter" aria-hidden><span style={{ width: `${Math.min(count / 3, 1) * 100}%` }} /></span><span className="path-count">{Math.min(count, 3)}/3</span></li>)}</ul>}
+          </section>
+          <section className="panel" aria-labelledby="saved-title">
+            <h2 id="saved-title">Saved for later</h2>
+            {savedPlaceIds.length ? <ul className="saved">{places.filter((place) => savedPlaceIds.includes(place.id)).map((place) => <li key={place.id}>
+              <button className="row-link" type="button" onClick={() => openRecord(place.id)}><Bookmark size={17} fill="currentColor" aria-hidden /><span><b>{place.name}</b><small>{place.address}</small></span><ChevronRight size={17} /></button>
+              <label className="field"><span className="sr-only">Private note for {place.name}</span><textarea value={planningNotes[place.id] ?? ""} onChange={(event) => savePlanningNote(place.id, event.target.value)} placeholder="Dish to try, who to bring, why go back…" maxLength={180} rows={2} /></label>
+            </li>)}</ul> : <p className="quiet">Tap the bookmark on any notice to keep a place here.</p>}
+          </section>
+          <section className="panel" aria-labelledby="settings-title">
+            <h2 id="settings-title">Prototype settings</h2>
+            <label className="switch"><input type="checkbox" checked={showSample} onChange={toggleSample} /><span className="switch-track" aria-hidden /><span><b>Show sample conditions</b><small>Fills the map with invented waits and scores so the live view reads as intended. They are not real opinions of these restaurants.</small></span></label>
+            <p className="field-help">Visit checks are simulated. Nothing leaves this browser.</p>
+          </section>
+        </div>
       </section>}
     </main>
-    <nav className="bottom-nav five-up" aria-label="Primary navigation"><button className={tab === "explore" ? "is-active" : ""} type="button" onClick={() => setTab("explore")}><CircleUserRound size={20} /><span>Circle</span></button><button className={tab === "places" ? "is-active" : ""} type="button" onClick={() => setTab("places")}><Compass size={20} /><span>Explore</span></button><button className={tab === "visits" ? "is-active" : ""} type="button" onClick={() => setTab("visits")}><Camera size={20} /><span>Moments</span></button><button className={tab === "profile" ? "is-active" : ""} type="button" onClick={() => setTab("profile")}><Sparkles size={20} /><span>Taste Aura</span></button></nav>
-    {isRecordOpen && <div className="overlay" role="presentation" onMouseDown={() => setIsRecordOpen(false)}><aside className="record-sheet" role="dialog" aria-modal="true" aria-label={`${selectedPlace.name} record`} onMouseDown={(event) => event.stopPropagation()}><button className="sheet-close" type="button" onClick={() => setIsRecordOpen(false)} aria-label="Close place record"><X size={20} /></button><div className="record-image"><img src="/manus-storage/tasteproof-discovery-hero_10329f82.jpg" alt="Restaurant discovery setting" /><span className="paper-tag">SOURCE-LINKED PLACE RECORD</span></div><div className="record-content"><p className="eyebrow">{selectedPlace.district} · {selectedPlace.address}</p><h2>{selectedPlace.name}</h2><p className="record-cuisine">{selectedPlace.cuisine}</p><button className={`save-place-button ${savedPlaceIds.includes(selectedPlace.id) ? "is-saved" : ""}`} type="button" onClick={() => toggleSavedPlace(selectedPlace.id)}><Bookmark size={15} fill={savedPlaceIds.includes(selectedPlace.id) ? "currentColor" : "none"} /> {savedPlaceIds.includes(selectedPlace.id) ? "Saved in your dossier" : "Save for a future table"}</button><div className="field-brief"><p className="eyebrow"><Compass size={13} /> Field Brief</p><p>{selectedPlace.fieldBrief}</p></div><div className="source-note"><ShieldCheck size={16} /><div><b>Place context source</b><a href={selectedPlace.sourceUrl} target="_blank" rel="noreferrer">{selectedPlace.sourceName} <ArrowUpRight size={12} /></a></div></div><section className="place-history"><p className="eyebrow"><TimerReset size={13} /> Factual place history</p>{selectedPlace.timeline.map((entry) => <div className="timeline-entry" key={`${entry.stamp}-${entry.label}`}><span>{entry.stamp}</span><div><b>{entry.label}</b><p>{entry.detail}</p></div></div>)}<a href={selectedPlace.sourceUrl} target="_blank" rel="noreferrer">Read this source <ArrowUpRight size={12} /></a></section><div className="scenario-callout"><span>PROTOTYPE SCENARIO</span><b>{selectedPlace.scenario}</b><p>{selectedPlace.scenarioDetail}</p></div><div className="evidence-row"><span><ShieldCheck size={16} /> Visit-based stories</span><span><TimerReset size={16} /> New visit, new page</span></div><section className="place-loop-summary"><span className="empty-evidence-num">{selectedExperiences.length}</span><div><b>{selectedExperiences.length ? "Your visits are collecting." : "Your personal history starts here."}</b><p>{selectedExperiences.length ? "These are your own saved visit pages. A new score will sit beside them, never overwrite them." : "Factual place history is above. Your visit history stays empty until you document an actual table."}</p></div></section><section className="visit-comparison"><p className="eyebrow"><TimerReset size={13} /> Your table-to-table view</p>{comparison ? <div><strong>{comparison.delta > 0 ? `${Math.abs(comparison.delta)} point higher` : comparison.delta < 0 ? `${Math.abs(comparison.delta)} point lower` : "Same score"} than your prior visit</strong><small>{comparison.latest.savedAt}: {comparison.latest.overall}/5 · {comparison.previous.savedAt}: {comparison.previous.overall}/5</small></div> : <div><strong>One more verified visit unlocks your comparison.</strong><small>Tasteproof compares only the two latest scores you personally save at this place.</small></div>}</section><button className="saffron-button wide" type="button" onClick={openCapture}><Plus size={18} /> Log this visit</button><button className="text-button centered" type="button" onClick={() => setIsRecordOpen(false)}>Keep exploring</button></div></aside></div>}
-    {isProofCardOpen && <div className="overlay proof-card-overlay" role="presentation" onMouseDown={() => setIsProofCardOpen(false)}><section className="proof-card-sheet" role="dialog" aria-modal="true" aria-label="Taste Maker proof card preview" onMouseDown={(event) => event.stopPropagation()}><button className="sheet-close" type="button" onClick={() => setIsProofCardOpen(false)} aria-label="Close proof card"><X size={20} /></button><span className="proof-card-mark"><ShieldCheck size={24} /></span><p className="eyebrow">Tasteproof proof card · preview</p><h2>JJ</h2><p className="proof-card-status">Taste Maker title in progress</p><div className="proof-card-stats"><div><b>{experiences.length}</b><span>verified visit record{experiences.length === 1 ? "" : "s"}</span></div><div><b>{experiences.filter((experience) => experience.cuisinePath === "Italian").length}/5</b><span>Italian test path</span></div></div><div className="proof-card-rule"><Trophy size={18} /><span><b>No title awarded yet.</b> Five verified visits within one cuisine unlock the first Taste Maker title in this prototype.</span></div><p className="proof-card-fine">This preview contains no follower count, popularity rank, or community rating. It shares only transparent personal progress.</p></section></div>}
-    {pizzaCelebration && <div className="overlay pizza-celebration-overlay" role="presentation" onMouseDown={() => setPizzaCelebration(null)}><section className={`pizza-celebration-sheet ${pizzaCelebration.earned ? "is-title-earned" : ""}`} role="dialog" aria-modal="true" aria-label={pizzaCelebration.earned ? "Pizza Expert unlocked" : "Pizza Expert progress updated"} aria-live="assertive" onMouseDown={(event) => event.stopPropagation()}><div className="pizza-confetti" aria-hidden="true">{Array.from({ length: 8 }, (_, index) => <span key={index} style={{ animationDelay: `${index * 45}ms` }} />)}</div><span className="celebration-mark">{pizzaCelebration.earned ? <Crown size={30} /> : <Sparkles size={30} />}</span><p className="eyebrow">{pizzaCelebration.earned ? "New Tasteproof title" : "Pizza Expert progress"}</p><h2>{pizzaCelebration.earned ? "Pizza Expert unlocked!" : "Pizza page stamped!"}</h2><p>{pizzaCelebration.earned ? "Three verified pizza pages now make up your Pizza Expert record." : `That counts as your ${pizzaCelebration.count} of 3 verified pizza entries. Keep collecting distinct tables.`}</p><div className="celebration-meter"><span className="celebration-meter-fill" style={{ width: `${Math.min(pizzaCelebration.count / 3, 1) * 100}%` }} />{[1, 2, 3].map((step) => <i key={step} className={pizzaCelebration.count >= step ? "is-filled" : ""}>{pizzaCelebration.count >= step ? <Check size={12} /> : step}</i>)}</div><button className="saffron-button" type="button" onClick={() => setPizzaCelebration(null)}>{pizzaCelebration.earned ? "See your title" : "Keep collecting"} <ArrowUpRight size={17} /></button><button className="text-button" type="button" onClick={() => { setPizzaCelebration(null); setTab("visits"); }}>View this visit</button></section></div>}
-    {isCaptureOpen && <div className="overlay capture-overlay" role="presentation" onMouseDown={() => setIsCaptureOpen(false)}><section className="capture-sheet taste-capture-sheet" role="dialog" aria-modal="true" aria-label="Log a new experience" onMouseDown={(event) => event.stopPropagation()}><div className="sheet-handle" /><div className="capture-header"><button className="back-button" type="button" onClick={() => setIsCaptureOpen(false)}><ArrowLeft size={19} /> Cancel</button><span className="paper-tag">NEW EXPERIENCE</span></div><p className="eyebrow"><MapPin size={14} /> {selectedPlace.name}</p><h2>How was this visit?</h2><p className="capture-intro">A new entry captures this exact meal. You can return next time and make another one.</p><div className={`verification-box ${isVerified ? "is-verified" : ""}`}><div className="verification-icon">{isVerified ? <Check size={22} /> : <LocateFixed size={22} />}</div><div><b>{isVerified ? "Table check complete" : "Check in before you score"}</b><p>{isVerified ? "Test result: this visit is ready to count toward your Taste Passport." : "The prototype imitates the foreground location step. It does not access your device location."}</p></div>{!isVerified && <button type="button" onClick={testVisitCheck} disabled={isChecking}>{isChecking ? "Checking…" : "Test visit check"}</button>}</div><form onSubmit={saveExperience}><fieldset className="overall-field" disabled={!isVerified}><legend><span>01</span> Your overall read</legend><TasteScore value={overall} onChange={setOverall} label="Overall experience score" /><p>{overall ? overallRead(overall) : "Pick the score that matches this table, today."}</p></fieldset><fieldset className="kudos-field" disabled={!isVerified}><legend><span>02</span> Leave a few kudos <small>Optional · tap each star</small></legend><div className="kudos-grid">{kudoLabels.map(({ key, label, icon: Icon }) => <div className="kudo-block" key={key}><div><Icon size={17} /><b>{label}</b></div><TasteScore value={kudos[key]} onChange={(score) => setKudos((current) => ({ ...current, [key]: score }))} compact label={`${label} score`} /><small className="kudo-read" aria-live="polite">{kudos[key] ? `${kudos[key]} / 5` : "Tap a star"}</small></div>)}</div></fieldset><fieldset className="story-field" disabled={!isVerified}><legend><span>03</span> Add the part you will remember <small>Optional</small></legend><label className="dish-input"><UtensilsCrossed size={17} /><input value={dish} onChange={(event) => setDish(event.target.value)} placeholder={selectedPlace.dishPrompt} maxLength={60} /></label>{selectedPlace.cuisinePath === "Italian" && <button className={`pizza-dish-toggle ${isPizzaDish ? "is-selected" : ""}`} type="button" onClick={() => setIsPizzaDish((current) => !current)} aria-pressed={isPizzaDish}><span><UtensilsCrossed size={17} /></span><span><b>{isPizzaDish ? "Pizza dish marked" : "Mark this as a pizza dish"}</b><small>{isPizzaDish ? dish.trim() ? "This named dish will count toward Pizza Expert." : "Name the pizza above before saving for it to count." : "Italian entries only. Three named pizza entries unlock Pizza Expert."}</small></span><Check size={17} /></button>}<label className="note-input"><span>Full review</span><textarea value={review} onChange={(event) => setReview(event.target.value)} placeholder="What shifted your opinion this time? The dish, the service, the corner table…" maxLength={600} /><small>{review.length}/600</small></label><div className="photo-picker"><input id="visit-photo" type="file" accept="image/*" onChange={selectImage} /><label htmlFor="visit-photo"><Camera size={18} /><span>{photoName ? "Photo selected" : "Add a photo"}</span></label>{photoName && <small><FileImage size={13} /> {photoName} stays in this browser session.</small>}{photoUrl && <img src={photoUrl} alt="Newly selected review upload preview" />}</div></fieldset><button className="saffron-button wide" type="submit" disabled={!isVerified || !overall}>Stamp this visit <ArrowUpRight size={18} /></button></form><p className="capture-footnote"><ShieldCheck size={14} /> A production app should capture accuracy and coordinates at submission, verify them server-side, then send any full review or image through moderation.</p></section></div>}
+
+    <nav className="tabbar" aria-label="Primary">{navItems.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={tab === id ? "is-active" : ""} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}><Icon size={21} aria-hidden /><span>{label}</span></button>)}</nav>
+
+    {isRecordOpen && <div className="overlay" role="presentation" onMouseDown={() => setIsRecordOpen(false)}>
+      <aside className="sheet sheet-wide" role="dialog" aria-modal="true" aria-labelledby="record-title" onMouseDown={(event) => event.stopPropagation()}>
+        <div className="sheet-top"><span id="record-title" className="sheet-title">Place record</span><button className="btn btn-icon" type="button" onClick={() => setIsRecordOpen(false)} aria-label="Close"><X size={20} /></button></div>
+        <Placard place={selectedPlace} notice={nowNotices[selectedPlace.id]} window="now" saved={savedPlaceIds.includes(selectedPlace.id)} onReport={() => openCapture(selectedPlace.id)} onSave={() => toggleSavedPlace(selectedPlace.id)} />
+        {showSample && <section className="record-section" aria-labelledby="drift-title">
+          <h3 id="drift-title">Tonight against the same night last week</h3>
+          {(() => { const tonight = noticeFor(selectedPlace.id, "now", true, []); const lastWeek = noticeFor(selectedPlace.id, "week", true, []); if (!tonight || !lastWeek) return null; return <table className="drift">
+            <thead><tr><th scope="col"></th><th scope="col">Tonight</th><th scope="col">Last week</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Wait</th><td>{tonight.wait} min</td><td>{lastWeek.wait} min</td></tr>
+              <tr><th scope="row">Food</th><td>{tonight.food.toFixed(1)}</td><td>{lastWeek.food.toFixed(1)}</td></tr>
+              <tr><th scope="row">Service</th><td>{tonight.service.toFixed(1)}</td><td>{lastWeek.service.toFixed(1)}</td></tr>
+              <tr><th scope="row">Reports</th><td>{tonight.reports}</td><td>{lastWeek.reports}</td></tr>
+            </tbody>
+          </table>; })()}
+          <SourceStamp source="sample" />
+        </section>}
+        <section className="record-section" aria-labelledby="yours-title">
+          <h3 id="yours-title">Your visits here</h3>
+          {selectedExperiences.length ? <ul className="mini-visits">{selectedExperiences.map((experience) => <li key={experience.id}><b>{experience.savedAt}</b><span>{experience.overall}/5 · {overallRead(experience.overall)}</span>{experience.dish && <small>{experience.dish}</small>}</li>)}</ul> : <p className="quiet">None yet. Your first report starts this place’s personal history.</p>}
+          <p className="comparison">{comparison ? <><b>{comparison.delta > 0 ? `Up ${comparison.delta}` : comparison.delta < 0 ? `Down ${Math.abs(comparison.delta)}` : "Level"}</b> against your previous visit ({comparison.previous.savedAt}: {comparison.previous.overall}/5).</> : "Report twice to compare your own visits."}</p>
+        </section>
+        <section className="record-section" aria-labelledby="about-title">
+          <h3 id="about-title">About this place</h3>
+          <p>{selectedPlace.fieldBrief}</p>
+          <ol className="history">{selectedPlace.timeline.map((entry) => <li key={`${entry.stamp}-${entry.label}`}><span>{entry.stamp}</span><div><b>{entry.label}</b><p>{entry.detail}</p></div></li>)}</ol>
+          <a className="source-link" href={selectedPlace.sourceUrl} target="_blank" rel="noreferrer">{selectedPlace.sourceName} <ArrowUpRight size={14} /></a>
+          <p className="field-help">Prototype scenario: {selectedPlace.scenario}. {selectedPlace.scenarioDetail.replace(/^Prototype (state|test lane): /, "")}</p>
+        </section>
+      </aside>
+    </div>}
+
+    {isCaptureOpen && <div className="overlay" role="presentation" onMouseDown={() => setIsCaptureOpen(false)}>
+      <section className="sheet" role="dialog" aria-modal="true" aria-labelledby="capture-title" onMouseDown={(event) => event.stopPropagation()}>
+        <div className="sheet-top"><button className="link-btn" type="button" onClick={() => setIsCaptureOpen(false)}><ArrowLeft size={18} /> Cancel</button><span className="sheet-meta">{selectedPlace.address}</span></div>
+        <h2 id="capture-title" className="capture-title">How’s {selectedPlace.name} tonight?</h2>
+        <div className={`checkin ${isVerified ? "is-done" : ""}`}>
+          <span className="checkin-icon">{isVerified ? <Check size={22} /> : <LocateFixed size={22} />}</span>
+          <div><b>{isVerified ? "Checked in" : "Check in first"}</b><p>{isVerified ? "Simulated check-in passed. This report will count." : "Reports count when you’re within about 250m. This prototype simulates the check."}</p></div>
+          {!isVerified && <button className="btn btn-ink" type="button" onClick={testVisitCheck} disabled={isChecking}>{isChecking ? "Checking…" : "Check in"}</button>}
+        </div>
+        <form onSubmit={saveExperience}>
+          <fieldset disabled={!isVerified} className="capture-group">
+            <legend>Wait right now</legend>
+            <div className="segmented is-wide" role="radiogroup" aria-label="Wait right now">{waitOptions.map((option) => <button key={option.value} type="button" role="radio" aria-checked={wait === option.value} className={wait === option.value ? "is-on" : ""} onClick={() => setWait(option.value)}>{option.label}</button>)}</div>
+          </fieldset>
+          <fieldset disabled={!isVerified} className="capture-group">
+            <legend>Overall, this visit</legend>
+            <ScoreStrip value={overall} onChange={setOverall} label="Overall score" />
+            <p className="field-help" aria-live="polite">{overall ? overallRead(overall) : "Required. Score this table, tonight."}</p>
+          </fieldset>
+          <fieldset disabled={!isVerified} className="capture-group">
+            <legend>Food, service, atmosphere <small>Optional</small></legend>
+            <div className="kudos">{kudoLabels.map(({ key, label }) => <div className="kudo" key={key}><b>{label}</b><ScoreStrip value={kudos[key]} onChange={(score) => setKudos((current) => ({ ...current, [key]: kudos[key] === score ? 0 : score }))} label={`${label} score`} /></div>)}</div>
+          </fieldset>
+          <fieldset disabled={!isVerified} className="capture-group">
+            <legend>Anything to remember <small>Optional</small></legend>
+            <label className="field"><span className="field-label">Dish</span><input value={dish} onChange={(event) => setDish(event.target.value)} placeholder={selectedPlace.dishPrompt} maxLength={60} /></label>
+            {selectedPlace.cuisinePath === "Italian" && <label className="switch"><input type="checkbox" checked={isPizzaDish} onChange={() => setIsPizzaDish((current) => !current)} /><span className="switch-track" aria-hidden /><span><b>This was a pizza</b><small>{isPizzaDish && !dish.trim() ? "Name the pizza above for it to count toward Pizza Expert." : "Three named pizza reports earn Pizza Expert."}</small></span></label>}
+            <label className="field"><span className="field-label">Note</span><textarea value={review} onChange={(event) => setReview(event.target.value)} placeholder="What changed since last time? The dish, the service, the table…" maxLength={600} rows={3} /><small className="field-count">{review.length}/600</small></label>
+            <div className="field">
+              {photoUrl ? <div className="photo-preview"><img src={photoUrl} alt="Your selected photo" /><div><b>{photoName}</b><small>Stays in this browser session.</small></div></div>
+                : <label className="btn btn-line file-btn"><Camera size={18} /> Add a photo<input type="file" accept="image/*" onChange={selectImage} /></label>}
+            </div>
+          </fieldset>
+          <button className="btn btn-ink btn-wide" type="submit" disabled={!isVerified || !overall}>{!isVerified ? "Check in to post" : !overall ? "Add an overall score to post" : "Post report"}</button>
+        </form>
+      </section>
+    </div>}
+
+    {isProofCardOpen && <div className="overlay" role="presentation" onMouseDown={() => setIsProofCardOpen(false)}>
+      <section className="sheet sheet-narrow" role="dialog" aria-modal="true" aria-labelledby="proof-title" onMouseDown={(event) => event.stopPropagation()}>
+        <div className="sheet-top"><span className="sheet-title">Proof card preview</span><button className="btn btn-icon" type="button" onClick={() => setIsProofCardOpen(false)} aria-label="Close"><X size={20} /></button></div>
+        <article className="proof-card">
+          <header className="placard-band level-none"><b>In progress</b><span>Taste Maker</span></header>
+          <div className="proof-body">
+            <h2 id="proof-title">JJ</h2>
+            <dl className="stats is-compact"><div><dt>Reports</dt><dd>{experiences.length}</dd></div><div><dt>Italian</dt><dd>{italianCount}<small>/5</small></dd></div><div><dt>Pizza</dt><dd>{pizzaVisits.length}<small>/3</small></dd></div></dl>
+            <p className="quiet">No title yet. Five checked-in reports in one cuisine unlock the first one. No follower counts, no popularity rank.</p>
+          </div>
+        </article>
+      </section>
+    </div>}
+
+    {pizzaCelebration && <div className="overlay" role="presentation" onMouseDown={() => setPizzaCelebration(null)}>
+      <section className={`sheet sheet-narrow celebration ${pizzaCelebration.earned ? "is-earned" : ""}`} role="dialog" aria-modal="true" aria-labelledby="celebrate-title" aria-live="assertive" onMouseDown={(event) => event.stopPropagation()}>
+        <span className="celebration-stamp" aria-hidden>{pizzaCelebration.earned ? <Crown size={34} /> : <Trophy size={34} />}</span>
+        <h2 id="celebrate-title">{pizzaCelebration.earned ? "Pizza Expert unlocked" : "Pizza report stamped"}</h2>
+        <p>{pizzaCelebration.earned ? "Three checked-in pizza reports. The title is yours." : `That’s ${pizzaCelebration.count} of 3. Keep going.`}</p>
+        <div className="steps is-large">{[1, 2, 3].map((step) => <span key={step} className={pizzaCelebration.count >= step ? "is-done" : ""} style={{ animationDelay: `${step * 90}ms` }}>{pizzaCelebration.count >= step ? <Check size={18} /> : step}</span>)}</div>
+        <button className="btn btn-ink btn-wide" type="button" onClick={() => setPizzaCelebration(null)}>{pizzaCelebration.earned ? "See your title" : "Keep collecting"}</button>
+        <button className="link-btn" type="button" onClick={() => { setPizzaCelebration(null); go("visits"); }}>View this visit</button>
+      </section>
+    </div>}
   </div>;
 }

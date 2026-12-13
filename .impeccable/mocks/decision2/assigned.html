@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;background:#16121C;color:#F6EFE6;font:500 14px/1.4 Figtree,sans-serif;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px}
+.brand{font:400 22px "Tilt Neon";color:#FFD9E6;text-shadow:0 0 4px #FF3D7F,0 0 14px #FF3D7F88}
+.when{font:600 13px Figtree;color:#B9AEBF;text-align:right}.when b{color:#F6EFE6;display:block}
+.switch{display:flex;margin:6px 18px 12px;background:#241C2B;border-radius:22px;padding:4px}
+.switch span{flex:1;text-align:center;padding:8px 0;border-radius:18px;font:700 14px Figtree;color:#B9AEBF}
+.switch .on{background:#F6EFE6;color:#16121C}
+.chips{display:flex;gap:8px;padding:0 18px 12px}
+.chips span{padding:7px 13px;border-radius:16px;border:1px solid #4A3F55;font:600 13px Figtree;color:#D8CEDD}.chips .on{border-color:#FF3D7F;color:#FFD9E6}
+h1{font:800 13px Figtree;letter-spacing:.08em;text-transform:uppercase;color:#B9AEBF;padding:4px 18px 6px;display:flex;justify-content:space-between}
+h1 em{font-style:normal;color:#FF7FA8;border:1px solid #FF7FA8;border-radius:3px;padding:1px 5px;font-size:10px}
+.row{padding:12px 18px 14px;border-top:1px solid #2C2334;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.sign{font:400 38px/1 "Tilt Neon";grid-column:1/-1}
+.hot .sign{color:#FFE3EC;text-shadow:0 0 3px #fff,0 0 8px #FF3D7F,0 0 22px #FF3D7F,0 0 40px #FF3D7Faa}
+.warm .sign{font-size:30px;color:#FFE6D2;text-shadow:0 0 3px #fff8,0 0 8px #FF8A3D,0 0 22px #FF8A3D99}
+.cool .sign{font-size:26px;color:#CDEFFF;text-shadow:0 0 6px #7FD8FF88;opacity:.75}
+.dark .sign{font-size:24px;color:#4A4352;text-shadow:none}
+.meta{font:600 13.5px Figtree;color:#D8CEDD}.meta b{color:#F6EFE6}
+.heat{justify-self:end;align-self:end;font:800 13px Figtree;padding:4px 10px;border-radius:12px}
+.hot .heat{background:#FF3D7F;color:#16121C}.warm .heat{background:#FF8A3D;color:#16121C}.cool .heat{background:#21384A;color:#BFE9FF}.dark .heat{background:#2C2334;color:#9C90A6}
+.why{grid-column:1/-1;font:500 13px Figtree;color:#B9AEBF}
+.up{color:#FF9DBC}.dn{color:#8FD9FF}
+.tabs{margin-top:auto;display:flex;border-top:1px solid #2C2334;background:#16121C}
+.tabs span{flex:1;text-align:center;padding:11px 0 18px;font:700 11.5px Figtree;color:#8C8096}.tabs .on{color:#FFD9E6}
+</style></head><body>
+<div class="top"><div class="brand">tasteproof</div><div class="when"><b>Tonight · Mission</b>Fri 8:42 PM</div></div>
+<div class="switch"><span class="on">Hot tonight</span><span>Map</span></div>
+<div class="chips"><span class="on">Date night</span><span>Groups</span><span>Open late</span><span>All</span></div>
+<h1>Ranked by heat, right now <em>SAMPLE</em></h1>
+<div class="row hot"><div class="sign">Delfina</div><div class="meta"><b>25 min</b> wait · Food 4.6 · Service 3.9</div><div class="heat">Blazing</div><div class="why"><span class="up">▲ 12 reports this hour</span> · candlelit, kitchen on form</div></div>
+<div class="row hot"><div class="sign">Lers Ros</div><div class="meta"><b>5 min</b> wait · Food 4.5 · Service 4.1</div><div class="heat">Blazing</div><div class="why"><span class="up">▲ heating up</span> · loud, fun, great for groups</div></div>
+<div class="row warm"><div class="sign">Beretta</div><div class="meta"><b>20 min</b> wait · Food 4.0 · Service 4.2</div><div class="heat">Warm</div><div class="why">Steady · cocktails carrying the night</div></div>
+<div class="row cool"><div class="sign">Pizzeria Delfina</div><div class="meta"><b>50 min</b> wait · Service 3.1</div><div class="heat">Cooling</div><div class="why"><span class="dn">▼ service slipping</span> · long quotes at the window</div></div>
+<div class="row dark"><div class="sign">Papalote</div><div class="meta">No reports in 2 hours</div><div class="heat">Quiet</div></div>
+<div class="tabs"><span class="on">Tonight</span><span>Map</span><span>Circle</span><span>Visits</span><span>You</span></div>
+</body></html>

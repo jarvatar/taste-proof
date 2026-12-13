@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;background:#fff;color:#111;font:400 14px/1.4 Inter,sans-serif;display:flex;flex-direction:column}
+.top{padding:16px 18px 6px;display:flex;justify-content:space-between;align-items:center}
+.brand{font:800 20px Inter;letter-spacing:-.02em}.loc{font:500 13px Inter;color:#666}
+h1{font:800 28px Inter;letter-spacing:-.02em;padding:8px 18px 4px}
+.sub{padding:0 18px 12px;color:#666}
+.chips{display:flex;gap:8px;padding:0 18px 12px}.chips span{padding:7px 13px;border-radius:16px;background:#F4F1EC;font:600 13px Inter}.chips .on{background:#111;color:#fff}
+.row{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px 18px;border-top:1px solid #eee}
+.thumb{width:72px;height:72px;border-radius:12px;background:#E9DCCB}
+.row b{font:700 16px Inter;display:block}.row small{color:#666;font-size:13px}
+.score{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 14px Inter;border:2px solid #E8322B;color:#E8322B}
+.chip{display:inline-block;margin-top:4px;background:#FDE8E7;color:#B42318;font:700 11.5px Inter;padding:2px 8px;border-radius:10px}
+.chip.cool{background:#E7F0FD;color:#1D4ED8}
+.tabs{margin-top:auto;display:flex;border-top:1px solid #eee}.tabs span{flex:1;text-align:center;padding:11px 0 18px;font:600 11.5px Inter;color:#999}.tabs .on{color:#111}
+</style></head><body>
+<div class="top"><div class="brand">Tasteproof</div><div class="loc">Mission · 8:42 PM</div></div>
+<h1>Hot tonight</h1><div class="sub">Sample data · ranked by live reports</div>
+<div class="chips"><span class="on">Date night</span><span>Groups</span><span>All</span></div>
+<div class="row"><div class="thumb"></div><div><b>Delfina</b><small>Italian · 25 min wait</small><br><span class="chip">On fire · +12/hr</span></div><div class="score">4.6</div></div>
+<div class="row"><div class="thumb"></div><div><b>Lers Ros Thai</b><small>Thai · 5 min wait</small><br><span class="chip">Heating up</span></div><div class="score">4.5</div></div>
+<div class="row"><div class="thumb"></div><div><b>Beretta Valencia</b><small>Italian · 20 min wait</small><br><span class="chip">Steady</span></div><div class="score">4.0</div></div>
+<div class="row"><div class="thumb"></div><div><b>Pizzeria Delfina</b><small>Pizza · 50 min wait</small><br><span class="chip cool">Cooling off</span></div><div class="score">4.2</div></div>
+<div class="tabs"><span class="on">Tonight</span><span>Map</span><span>Circle</span><span>Visits</span><span>You</span></div>
+</body></html>

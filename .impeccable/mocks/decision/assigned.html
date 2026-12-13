@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--concrete:#E6E2DA;--ink:#15171A;--card:#FBFAF6;--go:#17834A;--slow:#F1B807;--jam:#D63A2B;--rule:#15171A}
+body{width:390px;height:844px;overflow:hidden;background:var(--concrete);color:var(--ink);font:500 14px/1.35 "Public Sans",sans-serif;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--rule)}
+.brand{font:900 20px/1 Archivo;font-stretch:112%;letter-spacing:-.01em}
+.where{font:600 12px/1.2 "Public Sans";text-align:right}.where b{display:block;font-size:13px}
+.scrub{display:flex;margin:10px 16px;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.scrub span{flex:1;text-align:center;padding:7px 0;font:700 12px "Public Sans";border-right:1px solid var(--rule)}
+.scrub span:last-child{border:0}.scrub .on{background:var(--ink);color:var(--card)}
+.map{position:relative;height:300px;margin:0 16px;border:1px solid var(--rule);background:#DCD7CD;overflow:hidden}
+.st{position:absolute;background:#F3F0EA}
+.lbl{position:absolute;font:700 9px "Public Sans";letter-spacing:.08em;text-transform:uppercase;color:#6d675e}
+.pin{position:absolute;background:var(--card);border:1.5px solid var(--ink);font:800 11px/1 Archivo;font-stretch:90%;display:flex;align-items:stretch;box-shadow:2px 2px 0 var(--ink)}
+.pin i{width:8px}.pin span{padding:4px 5px}
+.pin.sel{transform:scale(1.18);z-index:2}
+.you{position:absolute;width:14px;height:14px;border-radius:50%;background:#2B6BE0;border:3px solid #fff;left:180px;top:190px;box-shadow:0 0 0 8px rgba(43,107,224,.18)}
+.placard{margin:12px 16px 0;background:var(--card);border:1.5px solid var(--ink);position:relative}
+.band{background:var(--slow);display:flex;justify-content:space-between;align-items:flex-end;padding:10px 12px 8px;border-bottom:1.5px solid var(--ink)}
+.band b{font:900 34px/0.9 Archivo;font-stretch:72%;letter-spacing:-.01em;text-transform:uppercase}
+.band small{font:700 10px "Public Sans";letter-spacing:.1em;text-transform:uppercase}
+.head{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px 6px}
+.head h2{font:800 22px/1 Archivo;font-stretch:100%}
+.head em{font-style:normal;font:600 11px "Public Sans";color:#5b564f}
+.grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-top:1px solid var(--rule)}
+.grid div{padding:8px 12px;border-right:1px solid var(--rule)}.grid div:last-child{border:0}
+.grid small{display:block;font:700 9.5px "Public Sans";letter-spacing:.1em;text-transform:uppercase;color:#5b564f}
+.grid b{font:900 26px/1.05 Archivo;font-stretch:80%}.grid b sup{font-size:12px;font-weight:700}
+.trend{font:700 10.5px "Public Sans"}.up{color:var(--go)}.dn{color:var(--jam)}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-top:1px solid var(--rule);font:600 11px "Public Sans"}
+.stamp{border:1.5px solid var(--jam);color:var(--jam);font:800 9px Archivo;letter-spacing:.14em;padding:2px 5px;transform:rotate(-4deg)}
+.cta{margin:12px 16px 0;background:var(--ink);color:var(--card);text-align:center;padding:14px;font:800 15px Archivo;font-stretch:110%;border-radius:3px}
+.tabs{margin-top:auto;display:flex;border-top:1px solid var(--rule);background:var(--card)}
+.tabs span{flex:1;text-align:center;padding:11px 0 18px;font:700 11px "Public Sans"}
+.tabs .on{box-shadow:inset 0 3px 0 var(--ink)}
+</style></head><body>
+<div class="top"><div class="brand">Tasteproof</div><div class="where"><b>Mission, SF</b>Tue 7:42 PM</div></div>
+<div class="scrub"><span class="on">Now</span><span>1h ago</span><span>3h ago</span><span>Last week</span></div>
+<div class="map">
+  <div class="st" style="left:0;right:0;top:62px;height:10px"></div>
+  <div class="st" style="left:0;right:0;top:168px;height:10px"></div>
+  <div class="st" style="left:0;right:0;top:250px;height:10px"></div>
+  <div class="st" style="top:0;bottom:0;left:92px;width:12px"></div>
+  <div class="st" style="top:0;bottom:0;left:226px;width:12px"></div>
+  <div class="st" style="top:0;bottom:0;left:318px;width:10px"></div>
+  <div class="lbl" style="left:8px;top:48px">16th St</div><div class="lbl" style="left:8px;top:154px">18th St</div><div class="lbl" style="left:8px;top:236px">24th St</div>
+  <div class="lbl" style="left:108px;top:8px">Valencia</div><div class="lbl" style="left:242px;top:8px">Mission</div>
+  <div class="pin" style="left:150px;top:40px"><i style="background:var(--go)"></i><span>Lers Ros · 5m</span></div>
+  <div class="pin sel" style="left:22px;top:128px"><i style="background:var(--slow)"></i><span>Delfina · 25m</span></div>
+  <div class="pin" style="left:112px;top:150px"><i style="background:var(--jam)"></i><span>Pizzeria · 50m</span></div>
+  <div class="pin" style="left:248px;top:120px"><i style="background:var(--go)"></i><span>Base Camp</span></div>
+  <div class="pin" style="left:120px;top:222px"><i style="background:var(--slow)"></i><span>Beretta · 20m</span></div>
+  <div class="pin" style="left:250px;top:226px"><i style="background:var(--go)"></i><span>Papalote</span></div>
+  <div class="you"></div>
+</div>
+<div class="placard">
+  <div class="band"><b>Filling up</b><small>Tonight's notice</small></div>
+  <div class="head"><h2>Delfina</h2><em>3621 18th St · 4 min walk</em></div>
+  <div class="grid">
+    <div><small>Wait</small><b>25<sup>min</sup></b><div class="trend dn">+10 since 7pm</div></div>
+    <div><small>Food</small><b>4.6</b><div class="trend up">▲ strong</div></div>
+    <div><small>Service</small><b>3.9</b><div class="trend dn">▼ stretched</div></div>
+  </div>
+  <div class="foot"><span>Posted 7:38 PM · 6 reports this hour</span><span class="stamp">SAMPLE</span></div>
+</div>
+<div class="cta">Post a report from here</div>
+<div class="tabs"><span class="on">Map</span><span>Circle</span><span>My visits</span><span>You</span></div>
+</body></html>

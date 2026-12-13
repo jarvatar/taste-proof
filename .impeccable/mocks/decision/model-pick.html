@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;background:#0D1726;color:#EAF0F7;font:500 14px/1.35 Barlow,sans-serif;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.brand{font:800 19px "Barlow Semi Condensed";letter-spacing:.01em}
+.live{font:700 11px Barlow;letter-spacing:.12em;color:#3DD47A}
+.map{position:relative;height:360px;background:#132238;overflow:hidden}
+.road{position:absolute;background:#1F3150}
+.cell{position:absolute;border-radius:50%;filter:blur(10px);opacity:.75}
+.lbl{position:absolute;font:600 9px Barlow;letter-spacing:.1em;color:#6F86A6;text-transform:uppercase}
+.dot{position:absolute;display:flex;align-items:center;gap:6px;font:700 12px Barlow}
+.dot i{width:10px;height:10px;border-radius:50%;background:#EAF0F7;box-shadow:0 0 0 3px #0D1726}
+.legend{position:absolute;right:10px;bottom:10px;display:flex;gap:2px;background:#0D1726cc;padding:6px;border-radius:6px;font:600 9px Barlow}
+.legend span{width:20px;height:6px;border-radius:2px}
+.sheet{flex:1;background:#0F1C2E;border-top:1px solid #24395A;padding:14px 16px}
+.row{display:flex;justify-content:space-between;align-items:flex-end}
+h2{font:800 26px/1 "Barlow Semi Condensed"}
+.cond{font:700 13px Barlow;color:#F6D23A}
+.big{font:800 54px/0.9 "Barlow Semi Condensed";letter-spacing:-.02em}.big small{font-size:16px;color:#9FB1C8}
+.fc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+.fc div{background:#16263D;border-radius:8px;padding:8px 0;text-align:center}
+.fc small{display:block;font:600 11px Barlow;color:#9FB1C8}
+.fc b{display:block;font:800 18px "Barlow Semi Condensed";margin-top:4px}
+.fc i{display:block;height:5px;margin:6px 10px 0;border-radius:3px}
+.meta{display:flex;justify-content:space-between;margin-top:12px;font:600 12px Barlow;color:#9FB1C8}
+.cta{margin-top:12px;background:#3DD47A;color:#08131F;text-align:center;padding:13px;border-radius:10px;font:800 15px Barlow}
+.tabs{display:flex;background:#0D1726;border-top:1px solid #24395A}
+.tabs span{flex:1;text-align:center;padding:11px 0 18px;font:700 11px Barlow;color:#6F86A6}.tabs .on{color:#EAF0F7}
+</style></head><body>
+<div class="top"><div class="brand">TASTEPROOF</div><div class="live">● LIVE · MISSION · 7:42</div></div>
+<div class="map">
+  <div class="road" style="left:0;right:0;top:80px;height:8px"></div><div class="road" style="left:0;right:0;top:200px;height:8px"></div><div class="road" style="left:0;right:0;top:300px;height:8px"></div>
+  <div class="road" style="top:0;bottom:0;left:110px;width:9px"></div><div class="road" style="top:0;bottom:0;left:250px;width:9px"></div>
+  <div class="cell" style="left:30px;top:150px;width:150px;height:110px;background:radial-gradient(#E23A47,#F2862B 45%,#F6D23A 70%,transparent 75%)"></div>
+  <div class="cell" style="left:200px;top:40px;width:120px;height:90px;background:radial-gradient(#3DD47A,transparent 70%)"></div>
+  <div class="cell" style="left:150px;top:240px;width:150px;height:100px;background:radial-gradient(#F6D23A,#3DD47A 60%,transparent 72%)"></div>
+  <div class="lbl" style="left:8px;top:68px">16th St</div><div class="lbl" style="left:8px;top:188px">18th St</div><div class="lbl" style="left:8px;top:288px">24th St</div>
+  <div class="dot" style="left:60px;top:186px"><i></i>Delfina</div>
+  <div class="dot" style="left:126px;top:212px"><i></i>Pizzeria Delfina</div>
+  <div class="dot" style="left:220px;top:70px"><i></i>Lers Ros</div>
+  <div class="dot" style="left:262px;top:150px"><i></i>Base Camp</div>
+  <div class="dot" style="left:160px;top:280px"><i></i>Beretta</div>
+  <div class="legend">Clear <span style="background:#3DD47A"></span><span style="background:#F6D23A"></span><span style="background:#F2862B"></span><span style="background:#E23A47"></span> Slammed</div>
+</div>
+<div class="sheet">
+  <div class="row"><div><h2>Delfina</h2><div class="cond">Heavy & building · sample</div></div><div class="big">25<small> min</small></div></div>
+  <div class="fc">
+    <div><small>Now</small><b>25</b><i style="background:#F2862B"></i></div>
+    <div><small>8 PM</small><b>35</b><i style="background:#E23A47"></i></div>
+    <div><small>9 PM</small><b>20</b><i style="background:#F6D23A"></i></div>
+    <div><small>10 PM</small><b>5</b><i style="background:#3DD47A"></i></div>
+    <div><small>11 PM</small><b>0</b><i style="background:#3DD47A"></i></div>
+  </div>
+  <div class="meta"><span>Food 4.6 ▲ · Service 3.9 ▼</span><span>6 reports / hr</span></div>
+  <div class="cta">Report conditions</div>
+</div>
+<div class="tabs"><span class="on">Radar</span><span>Circle</span><span>Visits</span><span>You</span></div>
+</body></html>
