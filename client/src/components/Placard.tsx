@@ -38,7 +38,7 @@ export function Placard({ place, notice, window, saved, onReport, onOpen, onSave
         <div><dt>Service</dt><dd><span className={`swatch level-${scoreLevel(notice.service)}`} aria-hidden />{notice.service.toFixed(1)}</dd><Trend now={notice.service} before={notice.previous?.service} kind="score" /></div>
       </dl>
       {(notice.note || serviceIsPoor(notice)) && <p className={`placard-note ${serviceIsPoor(notice) ? "is-alert" : ""}`}>{serviceIsPoor(notice) && <TriangleAlert size={16} aria-hidden />}<span>{serviceIsPoor(notice) && <b>Service is struggling. </b>}{notice.note}</span></p>}
-      <footer className="placard-foot"><span><Clock3 size={14} aria-hidden /> {postedLabel(notice.postedMinutesAgo, window)} · {notice.reports} report{notice.reports === 1 ? "" : "s"}</span><SourceStamp key={restamp} source={notice.source} /></footer>
+      <footer className="placard-foot"><span><Clock3 size={14} aria-hidden /> {postedLabel(notice.postedMinutesAgo, window)} · {notice.reports} report{notice.reports === 1 ? "" : "s"}</span><span className="stamps">{notice.withSample && <SourceStamp source="sample" />}<SourceStamp key={restamp} source={notice.source} /></span></footer>
     </> : <p className="placard-empty">Nobody has posted from here in this window. Your report would be the first notice.</p>}
     <div className="placard-actions">
       <button className="btn btn-ink btn-wide" type="button" onClick={onReport}>{notice ? "Post a report from here" : "Be the first to report"}</button>
