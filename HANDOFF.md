@@ -10,12 +10,13 @@ The latest browser work is a **live-notice redesign**. Read `PRODUCT.md` (who it
 - **Data model** (`client/src/lib/live.ts`): `places` are sourced facts from each restaurant's official site. `sampleReadings` are **invented sample conditions** for demoing the UI and are labelled SAMPLE everywhere. A viewer's own saved report (source `"yours"`) replaces the sample for that place. Experiences now also carry an optional `wait` and `createdAt`.
 - **Sample toggle:** "Show sample conditions" in settings (persisted as `tasteproof-prototype-show-sample` in localStorage). When it's off, places with no personal report show an empty notice.
 - **New components:** `client/src/components/LiveMap.tsx` (the Mission map, a 740×720 coordinate grid) and `client/src/components/Placard.tsx` (`Placard`, `NoticeRow`, `SourceStamp`, `EmptyNotice`). `client/src/social.css` was merged into `client/src/index.css`.
-- **Verified:** `pnpm check` (tsc) and `vite build` both pass as of commit `3e3dcfd`. Not yet re-verified in a mobile viewport after the redesign.
+- **Verified:** `pnpm check` (tsc) and `vite build` both pass. Checked at 375px and 414px (and 320px) in Chromium: map, placards, lens and time controls, nearby list, places, visits, profile, record sheet, report sheet and proof card. No horizontal overflow or clipped text.
+- **Mixed notices:** a notice built from your own report can still borrow sample values (report count, wait or service fallback, trend baseline). It carries `withSample: true` and shows a SAMPLE stamp next to "Your report".
 - **Design artefacts:** `.impeccable/` holds the design-tool config, decision mocks (`mocks/`), and before/after review screenshots (`review/`). It is reference material, not app code.
 
 **Rule to keep:** never present sample readings as real opinions of these businesses. Production live readings must come from verified, moderated, deduplicated reports aggregated server-side (see the production table below).
 
-**Sensible next steps:** check the redesign on a narrow viewport; decide whether the Circle tab keeps its warm palette or moves to the `DESIGN.md` system; port the placard/lens model to `native/`, which still reflects the earlier Circle design.
+**Sensible next steps:** add Escape-to-close on the sheets; decide whether the Circle tab keeps its warm palette or moves to the `DESIGN.md` system; port the placard/lens model to `native/`, which still reflects the earlier Circle design.
 
 ## Purpose and implemented scope
 

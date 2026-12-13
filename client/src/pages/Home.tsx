@@ -23,7 +23,7 @@ type Tab = "map" | "places" | "circle" | "visits" | "profile";
 type SortKey = "wait" | "food" | "service" | "name";
 
 const kudoLabels: { key: KudoKey; label: string }[] = [{ key: "food", label: "Food" }, { key: "service", label: "Service" }, { key: "atmosphere", label: "Atmosphere" }];
-const waitOptions = [{ value: 0, label: "No wait" }, { value: 10, label: "~10 min" }, { value: 20, label: "~20 min" }, { value: 30, label: "~30 min" }, { value: 45, label: "45+ min" }];
+const waitOptions = [{ value: 0, label: "No wait", short: "None" }, { value: 10, label: "~10 min", short: "~10m" }, { value: 20, label: "~20 min", short: "~20m" }, { value: 30, label: "~30 min", short: "~30m" }, { value: 45, label: "45+ min", short: "45m+" }];
 const navItems: { id: Tab; label: string; icon: typeof MapIcon }[] = [
   { id: "map", label: "Map", icon: MapIcon }, { id: "places", label: "Places", icon: List }, { id: "circle", label: "Circle", icon: UsersRound },
   { id: "visits", label: "My visits", icon: NotebookPen }, { id: "profile", label: "You", icon: UserRound },
@@ -143,7 +143,7 @@ export default function Home() {
       <nav className="topnav" aria-label="Primary">{navItems.map(({ id, label }) => <button key={id} type="button" className={tab === id ? "is-active" : ""} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}>{label}</button>)}</nav>
       <div className="topbar-end">
         <span className="where"><b>Mission, SF</b><span>{clock}</span></span>
-        <button className="btn btn-ink topbar-report" type="button" onClick={() => openCapture()}><Plus size={18} /> <span>Post a report</span></button>
+        <button className="btn btn-ink topbar-report" type="button" aria-label="Post a report" onClick={() => openCapture()}><Plus size={18} aria-hidden /> <span aria-hidden>Post a report</span></button>
       </div>
     </header>
 
@@ -152,7 +152,7 @@ export default function Home() {
         <h1 id="map-title" className="sr-only">Live notices near you</h1>
         <div className="map-column">
           <div className="map-controls">
-            <div className="segmented" role="radiogroup" aria-label="Time">{windows.map((item) => <button key={item.id} type="button" role="radio" aria-checked={timeWindow === item.id} className={timeWindow === item.id ? "is-on" : ""} onClick={() => setTimeWindow(item.id)}><span className="label-long">{item.label}</span><span className="label-short" aria-hidden>{item.short}</span></button>)}</div>
+            <div className="segmented" role="radiogroup" aria-label="Time">{windows.map((item) => <button key={item.id} type="button" role="radio" aria-checked={timeWindow === item.id} className={timeWindow === item.id ? "is-on" : ""} aria-label={item.label} onClick={() => setTimeWindow(item.id)}><span className="label-long" aria-hidden>{item.label}</span><span className="label-short" aria-hidden>{item.short}</span></button>)}</div>
             <div className="segmented is-lens" role="radiogroup" aria-label="Colour the map by">{lenses.map((item) => <button key={item.id} type="button" role="radio" aria-checked={lens === item.id} className={lens === item.id ? "is-on" : ""} onClick={() => setLens(item.id)}>{item.label}</button>)}</div>
           </div>
           <div className="map-frame">
@@ -190,7 +190,7 @@ export default function Home() {
             <div className="place-row-copy">
               <h3><button type="button" className="link-title" onClick={() => openRecord(place.id)}>{place.name}</button></h3>
               <p>{place.cuisine} · {place.address} · {place.walkMinutes} min walk</p>
-              {notice && <p className="place-row-scores"><span><i className={`swatch level-${scoreLevel(notice.food)}`} aria-hidden /> Food {notice.food.toFixed(1)}</span><span><i className={`swatch level-${scoreLevel(notice.service)}`} aria-hidden /> Service {notice.service.toFixed(1)}</span><SourceStamp source={notice.source} /></p>}
+              {notice && <p className="place-row-scores"><span><i className={`swatch level-${scoreLevel(notice.food)}`} aria-hidden /> Food {notice.food.toFixed(1)}</span><span><i className={`swatch level-${scoreLevel(notice.service)}`} aria-hidden /> Service {notice.service.toFixed(1)}</span>{notice.withSample && <SourceStamp source="sample" />}<SourceStamp source={notice.source} /></p>}
             </div>
             <div className="place-row-actions">
               <button className={`btn btn-icon ${savedPlaceIds.includes(place.id) ? "is-on" : ""}`} type="button" onClick={() => toggleSavedPlace(place.id)} aria-pressed={savedPlaceIds.includes(place.id)} aria-label={savedPlaceIds.includes(place.id) ? `Remove ${place.name} from saved` : `Save ${place.name}`}><Bookmark size={18} fill={savedPlaceIds.includes(place.id) ? "currentColor" : "none"} /></button>
@@ -319,7 +319,7 @@ export default function Home() {
         <form onSubmit={saveExperience}>
           <fieldset disabled={!isVerified} className="capture-group">
             <legend>Wait right now</legend>
-            <div className="segmented is-wide" role="radiogroup" aria-label="Wait right now">{waitOptions.map((option) => <button key={option.value} type="button" role="radio" aria-checked={wait === option.value} className={wait === option.value ? "is-on" : ""} onClick={() => setWait(option.value)}>{option.label}</button>)}</div>
+            <div className="segmented is-wide" role="radiogroup" aria-label="Wait right now">{waitOptions.map((option) => <button key={option.value} type="button" role="radio" aria-checked={wait === option.value} className={wait === option.value ? "is-on" : ""} aria-label={option.label} onClick={() => setWait(option.value)}><span className="label-long" aria-hidden>{option.label}</span><span className="label-short" aria-hidden>{option.short}</span></button>)}</div>
           </fieldset>
           <fieldset disabled={!isVerified} className="capture-group">
             <legend>Overall, this visit</legend>

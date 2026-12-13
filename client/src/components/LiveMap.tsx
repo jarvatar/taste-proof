@@ -28,7 +28,8 @@ export function LiveMap({ places, notices, lens, selectedId, onSelect, issueKey,
     return () => observer.disconnect();
   }, []);
   // Fit the whole pilot grid with an inset, and let the surrounding streets fill the rest of the frame.
-  const s = Math.min((box.w - 24) / W, (box.h - 24) / H);
+  // The wider side inset keeps pins that hang left or right inside narrow (320px) frames.
+  const s = Math.min((box.w - 96) / W, (box.h - 24) / H);
   const ox = (box.w - W * s) / 2, oy = (box.h - H * s) / 2;
   const at = (x: number, y: number) => ({ left: ox + x * s, top: oy + y * s });
   const viewBox = `${-ox / s} ${-oy / s} ${box.w / s} ${box.h / s}`;

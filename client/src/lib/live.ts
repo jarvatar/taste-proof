@@ -27,7 +27,11 @@ export type Experience = {
 };
 
 export type Reading = { wait: number; food: number; service: number; reports: number; note?: string };
-export type Notice = Reading & { source: "sample" | "yours"; postedMinutesAgo: number; previous?: Reading };
+export type Notice = Reading & {
+  source: "sample" | "yours"; postedMinutesAgo: number; previous?: Reading;
+  /** A "yours" notice that also blends in sample counts, fallbacks or trends; it must still carry a SAMPLE stamp. */
+  withSample?: boolean;
+};
 
 export const places: Place[] = [
   { id: "base-camp", name: "Base Camp", short: "Base Camp", cuisine: "Nepalese cuisine", cuisinePath: "Nepalese", address: "2400 Folsom Street", district: "Mission", dishPrompt: "Name the dish you tried", sourceName: "Official site", sourceUrl: "https://basecampsf.com/", scenario: "Route anchor", scenarioDetail: "Prototype state: use this record to explore a high-interest discovery stop.", fieldBrief: "The official restaurant site presents Base Camp as a Nepali cuisine restaurant in San Francisco.", walkMinutes: 11, map: { x: 680, y: 360, hang: "left" }, timeline: [{ stamp: "Source record", label: "Folsom Street location", detail: "The official site identifies Base Camp at 2400 Folsom Street and describes a blend of Nepali spices, California produce, and hospitality." }] },
@@ -71,7 +75,7 @@ export function noticeFor(placeId: string, window: TimeWindow, showSample: boole
     if (own) {
       const minutes = Math.max(0, Math.round((Date.now() - Date.parse(own.createdAt!)) / 60000));
       return {
-        source: "yours", postedMinutesAgo: minutes, previous: sample,
+        source: "yours", postedMinutesAgo: minutes, previous: sample, withSample: !!sample,
         wait: own.wait ?? sample?.wait ?? 0,
         food: own.kudos.food || own.overall,
         service: own.kudos.service || sample?.service || own.overall,
