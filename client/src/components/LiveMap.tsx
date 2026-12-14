@@ -1,6 +1,7 @@
-import { TriangleAlert } from "lucide-react";
+import { Heart } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
-import { Lens, lensLevel, lensValue, Notice, Place, serviceIsPoor } from "@/lib/live";
+import { busyNames, busyness, Notice, Place, vibeLevel, vibeOf, vibeWords, waitLabel } from "@/lib/live";
+import { VibeIcon } from "@/components/Placard";
 
 /** Pilot coordinates live in a 740 x 720 Mission grid; the drawn street grid extends past it to fill any frame. */
 const W = 740, H = 720;
@@ -14,9 +15,9 @@ const labelledStreets = new Set(["16th", "18th", "22nd", "24th"]);
 const labelledAvenues = new Set(["Guerrero", "Valencia", "Mission", "Folsom"]);
 
 /** The Mission as a wall of posted notices: each pin is a tiny placard coloured by the active lens. */
-export function LiveMap({ places, notices, lens, selectedId, onSelect, issueKey, showSample }: {
-  places: Place[]; notices: Record<string, Notice | null>; lens: Lens; selectedId: string;
-  onSelect: (id: string) => void; issueKey: string; showSample: boolean;
+export function LiveMap({ places, notices, selectedId, onSelect, issueKey, showSample, pickIds, dimmedIds }: {
+  places: Place[]; notices: Record<string, Notice | null>; selectedId: string;
+  onSelect: (id: string) => void; issueKey: string; showSample: boolean; pickIds: string[]; dimmedIds?: string[];
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: W, h: H });
@@ -49,18 +50,19 @@ export function LiveMap({ places, notices, lens, selectedId, onSelect, issueKey,
     <span className="you-dot" style={at(280, 440)}><span className="sr-only">Your simulated location, Valencia and 21st</span></span>
     {places.map((place, index) => {
       const notice = notices[place.id];
-      const level = lensLevel(notice, lens);
-      const poor = serviceIsPoor(notice);
+      const vibe = vibeOf(notice);
+      const size = busyness(notice);
+      const picked = pickIds.includes(place.id);
       return <button key={`${place.id}-${issueKey}`} type="button"
-        className={`map-pin hang-${place.map.hang} level-${level} ${place.id === selectedId ? "is-selected" : ""}`}
+        className={`map-pin hang-${place.map.hang} level-${vibeLevel(vibe)} vibe-${vibe} size-${size} ${place.id === selectedId ? "is-selected" : ""} ${dimmedIds?.includes(place.id) ? "is-dimmed" : ""}`}
         style={{ ...at(place.map.x, place.map.y), animationDelay: `${index * 40}ms` }}
         onClick={() => onSelect(place.id)} aria-pressed={place.id === selectedId}
-        aria-label={`${place.name}: ${notice ? `${lens} ${lensValue(notice, lens)}` : "no reports"}${poor ? ", service struggling" : ""}`}>
+        aria-label={`${place.name}: ${vibeWords[vibe]}${notice ? `, ${busyNames[size].toLowerCase()}, wait ${waitLabel(notice)}` : ""}${picked ? ", your pick" : ""}`}>
         <span className="map-pin-dot" aria-hidden />
         <span className="map-pin-card" aria-hidden>
-          <span className="map-pin-name">{place.short}</span>
-          <span className="map-pin-value">{lensValue(notice, lens)}</span>
-          {poor && <span className="map-pin-flag"><TriangleAlert size={12} strokeWidth={2.5} /></span>}
+          <span className="map-pin-tile"><VibeIcon vibe={vibe} /></span>
+          <span className="map-pin-text"><span className="map-pin-name">{place.short}</span>{notice && <span className="map-pin-wait">{notice.wait ? `${notice.wait}m` : "0m"}</span>}</span>
+          {picked && <span className="map-pin-pick"><Heart size={11} strokeWidth={2.5} fill="currentColor" /></span>}
         </span>
       </button>;
     })}

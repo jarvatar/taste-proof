@@ -5,29 +5,37 @@
  * stay separate, dated entries.
  */
 import {
-  ArrowLeft, ArrowUpRight, Bookmark, Camera, Check, ChevronRight, Crown, FileImage,
-  LocateFixed, Map as MapIcon, TriangleAlert, Plus, Search, Sparkles, Trophy, UserRound, UsersRound,
-  UtensilsCrossed, Wine, X, NotebookPen, List,
+  ArrowUpRight, Award, Bookmark, Camera, Check, ChevronDown, ChevronRight, Crown, FileImage, Flame, Frown, Heart,
+  LocateFixed, Map as MapIcon, MapPin, Megaphone, Meh, Search, Smile, Sparkles, Timer, Trophy, UserRound, UsersRound,
+  UtensilsCrossed, Wine, X, NotebookPen, List, Zap,
 } from "lucide-react";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { TasteproofMark } from "@/components/TasteproofMark";
 import { SocialHome } from "@/components/SocialHome";
 import { LiveMap } from "@/components/LiveMap";
-import { EmptyNotice, NoticeRow, Placard, SourceStamp } from "@/components/Placard";
+import { EmptyNotice, NoticeRow, Placard, SourceStamp, VibeIcon } from "@/components/Placard";
 import {
-  busyLevel, busyWords, Experience, KudoKey, Lens, legend, lenses, noticeFor, Notice, overallRead, places,
-  prettyDate, scoreLevel, TimeWindow, windows,
+  Badge, badgesFor, busyness, Experience, KudoKey, noticeFor, Notice, overallRead, places, pointsFor,
+  prettyDate, scoreLevel, streakDays, TimeWindow, totalPoints, verdicts, VerdictId, vibeLevel, vibeOf, vibeRank, vibeWords, windows,
 } from "@/lib/live";
 
 type Tab = "map" | "places" | "circle" | "visits" | "profile";
-type SortKey = "wait" | "food" | "service" | "name";
+type SortKey = "vibe" | "wait" | "food" | "service" | "name";
+type MapFilter = "all" | "hot" | "short" | "rough";
+type Reward = { points: { label: string; points: number }[]; total: number; streak: number; newBadges: Badge[]; place: string; pizzaCount?: number; pizzaEarned?: boolean };
 
 const kudoLabels: { key: KudoKey; label: string }[] = [{ key: "food", label: "Food" }, { key: "service", label: "Service" }, { key: "atmosphere", label: "Atmosphere" }];
+const verdictIcons: Record<VerdictId, typeof Flame> = { great: Flame, good: Smile, meh: Meh, rough: Frown };
+const verdictLevels: Record<VerdictId, string> = { great: "good", good: "good", meh: "mid", rough: "bad" };
+const mapFilters: { id: MapFilter; label: string; icon: typeof Flame }[] = [
+  { id: "all", label: "All", icon: MapIcon }, { id: "hot", label: "Hot", icon: Flame }, { id: "short", label: "Short wait", icon: Timer }, { id: "rough", label: "Rough", icon: Frown },
+];
 const waitOptions = [{ value: 0, label: "No wait", short: "None" }, { value: 10, label: "~10 min", short: "~10m" }, { value: 20, label: "~20 min", short: "~20m" }, { value: 30, label: "~30 min", short: "~30m" }, { value: 45, label: "45+ min", short: "45m+" }];
 const navItems: { id: Tab; label: string; icon: typeof MapIcon }[] = [
   { id: "map", label: "Map", icon: MapIcon }, { id: "places", label: "Places", icon: List }, { id: "circle", label: "Circle", icon: UsersRound },
-  { id: "visits", label: "My visits", icon: NotebookPen }, { id: "profile", label: "You", icon: UserRound },
+  { id: "visits", label: "Visits", icon: NotebookPen }, { id: "profile", label: "You", icon: UserRound },
 ];
+const matchesFilter = (filter: MapFilter, notice: Notice | null) => filter === "all" || (filter === "hot" ? vibeOf(notice) === "hot" : filter === "rough" ? vibeOf(notice) === "rough" : Boolean(notice && notice.wait < 10));
 
 function read<T>(key: string, fallback: T): T { try { const raw = window.localStorage.getItem(key); return raw ? (JSON.parse(raw) as T) : fallback; } catch { return fallback; } }
 function write(key: string, value: unknown) { try { window.localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ } }
@@ -50,7 +58,7 @@ function useClock() {
 export default function Home() {
   const clock = useClock();
   const [tab, setTab] = useState<Tab>(() => { const hash = window.location.hash.slice(1); return navItems.some((item) => item.id === hash) ? (hash as Tab) : "map"; });
-  const [lens, setLens] = useState<Lens>("busy");
+  const [mapFilter, setMapFilter] = useState<MapFilter>("all");
   const [timeWindow, setTimeWindow] = useState<TimeWindow>("now");
   const [showSample, setShowSample] = useState(true);
   const [restamp, setRestamp] = useState("");
@@ -59,20 +67,20 @@ export default function Home() {
   const [isCaptureOpen, setIsCaptureOpen] = useState(false);
   const [isChecking, setIsChecking] = useState(false);
   const [isVerified, setIsVerified] = useState(false);
-  const [overall, setOverall] = useState(0);
+  const [overall, setOverall] = useState(0); const [verdict, setVerdict] = useState<VerdictId | null>(null); const [recommend, setRecommend] = useState(false); const [showDetails, setShowDetails] = useState(false); const [isPicking, setIsPicking] = useState(false);
   const [wait, setWait] = useState<number | null>(null);
   const [kudos, setKudos] = useState<Record<KudoKey, number>>({ food: 0, service: 0, atmosphere: 0 });
   const [review, setReview] = useState(""); const [dish, setDish] = useState(""); const [isPizzaDish, setIsPizzaDish] = useState(false);
   const [photoName, setPhotoName] = useState(""); const [photoUrl, setPhotoUrl] = useState("");
   const [experiences, setExperiences] = useState<Experience[]>([]);
-  const [query, setQuery] = useState(""); const [sortKey, setSortKey] = useState<SortKey>("wait");
+  const [query, setQuery] = useState(""); const [sortKey, setSortKey] = useState<SortKey>("vibe");
   const [savedPlaceIds, setSavedPlaceIds] = useState<string[]>([]);
   const [cuisineFilter, setCuisineFilter] = useState("All"); const [cocktailFilter, setCocktailFilter] = useState(false);
   const [planningNotes, setPlanningNotes] = useState<Record<string, string>>({});
   const [dinnerDraftPlaceId, setDinnerDraftPlaceId] = useState(""); const [dinnerDraftNote, setDinnerDraftNote] = useState("");
   const [circleComposerExperienceId, setCircleComposerExperienceId] = useState<string | undefined>();
   const [isProofCardOpen, setIsProofCardOpen] = useState(false);
-  const [pizzaCelebration, setPizzaCelebration] = useState<{ count: number; earned: boolean } | null>(null);
+  const [reward, setReward] = useState<Reward | null>(null);
 
   useEffect(() => {
     setExperiences(read<Experience[]>("tasteproof-prototype-experiences", []));
@@ -86,11 +94,13 @@ export default function Home() {
   const selectedPlace = places.find((place) => place.id === selectedPlaceId) ?? places[0];
   const notices = useMemo(() => Object.fromEntries(places.map((place) => [place.id, noticeFor(place.id, timeWindow, showSample, experiences)])) as Record<string, Notice | null>, [timeWindow, showSample, experiences]);
   const nowNotices = useMemo(() => Object.fromEntries(places.map((place) => [place.id, noticeFor(place.id, "now", showSample, experiences)])) as Record<string, Notice | null>, [showSample, experiences]);
-  const lensSorted = useMemo(() => [...places].sort((a, b) => {
-    const na = notices[a.id], nb = notices[b.id];
-    if (!na || !nb) return na ? -1 : nb ? 1 : 0;
-    return lens === "busy" ? na.wait - nb.wait : lens === "food" ? nb.food - na.food : nb.service - na.service;
-  }), [notices, lens]);
+  const hotSorted = useMemo(() => [...places].sort((a, b) => vibeRank(notices[a.id]) - vibeRank(notices[b.id]) || a.walkMinutes - b.walkMinutes), [notices]);
+  const shownPlaces = hotSorted.filter((place) => matchesFilter(mapFilter, notices[place.id]));
+  const dimmedIds = places.filter((place) => !matchesFilter(mapFilter, notices[place.id])).map((place) => place.id);
+  const pickIds = useMemo(() => Array.from(new Set(experiences.filter((experience) => experience.recommend).map((experience) => experience.placeId))), [experiences]);
+  const points = useMemo(() => totalPoints(experiences), [experiences]);
+  const streak = useMemo(() => streakDays(experiences), [experiences]);
+  const badges = useMemo(() => badgesFor(experiences), [experiences]);
   const filteredPlaces = useMemo(() => {
     let scoped = cuisineFilter === "All" ? places : places.filter((place) => place.cuisinePath === cuisineFilter);
     if (cocktailFilter) scoped = scoped.filter((place) => place.hasOfficialCocktailSample);
@@ -98,6 +108,7 @@ export default function Home() {
     return [...scoped].sort((a, b) => {
       if (sortKey === "name") return a.name.localeCompare(b.name);
       const na = nowNotices[a.id], nb = nowNotices[b.id];
+      if (sortKey === "vibe") return vibeRank(na) - vibeRank(nb) || a.walkMinutes - b.walkMinutes;
       if (!na || !nb) return na ? -1 : nb ? 1 : a.name.localeCompare(b.name);
       return sortKey === "wait" ? na.wait - nb.wait : sortKey === "food" ? nb.food - na.food : nb.service - na.service;
     });
@@ -114,20 +125,29 @@ export default function Home() {
 
   function go(next: Tab) { setTab(next); setIsRecordOpen(false); window.history.replaceState(null, "", next === "map" ? window.location.pathname : `#${next}`); window.scrollTo({ top: 0 }); }
   function openRecord(placeId: string) { setSelectedPlaceId(placeId); setIsRecordOpen(true); }
-  function openCapture(placeId = selectedPlaceId) { setSelectedPlaceId(placeId); setIsRecordOpen(false); setIsCaptureOpen(true); setIsChecking(false); setIsVerified(false); setOverall(0); setWait(null); setKudos({ food: 0, service: 0, atmosphere: 0 }); setReview(""); setDish(""); setIsPizzaDish(false); setPhotoName(""); setPhotoUrl(""); }
-  function testVisitCheck() { setIsChecking(true); window.setTimeout(() => { setIsChecking(false); setIsVerified(true); }, 900); }
+  function openCapture(placeId = selectedPlaceId) { setSelectedPlaceId(placeId); setIsRecordOpen(false); setIsCaptureOpen(true); setIsChecking(false); setIsVerified(false); setOverall(0); setVerdict(null); setRecommend(false); setShowDetails(false); setIsPicking(false); setWait(null); setKudos({ food: 0, service: 0, atmosphere: 0 }); setReview(""); setDish(""); setIsPizzaDish(false); setPhotoName(""); setPhotoUrl(""); }
+  function pickVerdict(id: VerdictId) { setVerdict(id); setOverall(verdicts.find((item) => item.id === id)!.overall); }
+  const draftPoints = pointsFor({ wait: wait ?? undefined, kudos, review, dish, photoUrl, recommend });
   function selectImage(event: React.ChangeEvent<HTMLInputElement>) { const file = event.currentTarget.files?.[0]; if (!file) return; setPhotoName(file.name); setPhotoUrl(URL.createObjectURL(file)); }
   function toggleSample() { setShowSample((current) => { write("tasteproof-prototype-show-sample", !current); return !current; }); }
   function saveExperience(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!isVerified || !overall) return;
-    const qualifiesPizza = selectedPlace.cuisinePath === "Italian" && isPizzaDish && Boolean(dish.trim());
-    const nextPizzaCount = pizzaVisits.length + (qualifiesPizza ? 1 : 0);
-    const created: Experience = { id: crypto.randomUUID(), placeId: selectedPlace.id, place: selectedPlace.name, cuisinePath: selectedPlace.cuisinePath, overall, kudos, dish: dish.trim(), review: review.trim(), photoName: photoName || undefined, photoUrl: photoUrl || undefined, pizzaVisit: qualifiesPizza, savedAt: prettyDate(), wait: wait ?? undefined, createdAt: new Date().toISOString() };
-    const next = [created, ...experiences];
-    setExperiences(next); write("tasteproof-prototype-experiences", next);
-    setIsCaptureOpen(false); setTimeWindow("now"); setRestamp(created.id);
-    if (qualifiesPizza) { setTab("profile"); setPizzaCelebration({ count: nextPizzaCount, earned: nextPizzaCount >= 3 }); } else { go("map"); }
+    if (!overall || isChecking) return;
+    // The check-in is simulated: posting runs it, so a report is two taps (verdict, then post).
+    setIsChecking(true);
+    window.setTimeout(() => {
+      setIsChecking(false); setIsVerified(true);
+      const qualifiesPizza = selectedPlace.cuisinePath === "Italian" && isPizzaDish && Boolean(dish.trim());
+      const nextPizzaCount = pizzaVisits.length + (qualifiesPizza ? 1 : 0);
+      const created: Experience = { id: crypto.randomUUID(), placeId: selectedPlace.id, place: selectedPlace.name, cuisinePath: selectedPlace.cuisinePath, overall, kudos, dish: dish.trim(), review: review.trim(), photoName: photoName || undefined, photoUrl: photoUrl || undefined, pizzaVisit: qualifiesPizza, savedAt: prettyDate(), wait: wait ?? undefined, createdAt: new Date().toISOString(), recommend: recommend || undefined };
+      const next = [created, ...experiences];
+      const before = new Set(badgesFor(experiences).filter((badge) => badge.earned).map((badge) => badge.id));
+      const earned = pointsFor(created);
+      setExperiences(next); write("tasteproof-prototype-experiences", next);
+      setIsCaptureOpen(false); setTimeWindow("now"); setRestamp(created.id); setMapFilter("all");
+      if (tab !== "map" && tab !== "places") go("map");
+      setReward({ points: earned.parts, total: earned.total, streak: streakDays(next), newBadges: badgesFor(next).filter((badge) => badge.earned && !before.has(badge.id)), place: selectedPlace.name, ...(qualifiesPizza ? { pizzaCount: nextPizzaCount, pizzaEarned: nextPizzaCount >= 3 } : {}) });
+    }, 650);
   }
   function clearExperiences() { try { window.localStorage.removeItem("tasteproof-prototype-experiences"); } catch { /* storage unavailable */ } setExperiences([]); }
   function toggleSavedPlace(placeId: string) { setSavedPlaceIds((current) => { const next = current.includes(placeId) ? current.filter((id) => id !== placeId) : [...current, placeId]; write("tasteproof-prototype-saved-places", next); return next; }); }
@@ -135,6 +155,17 @@ export default function Home() {
   function saveDinnerDraft(placeId: string, note: string) { setDinnerDraftPlaceId(placeId); setDinnerDraftNote(note); write("tasteproof-prototype-dinner-draft", { placeId, note }); }
 
   const selectedNotice = notices[selectedPlace.id];
+  const anySheetOpen = isRecordOpen || isCaptureOpen || isProofCardOpen || Boolean(reward);
+  useEffect(() => {
+    if (!anySheetOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      // Close the top-most sheet only.
+      if (reward) setReward(null); else if (isCaptureOpen) setIsCaptureOpen(false); else if (isProofCardOpen) setIsProofCardOpen(false); else setIsRecordOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [anySheetOpen, reward, isCaptureOpen, isProofCardOpen]);
 
   return <div className="app">
     <a className="skip-link" href="#main">Skip to content</a>
@@ -143,59 +174,65 @@ export default function Home() {
       <nav className="topnav" aria-label="Primary">{navItems.map(({ id, label }) => <button key={id} type="button" className={tab === id ? "is-active" : ""} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}>{label}</button>)}</nav>
       <div className="topbar-end">
         <span className="where"><b>Mission, SF</b><span>{clock}</span></span>
-        <button className="btn btn-ink topbar-report" type="button" aria-label="Post a report" onClick={() => openCapture()}><Plus size={18} aria-hidden /> <span aria-hidden>Post a report</span></button>
+        <button className="points-pill" type="button" onClick={() => go("profile")} aria-label={`${points} points${streak ? `, ${streak}-day streak` : ""}. Open your profile`}><Zap size={15} fill="currentColor" aria-hidden /><b>{points}</b><span className="points-unit">pts</span>{streak > 0 && <span className="points-streak"><Flame size={13} fill="currentColor" aria-hidden />{streak}</span>}</button>
+        <button className="btn btn-report topbar-report" type="button" onClick={() => openCapture()}><Megaphone size={18} aria-hidden /> Report</button>
       </div>
     </header>
 
     <main id="main" className="main">
       {tab === "map" && <section className="map-page" aria-labelledby="map-title">
-        <h1 id="map-title" className="sr-only">Live notices near you</h1>
+        <h1 id="map-title" className="sr-only">What's happening near you tonight</h1>
         <div className="map-column">
           <div className="map-controls">
-            <div className="segmented" role="radiogroup" aria-label="Time">{windows.map((item) => <button key={item.id} type="button" role="radio" aria-checked={timeWindow === item.id} className={timeWindow === item.id ? "is-on" : ""} aria-label={item.label} onClick={() => setTimeWindow(item.id)}><span className="label-long" aria-hidden>{item.label}</span><span className="label-short" aria-hidden>{item.short}</span></button>)}</div>
-            <div className="segmented is-lens" role="radiogroup" aria-label="Colour the map by">{lenses.map((item) => <button key={item.id} type="button" role="radio" aria-checked={lens === item.id} className={lens === item.id ? "is-on" : ""} onClick={() => setLens(item.id)}>{item.label}</button>)}</div>
+            <div className="filter-chips" role="radiogroup" aria-label="Show on the map">{mapFilters.map(({ id, label, icon: Icon }) => <button key={id} type="button" role="radio" aria-checked={mapFilter === id} className={`filter-chip is-${id} ${mapFilter === id ? "is-on" : ""}`} onClick={() => setMapFilter(id)}><Icon size={15} aria-hidden fill={id === "hot" && mapFilter === id ? "currentColor" : "none"} />{label}</button>)}</div>
+            <div className="segmented is-time" role="radiogroup" aria-label="When">{windows.map((item) => <button key={item.id} type="button" role="radio" aria-checked={timeWindow === item.id} className={timeWindow === item.id ? "is-on" : ""} aria-label={item.label} onClick={() => setTimeWindow(item.id)}><span className="label-long" aria-hidden>{item.label}</span><span className="label-short" aria-hidden>{item.short}</span></button>)}</div>
           </div>
           <div className="map-frame">
-            <LiveMap places={places} notices={notices} lens={lens} selectedId={selectedPlace.id} onSelect={setSelectedPlaceId} issueKey={`${lens}-${timeWindow}-${showSample}`} showSample={showSample} />
+            <LiveMap places={places} notices={notices} selectedId={selectedPlace.id} onSelect={setSelectedPlaceId} issueKey={`${timeWindow}-${showSample}`} showSample={showSample} pickIds={pickIds} dimmedIds={dimmedIds} />
           </div>
-          <div className="map-legend" aria-label="Map key">
-            {legend[lens].map((item) => <span key={item.level}><i className={`swatch level-${item.level}`} aria-hidden /> <span className="label-long">{item.label}</span><span className="label-short">{item.label.split(" · ")[0]}</span></span>)}
-            <span><i className="flag-key" aria-hidden><TriangleAlert size={11} strokeWidth={2.5} /></i> <span className="label-long">Service struggling</span><span className="label-short">Service</span></span>
-          </div>
+          <ul className="map-key" aria-label="Map key">
+            <li><span className="key-tile level-good"><Smile size={14} strokeWidth={2.5} /></span>Good</li>
+            <li><span className="key-tile level-mid"><Meh size={14} strokeWidth={2.5} /></span>Mixed</li>
+            <li><span className="key-tile level-bad"><Frown size={14} strokeWidth={2.5} /></span>Rough</li>
+            <li><span className="key-tile level-good"><Flame size={14} strokeWidth={2.5} fill="currentColor" /></span>Hot</li>
+            <li className="key-size"><span className="key-sizes" aria-hidden><i /><i /><i /></span>Bigger = busier</li>
+          </ul>
         </div>
         <aside className="map-rail" aria-label="Selected place">
-          <Placard place={selectedPlace} notice={selectedNotice} window={timeWindow} saved={savedPlaceIds.includes(selectedPlace.id)} onReport={() => openCapture(selectedPlace.id)} onOpen={() => openRecord(selectedPlace.id)} onSave={() => toggleSavedPlace(selectedPlace.id)} restamp={restamp} />
+          <Placard place={selectedPlace} notice={selectedNotice} window={timeWindow} saved={savedPlaceIds.includes(selectedPlace.id)} onReport={() => openCapture(selectedPlace.id)} onOpen={() => openRecord(selectedPlace.id)} onSave={() => toggleSavedPlace(selectedPlace.id)} restamp={restamp} visits={selectedExperiences} />
           <section className="nearby" aria-labelledby="nearby-title">
-            <div className="nearby-head"><h2 id="nearby-title">Nearby, by {lens === "busy" ? "shortest wait" : lens === "food" ? "best food" : "best service"}</h2>{showSample && <SourceStamp source="sample" />}</div>
-            <div className="notice-list">{lensSorted.map((place) => <NoticeRow key={place.id} place={place} notice={notices[place.id]} lens={lens} selected={place.id === selectedPlace.id} onSelect={() => setSelectedPlaceId(place.id)} />)}</div>
+            <div className="nearby-head"><h2 id="nearby-title">{mapFilter === "hot" ? "Hot right now" : mapFilter === "short" ? "Walk right in" : mapFilter === "rough" ? "Having a rough night" : "Best bets tonight"}</h2>{showSample && <SourceStamp source="sample" />}</div>
+            {shownPlaces.length ? <div className="notice-list">{shownPlaces.map((place) => <NoticeRow key={place.id} place={place} notice={notices[place.id]} picked={pickIds.includes(place.id)} selected={place.id === selectedPlace.id} onSelect={() => setSelectedPlaceId(place.id)} />)}</div>
+              : <p className="quiet nearby-empty">Nothing matches right now. <button className="link-btn" type="button" onClick={() => setMapFilter("all")}>Show all places</button></p>}
           </section>
           <p className="sample-note">{showSample ? <>Live conditions shown here are <b>sample data</b> for this prototype, not real opinions of these restaurants. Your own reports replace them.</> : <>Sample conditions are off. Only your own reports appear.</>} <button className="link-btn" type="button" onClick={toggleSample}>{showSample ? "Hide sample data" : "Show sample data"}</button></p>
         </aside>
       </section>}
 
       {tab === "places" && <section className="page" aria-labelledby="places-title">
-        <header className="page-head"><div><h1 id="places-title">Places</h1><p>Six source-linked Mission restaurants, with tonight’s notice on each.</p></div></header>
+        <header className="page-head"><div><h1 id="places-title">Places</h1><p>Six Mission restaurants with real addresses from their own sites, and how tonight is going at each.</p></div></header>
         <div className="toolbar">
           <label className="search"><Search size={18} aria-hidden /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, cuisine, or street" aria-label="Search places" /></label>
-          <label className="sort"><span>Sort</span><select value={sortKey} onChange={(event) => setSortKey(event.target.value as SortKey)}><option value="wait">Shortest wait</option><option value="food">Best food tonight</option><option value="service">Best service tonight</option><option value="name">A to Z</option></select></label>
+          <label className="sort"><span>Sort</span><select value={sortKey} onChange={(event) => setSortKey(event.target.value as SortKey)}><option value="vibe">Best bets tonight</option><option value="wait">Shortest wait</option><option value="food">Best food tonight</option><option value="service">Best service tonight</option><option value="name">A to Z</option></select></label>
         </div>
         <div className="chips" role="group" aria-label="Filter places">{cuisineFilters.map((filter) => <button type="button" key={filter} className={cuisineFilter === filter ? "is-on" : ""} aria-pressed={cuisineFilter === filter} onClick={() => setCuisineFilter(filter)}>{filter}</button>)}<button type="button" className={cocktailFilter ? "is-on" : ""} aria-pressed={cocktailFilter} onClick={() => setCocktailFilter((current) => !current)}><Wine size={15} aria-hidden /> Cocktails</button></div>
         {cocktailFilter && <p className="field-help">Cocktails uses a dated first-party menu sample. Check current drinks with the restaurant.</p>}
         <div className="place-table" role="list">{filteredPlaces.map((place) => {
           const notice = nowNotices[place.id];
           const personal = experiences.find((experience) => experience.placeId === place.id);
-          const level = notice ? busyLevel(notice.wait) : "none";
+          const vibe = vibeOf(notice);
           return <article className="place-row" role="listitem" key={place.id}>
-            <span className={`place-row-status level-${level}`}><b>{notice ? `${notice.wait}m` : "—"}</b><small>{busyWords[level]}</small></span>
+            <span className={`place-row-status level-${vibeLevel(vibe)} vibe-${vibe}`}><VibeIcon vibe={vibe} size={24} /><b>{notice ? (notice.wait ? `${notice.wait}m` : "No wait") : "—"}</b><small>{vibeWords[vibe]}</small></span>
             <div className="place-row-copy">
-              <h3><button type="button" className="link-title" onClick={() => openRecord(place.id)}>{place.name}</button></h3>
-              <p>{place.cuisine} · {place.address} · {place.walkMinutes} min walk</p>
+              <h3><button type="button" className="link-title" onClick={() => openRecord(place.id)}>{place.name}</button>{pickIds.includes(place.id) && <span className="pick-tag"><Heart size={12} fill="currentColor" aria-hidden /> Your pick</span>}</h3>
+              <p className="row-address"><MapPin size={14} aria-hidden /> <b>{place.address}</b> · {place.walkMinutes} min walk</p>
+              <p>{place.cuisine}</p>
               {notice && <p className="place-row-scores"><span><i className={`swatch level-${scoreLevel(notice.food)}`} aria-hidden /> Food {notice.food.toFixed(1)}</span><span><i className={`swatch level-${scoreLevel(notice.service)}`} aria-hidden /> Service {notice.service.toFixed(1)}</span>{notice.withSample && <SourceStamp source="sample" />}<SourceStamp source={notice.source} /></p>}
             </div>
             <div className="place-row-actions">
               <button className={`btn btn-icon ${savedPlaceIds.includes(place.id) ? "is-on" : ""}`} type="button" onClick={() => toggleSavedPlace(place.id)} aria-pressed={savedPlaceIds.includes(place.id)} aria-label={savedPlaceIds.includes(place.id) ? `Remove ${place.name} from saved` : `Save ${place.name}`}><Bookmark size={18} fill={savedPlaceIds.includes(place.id) ? "currentColor" : "none"} /></button>
               {personal && <button className="btn btn-line" type="button" onClick={() => { setCircleComposerExperienceId(personal.id); go("circle"); }}>Share</button>}
-              <button className="btn btn-ink" type="button" onClick={() => openCapture(place.id)}>Report</button>
+              <button className="btn btn-report" type="button" onClick={() => openCapture(place.id)}><Megaphone size={17} aria-hidden /> Report</button>
             </div>
           </article>;
         })}
@@ -207,8 +244,8 @@ export default function Home() {
       {tab === "circle" && <SocialHome places={places} experiences={experiences} savedPlaceIds={savedPlaceIds} draftPlaceId={dinnerDraftPlaceId} draftNote={dinnerDraftNote} composerExperienceId={circleComposerExperienceId} onComposerHandled={() => setCircleComposerExperienceId(undefined)} onDraftPlaceChange={(placeId) => saveDinnerDraft(placeId, dinnerDraftNote)} onDraftNoteChange={(note) => saveDinnerDraft(dinnerDraftPlaceId, note)} onOpenPlace={openRecord} onOpenPlaces={() => go("map")} onCapture={() => openCapture()} />}
 
       {tab === "visits" && <section className="page" aria-labelledby="visits-title">
-        <header className="page-head"><div><h1 id="visits-title">My visits</h1><p>Every report is its own dated page. Go back next week and the record keeps both.</p></div><button className="btn btn-ink" type="button" onClick={() => openCapture()}><Plus size={18} /> Post a report</button></header>
-        {experiences.length === 0 ? <EmptyNotice band="No notice yet" title="Your first report goes here" action={<button className="btn btn-ink" type="button" onClick={() => go("map")}>Open the map</button>}>Pick a place on the map, check in, and say how tonight is going. It takes about ten seconds.</EmptyNotice>
+        <header className="page-head"><div><h1 id="visits-title">My visits</h1><p>Every report is its own dated page. Go back next week and the record keeps both.</p></div><button className="btn btn-report" type="button" onClick={() => openCapture()}><Megaphone size={18} aria-hidden /> Report</button></header>
+        {experiences.length === 0 ? <EmptyNotice band="No notice yet" title="Your first report goes here" action={<button className="btn btn-ink" type="button" onClick={() => go("map")}>Open the map</button>}>Tap Report, pick how tonight is going, and post. Two taps, about ten seconds, and every report earns points.</EmptyNotice>
           : <ol className="visit-list">{experiences.map((experience, index) => <li key={experience.id} className="visit">
             <div className="visit-date"><b>{experience.savedAt}</b><span>Visit {experiences.length - index}</span></div>
             <div className="visit-body">
@@ -219,7 +256,9 @@ export default function Home() {
                 {kudoLabels.map(({ key, label }) => experience.kudos[key] ? <span key={key}>{label} {experience.kudos[key]}/5</span> : null)}
                 {experience.dish && <span><UtensilsCrossed size={14} aria-hidden /> {experience.dish}</span>}
               </p>
+              {experience.recommend && <p className="tag-line"><Heart size={14} fill="currentColor" aria-hidden /> You recommend it</p>}
               {experience.pizzaVisit && <p className="tag-line"><Sparkles size={14} aria-hidden /> Counts toward Pizza Expert</p>}
+              <p className="visit-points"><Zap size={13} fill="currentColor" aria-hidden /> +{pointsFor(experience).total} points</p>
               {experience.review && <blockquote>{experience.review}</blockquote>}
             </div>
             {experience.photoUrl && <figure className="visit-photo"><img src={experience.photoUrl} alt={`Your photo from ${experience.place}`} /><figcaption><FileImage size={13} aria-hidden /> {experience.photoName}</figcaption></figure>}
@@ -229,12 +268,20 @@ export default function Home() {
 
       {tab === "profile" && <section className="page" aria-labelledby="profile-title">
         <header className="page-head profile-head"><div className="identity"><span className="avatar">JJ</span><div><h1 id="profile-title">JJ</h1><p>Titles are earned by showing up, report by report.</p></div></div><button className="btn btn-line" type="button" onClick={() => setIsProofCardOpen(true)}>Preview proof card <ArrowUpRight size={16} /></button></header>
-        {experiences.length === 0 && savedPlaceIds.length === 0 ? <p className="profile-line">No reports yet. Your first one starts every path below.</p> : <dl className="stats">
-          <div><dt>Reports filed</dt><dd>{experiences.length}</dd></div>
-          <div><dt>Places reported</dt><dd>{uniqueVisitedPlaces}</dd></div>
-          <div><dt>Saved</dt><dd>{savedPlaceIds.length}</dd></div>
-          <div><dt>Pizza Expert</dt><dd>{pizzaVisits.length}<small>/3</small></dd></div>
-        </dl>}
+        <dl className="stats">
+          <div><dt>Points</dt><dd><Zap size={22} fill="currentColor" aria-hidden className="stat-icon" />{points}</dd></div>
+          <div><dt>Streak</dt><dd><Flame size={22} fill={streak ? "currentColor" : "none"} aria-hidden className="stat-icon is-streak" />{streak}<small>{streak === 1 ? " day" : " days"}</small></dd></div>
+          <div><dt>Reports</dt><dd>{experiences.length}</dd></div>
+          <div><dt>Places</dt><dd>{uniqueVisitedPlaces}</dd></div>
+        </dl>
+        {experiences.length === 0 && <p className="profile-line">No reports yet. Every report earns at least 10 points, and tips, picks and photos earn more.</p>}
+        <section className="panel badges-panel" aria-labelledby="badges-title">
+          <h2 id="badges-title">Badges</h2>
+          <ul className="badges">{badges.map((badge) => <li key={badge.id} className={badge.earned ? "is-earned" : ""}>
+            <span className="badge-seal" aria-hidden>{badge.earned ? <Award size={22} /> : <span>{badge.progress}/{badge.goal}</span>}</span>
+            <span><b>{badge.name}</b><small>{badge.earned ? "Earned" : badge.rule}</small></span>
+          </li>)}</ul>
+        </section>
         <div className="profile-grid">
           <section className="panel" aria-labelledby="paths-title">
             <h2 id="paths-title">Taste Maker paths</h2>
@@ -246,7 +293,7 @@ export default function Home() {
               <button className="link-btn" type="button" onClick={() => { setSelectedPlaceId(path === "Nepalese" ? "base-camp" : path === "Mexican" ? "papalote" : path === "Thai" ? "lers-ros" : "delfina"); go("map"); }}>Find on map</button>
             </li>; })}</ul>
           </section>
-          <section className={`panel pizza-panel ${pizzaExpertEarned ? "is-earned" : ""} ${pizzaCelebration ? "is-celebrating" : ""}`} aria-labelledby="pizza-title">
+          <section className={`panel pizza-panel ${pizzaExpertEarned ? "is-earned" : ""}`} aria-labelledby="pizza-title">
             <h2 id="pizza-title">{pizzaExpertEarned ? <><Crown size={20} aria-hidden /> Pizza Expert</> : "Pizza Expert"}</h2>
             <p className="panel-intro">Three checked-in Italian reports with a named pizza. {pizzaPlaceCount} place{pizzaPlaceCount === 1 ? "" : "s"} so far.</p>
             <div className="steps" aria-label={`${pizzaVisits.length} of 3 pizza reports`}>{[1, 2, 3].map((step) => <span key={step} className={pizzaVisits.length >= step ? "is-done" : ""}>{pizzaVisits.length >= step ? <Check size={16} /> : step}</span>)}</div>
@@ -273,7 +320,11 @@ export default function Home() {
       </section>}
     </main>
 
-    <nav className="tabbar" aria-label="Primary">{navItems.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={tab === id ? "is-active" : ""} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}><Icon size={21} aria-hidden /><span>{label}</span></button>)}</nav>
+    <nav className="tabbar" aria-label="Primary">
+      {navItems.slice(0, 2).map(({ id, label, icon: Icon }) => <button key={id} type="button" className={tab === id ? "is-active" : ""} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}><Icon size={21} aria-hidden /><span>{label}</span></button>)}
+      <button type="button" className="tab-report" onClick={() => openCapture()}><span className="tab-report-disc"><Megaphone size={26} aria-hidden /></span><span>Report</span></button>
+      {navItems.slice(2).map(({ id, label, icon: Icon }) => <button key={id} type="button" className={tab === id ? "is-active" : ""} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}><Icon size={21} aria-hidden /><span>{label}</span></button>)}
+    </nav>
 
     {isRecordOpen && <div className="overlay" role="presentation" onMouseDown={() => setIsRecordOpen(false)}>
       <aside className="sheet sheet-wide" role="dialog" aria-modal="true" aria-labelledby="record-title" onMouseDown={(event) => event.stopPropagation()}>
@@ -308,39 +359,39 @@ export default function Home() {
     </div>}
 
     {isCaptureOpen && <div className="overlay" role="presentation" onMouseDown={() => setIsCaptureOpen(false)}>
-      <section className="sheet" role="dialog" aria-modal="true" aria-labelledby="capture-title" onMouseDown={(event) => event.stopPropagation()}>
-        <div className="sheet-top"><button className="link-btn" type="button" onClick={() => setIsCaptureOpen(false)}><ArrowLeft size={18} /> Cancel</button><span className="sheet-meta">{selectedPlace.address}</span></div>
-        <h2 id="capture-title" className="capture-title">How’s {selectedPlace.name} tonight?</h2>
-        <div className={`checkin ${isVerified ? "is-done" : ""}`}>
-          <span className="checkin-icon">{isVerified ? <Check size={22} /> : <LocateFixed size={22} />}</span>
-          <div><b>{isVerified ? "Checked in" : "Check in first"}</b><p>{isVerified ? "Simulated check-in passed. This report will count." : "Reports count when you’re within about 250m. This prototype simulates the check."}</p></div>
-          {!isVerified && <button className="btn btn-ink" type="button" onClick={testVisitCheck} disabled={isChecking}>{isChecking ? "Checking…" : "Check in"}</button>}
+      <section className="sheet report-sheet" role="dialog" aria-modal="true" aria-labelledby="capture-title" onMouseDown={(event) => event.stopPropagation()}>
+        <div className="sheet-top"><h2 id="capture-title" className="sheet-title"><Megaphone size={19} aria-hidden /> Report</h2><button className="btn btn-icon" type="button" onClick={() => setIsCaptureOpen(false)} aria-label="Close"><X size={20} /></button></div>
+        <div className="report-where">
+          <span className="report-where-icon"><LocateFixed size={20} aria-hidden /></span>
+          <div><small>You're at</small><b>{selectedPlace.name}</b><span>{selectedPlace.address}</span></div>
+          <button className="link-btn" type="button" aria-expanded={isPicking} onClick={() => setIsPicking((current) => !current)}>Change</button>
         </div>
-        <form onSubmit={saveExperience}>
-          <fieldset disabled={!isVerified} className="capture-group">
-            <legend>Wait right now</legend>
-            <div className="segmented is-wide" role="radiogroup" aria-label="Wait right now">{waitOptions.map((option) => <button key={option.value} type="button" role="radio" aria-checked={wait === option.value} className={wait === option.value ? "is-on" : ""} aria-label={option.label} onClick={() => setWait(option.value)}><span className="label-long" aria-hidden>{option.label}</span><span className="label-short" aria-hidden>{option.short}</span></button>)}</div>
+        {isPicking && <div className="report-places" role="radiogroup" aria-label="Pick the place">{[...places].sort((a, b) => a.walkMinutes - b.walkMinutes).map((place) => <button key={place.id} type="button" role="radio" aria-checked={place.id === selectedPlace.id} className={place.id === selectedPlace.id ? "is-on" : ""} onClick={() => { setSelectedPlaceId(place.id); setIsPicking(false); setIsPizzaDish(false); }}><b>{place.name}</b><small>{place.address} · {place.walkMinutes} min</small></button>)}</div>}
+        <form onSubmit={saveExperience} className="report-form">
+          <fieldset className="report-group">
+            <legend>How's it tonight?</legend>
+            <div className="verdicts" role="radiogroup" aria-label="How's it tonight">{verdicts.map((item) => { const Icon = verdictIcons[item.id]; return <button key={item.id} type="button" role="radio" aria-checked={verdict === item.id} className={`verdict level-${verdictLevels[item.id]} ${verdict === item.id ? "is-on" : ""}`} onClick={() => pickVerdict(item.id)}><Icon size={30} strokeWidth={2.2} aria-hidden fill={item.id === "great" && verdict === item.id ? "currentColor" : "none"} /><span>{item.label}</span></button>; })}</div>
           </fieldset>
-          <fieldset disabled={!isVerified} className="capture-group">
-            <legend>Overall, this visit</legend>
-            <ScoreStrip value={overall} onChange={setOverall} label="Overall score" />
-            <p className="field-help" aria-live="polite">{overall ? overallRead(overall) : "Required. Score this table, tonight."}</p>
+          <fieldset className="report-group">
+            <legend>Wait right now <small>+5</small></legend>
+            <div className="segmented is-wide" role="radiogroup" aria-label="Wait right now">{waitOptions.map((option) => <button key={option.value} type="button" role="radio" aria-checked={wait === option.value} className={wait === option.value ? "is-on" : ""} aria-label={option.label} onClick={() => setWait(wait === option.value ? null : option.value)}><span className="label-long" aria-hidden>{option.label}</span><span className="label-short" aria-hidden>{option.short}</span></button>)}</div>
           </fieldset>
-          <fieldset disabled={!isVerified} className="capture-group">
-            <legend>Food, service, atmosphere <small>Optional</small></legend>
-            <div className="kudos">{kudoLabels.map(({ key, label }) => <div className="kudo" key={key}><b>{label}</b><ScoreStrip value={kudos[key]} onChange={(score) => setKudos((current) => ({ ...current, [key]: kudos[key] === score ? 0 : score }))} label={`${label} score`} /></div>)}</div>
-          </fieldset>
-          <fieldset disabled={!isVerified} className="capture-group">
-            <legend>Anything to remember <small>Optional</small></legend>
-            <label className="field"><span className="field-label">Dish</span><input value={dish} onChange={(event) => setDish(event.target.value)} placeholder={selectedPlace.dishPrompt} maxLength={60} /></label>
+          <label className={`recommend-toggle ${recommend ? "is-on" : ""}`}><input type="checkbox" checked={recommend} onChange={() => setRecommend((current) => !current)} /><Heart size={20} fill={recommend ? "currentColor" : "none"} aria-hidden /><span><b>I'd recommend it</b><small>Shows as your pick on the map. +5</small></span></label>
+          <button className="details-toggle" type="button" aria-expanded={showDetails} onClick={() => setShowDetails((current) => !current)}><span><b>Add a tip, dish or photo</b><small>Up to +34 more points</small></span><ChevronDown size={20} aria-hidden /></button>
+          {showDetails && <div className="report-details">
+            <label className="field"><span className="field-label">Tip for the next visitor <small>+10</small></span><textarea value={review} onChange={(event) => setReview(event.target.value)} placeholder="Sit at the counter, order the special, skip the 8pm rush…" maxLength={600} rows={3} /><small className="field-count">{review.length}/600</small></label>
+            <label className="field"><span className="field-label">Your pick: the dish to get <small>+5</small></span><input value={dish} onChange={(event) => setDish(event.target.value)} placeholder={selectedPlace.dishPrompt} maxLength={60} /></label>
             {selectedPlace.cuisinePath === "Italian" && <label className="switch"><input type="checkbox" checked={isPizzaDish} onChange={() => setIsPizzaDish((current) => !current)} /><span className="switch-track" aria-hidden /><span><b>This was a pizza</b><small>{isPizzaDish && !dish.trim() ? "Name the pizza above for it to count toward Pizza Expert." : "Three named pizza reports earn Pizza Expert."}</small></span></label>}
-            <label className="field"><span className="field-label">Note</span><textarea value={review} onChange={(event) => setReview(event.target.value)} placeholder="What changed since last time? The dish, the service, the table…" maxLength={600} rows={3} /><small className="field-count">{review.length}/600</small></label>
+            <div className="kudos">{kudoLabels.map(({ key, label }) => <div className="kudo" key={key}><b>{label} <small>+3</small></b><ScoreStrip value={kudos[key]} onChange={(score) => setKudos((current) => ({ ...current, [key]: kudos[key] === score ? 0 : score }))} label={`${label} score`} /></div>)}</div>
             <div className="field">
               {photoUrl ? <div className="photo-preview"><img src={photoUrl} alt="Your selected photo" /><div><b>{photoName}</b><small>Stays in this browser session.</small></div></div>
-                : <label className="btn btn-line file-btn"><Camera size={18} /> Add a photo<input type="file" accept="image/*" onChange={selectImage} /></label>}
+                : <label className="btn btn-line file-btn"><Camera size={18} /> Add a photo <small>+10</small><input type="file" accept="image/*" onChange={selectImage} /></label>}
             </div>
-          </fieldset>
-          <button className="btn btn-ink btn-wide" type="submit" disabled={!isVerified || !overall}>{!isVerified ? "Check in to post" : !overall ? "Add an overall score to post" : "Post report"}</button>
+          </div>}
+          <div className="report-submit">
+            <button className="btn btn-report btn-wide" type="submit" disabled={!overall || isChecking}>{isChecking ? <>Checking you in…</> : !overall ? "Pick how it's going" : <>Check in &amp; post <span className="submit-points">+{draftPoints.total}</span></>}</button>
+            <p className="field-help">{isVerified ? "Checked in." : "Posting runs a simulated check-in (within about 250m). Nothing leaves this browser."}</p>
+          </div>
         </form>
       </section>
     </div>}
@@ -359,14 +410,19 @@ export default function Home() {
       </section>
     </div>}
 
-    {pizzaCelebration && <div className="overlay" role="presentation" onMouseDown={() => setPizzaCelebration(null)}>
-      <section className={`sheet sheet-narrow celebration ${pizzaCelebration.earned ? "is-earned" : ""}`} role="dialog" aria-modal="true" aria-labelledby="celebrate-title" aria-live="assertive" onMouseDown={(event) => event.stopPropagation()}>
-        <span className="celebration-stamp" aria-hidden>{pizzaCelebration.earned ? <Crown size={34} /> : <Trophy size={34} />}</span>
-        <h2 id="celebrate-title">{pizzaCelebration.earned ? "Pizza Expert unlocked" : "Pizza report stamped"}</h2>
-        <p>{pizzaCelebration.earned ? "Three checked-in pizza reports. The title is yours." : `That’s ${pizzaCelebration.count} of 3. Keep going.`}</p>
-        <div className="steps is-large">{[1, 2, 3].map((step) => <span key={step} className={pizzaCelebration.count >= step ? "is-done" : ""} style={{ animationDelay: `${step * 90}ms` }}>{pizzaCelebration.count >= step ? <Check size={18} /> : step}</span>)}</div>
-        <button className="btn btn-ink btn-wide" type="button" onClick={() => setPizzaCelebration(null)}>{pizzaCelebration.earned ? "See your title" : "Keep collecting"}</button>
-        <button className="link-btn" type="button" onClick={() => { setPizzaCelebration(null); go("visits"); }}>View this visit</button>
+    {reward && <div className="overlay" role="presentation" onMouseDown={() => setReward(null)}>
+      <section className={`sheet sheet-narrow celebration ${reward.newBadges.length || reward.pizzaEarned ? "is-earned" : ""}`} role="dialog" aria-modal="true" aria-labelledby="reward-title" aria-live="assertive" onMouseDown={(event) => event.stopPropagation()}>
+        <span className="celebration-stamp" aria-hidden>{reward.pizzaEarned ? <Crown size={34} /> : reward.newBadges.length ? <Award size={34} /> : <Zap size={34} fill="currentColor" />}</span>
+        <h2 id="reward-title">+{reward.total} points</h2>
+        <p>Your report re-issued {reward.place}’s card. Thanks for keeping tonight honest.</p>
+        <ul className="reward-lines">{reward.points.map((part) => <li key={part.label}><span>{part.label}</span><b>+{part.points}</b></li>)}</ul>
+        <div className="reward-chips">
+          <span className="reward-chip"><Flame size={16} fill="currentColor" aria-hidden /> {reward.streak}-day streak</span>
+          {reward.newBadges.map((badge) => <span key={badge.id} className="reward-chip is-badge"><Award size={16} aria-hidden /> {badge.name}</span>)}
+        </div>
+        {reward.pizzaCount !== undefined && <div className="reward-pizza"><b>{reward.pizzaEarned ? "Pizza Expert unlocked" : `Pizza report ${reward.pizzaCount} of 3`}</b><div className="steps is-large">{[1, 2, 3].map((step) => <span key={step} className={reward.pizzaCount! >= step ? "is-done" : ""} style={{ animationDelay: `${step * 90}ms` }}>{reward.pizzaCount! >= step ? <Check size={18} /> : step}</span>)}</div></div>}
+        <button className="btn btn-ink btn-wide" type="button" onClick={() => setReward(null)}>Done</button>
+        <button className="link-btn" type="button" onClick={() => { setReward(null); go("profile"); }}>See your badges</button>
       </section>
     </div>}
   </div>;

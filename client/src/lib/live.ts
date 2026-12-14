@@ -24,6 +24,8 @@ export type Experience = {
   photoUrl?: string; pizzaVisit?: boolean; savedAt: string;
   /** Added with the live-report redesign; older saved entries will not have these. */
   wait?: number; createdAt?: string;
+  /** Added with the glance redesign: the visitor recommends this place (a "pick"). */
+  recommend?: boolean;
 };
 
 export type Reading = { wait: number; food: number; service: number; reports: number; note?: string };
@@ -106,6 +108,90 @@ export const legend: Record<Lens, { level: Exclude<Level, "none">; label: string
   service: [{ level: "good", label: "Smooth · 4.2+" }, { level: "mid", label: "Uneven · 3.5–4.1" }, { level: "bad", label: "Struggling · under 3.5" }],
   food: [{ level: "good", label: "On form · 4.2+" }, { level: "mid", label: "Steady · 3.5–4.1" }, { level: "bad", label: "Off night · under 3.5" }],
 };
+
+/* ---------- Glance model: colour says how tonight is going, size says how busy it is. ---------- */
+
+/** How tonight is going. Hot = going well and busy. Rough = food or service is struggling. */
+export type Vibe = "hot" | "good" | "mixed" | "rough" | "none";
+export function vibeOf(notice: Notice | null): Vibe {
+  if (!notice) return "none";
+  if (notice.food < 3.5 || notice.service < 3.5) return "rough";
+  const quality = (notice.food + notice.service) / 2;
+  if (quality >= 4.2) return busyness(notice) === 2 ? "hot" : "good";
+  return "mixed";
+}
+/** 0 quiet, 1 steady, 2 busy: from report count and wait. */
+export function busyness(notice: Notice | null): 0 | 1 | 2 {
+  if (!notice) return 0;
+  const heat = notice.reports + notice.wait / 10;
+  return heat >= 8 ? 2 : heat >= 4 ? 1 : 0;
+}
+/** The colour level a vibe paints with. Hot shares green: it is a good night, and the flame says busy. */
+export function vibeLevel(vibe: Vibe): Level { return vibe === "hot" || vibe === "good" ? "good" : vibe === "mixed" ? "mid" : vibe === "rough" ? "bad" : "none"; }
+export const vibeWords: Record<Vibe, string> = { hot: "Hot", good: "Good night", mixed: "Mixed", rough: "Rough night", none: "No reports" };
+export const busyNames = ["Quiet", "Steady", "Busy"] as const;
+export function waitLabel(notice: Notice | null) { if (!notice) return "—"; return notice.wait ? `${notice.wait} min` : "No wait"; }
+export function vibeRank(notice: Notice | null) {
+  const order: Record<Vibe, number> = { hot: 0, good: 1, mixed: 2, rough: 3, none: 4 };
+  return order[vibeOf(notice)] * 10 - busyness(notice);
+}
+
+/** The one-tap verdicts in the report sheet. Each maps to the 1 to 5 overall score. */
+export const verdicts = [
+  { id: "great", label: "Great", overall: 5 },
+  { id: "good", label: "Good", overall: 4 },
+  { id: "meh", label: "Meh", overall: 3 },
+  { id: "rough", label: "Rough", overall: 2 },
+] as const;
+export type VerdictId = (typeof verdicts)[number]["id"];
+
+/* ---------- Rewards: points, streaks, badges. Computed from the viewer's own reports only. ---------- */
+
+export function pointsFor(experience: Pick<Experience, "wait" | "kudos" | "review" | "dish" | "photoUrl" | "recommend">) {
+  const parts: { label: string; points: number }[] = [{ label: "Check-in report", points: 10 }];
+  if (experience.wait !== undefined) parts.push({ label: "Wait time", points: 5 });
+  const kudoCount = Object.values(experience.kudos).filter(Boolean).length;
+  if (kudoCount) parts.push({ label: "Food, service, vibe", points: kudoCount * 3 });
+  if (experience.review?.trim()) parts.push({ label: "Tip", points: 10 });
+  if (experience.dish?.trim()) parts.push({ label: "Dish pick", points: 5 });
+  if (experience.recommend) parts.push({ label: "Recommendation", points: 5 });
+  if (experience.photoUrl) parts.push({ label: "Photo", points: 10 });
+  return { parts, total: parts.reduce((sum, part) => sum + part.points, 0) };
+}
+export function totalPoints(experiences: Experience[]) { return experiences.reduce((sum, experience) => sum + pointsFor(experience).total, 0); }
+
+const dayKey = (date: Date) => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+/** Consecutive local days with at least one report, ending today or yesterday. */
+export function streakDays(experiences: Experience[], now = new Date()) {
+  const days = new Set(experiences.filter((experience) => experience.createdAt).map((experience) => dayKey(new Date(experience.createdAt!))));
+  const cursor = new Date(now);
+  if (!days.has(dayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+  let streak = 0;
+  while (days.has(dayKey(cursor))) { streak += 1; cursor.setDate(cursor.getDate() - 1); }
+  return streak;
+}
+
+export type Badge = { id: string; name: string; rule: string; earned: boolean; progress: number; goal: number };
+export function badgesFor(experiences: Experience[]): Badge[] {
+  const byPlace = new Map<string, number>();
+  experiences.forEach((experience) => byPlace.set(experience.placeId, (byPlace.get(experience.placeId) ?? 0) + 1));
+  const topPlace = Math.max(0, ...Array.from(byPlace.values()));
+  const tips = experiences.filter((experience) => experience.review.trim()).length;
+  const picks = experiences.filter((experience) => experience.recommend).length;
+  const placesCount = byPlace.size;
+  const pizza = experiences.filter((experience) => experience.pizzaVisit).length;
+  const streak = streakDays(experiences);
+  const make = (id: string, name: string, rule: string, progress: number, goal: number): Badge => ({ id, name, rule, progress: Math.min(progress, goal), goal, earned: progress >= goal });
+  return [
+    make("first", "First report", "Post one checked-in report.", experiences.length, 1),
+    make("regular", "Regular", "Report from the same place three times.", topPlace, 3),
+    make("explorer", "Explorer", "Report from four different places.", placesCount, 4),
+    make("tipster", "Tipster", "Leave three tips for the next visitor.", tips, 3),
+    make("scout", "Scout", "Recommend three places.", picks, 3),
+    make("streak", "Three-night streak", "Report three days in a row.", streak, 3),
+    make("pizza", "Pizza Expert", "Three checked-in Italian reports with a named pizza.", pizza, 3),
+  ];
+}
 
 export function postedLabel(minutes: number, window: TimeWindow) {
   if (window === "week") return "Same night last week";
