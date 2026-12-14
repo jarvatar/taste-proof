@@ -16,7 +16,9 @@ The latest browser work is a **live-notice redesign**. Read `PRODUCT.md` (who it
 
 **Rule to keep:** never present sample readings as real opinions of these businesses. Production live readings must come from verified, moderated, deduplicated reports aggregated server-side (see the production table below).
 
-**Sensible next steps:** add Escape-to-close on the sheets; decide whether the Circle tab keeps its warm palette or moves to the `DESIGN.md` system; port the placard/lens model to `native/`, which still reflects the earlier Circle design.
+**Glance redesign (draft PR off PR #1):** pins and rows lead with a face icon and verdict colour (hot, good, mixed, rough), size shows busyness, an address sits on every card, one Report disc sits in the tab bar, and reports earn points, streaks and badges. The model lives in `client/src/lib/live.ts` (`vibeOf`, `busyness`, `pointsFor`, `badgesFor`). Sheets close on Escape. Points and badges are browser-only previews; production needs server-side scoring and anti-fraud.
+
+**Sensible next steps:** decide whether the Circle tab keeps its warm palette or moves to the `DESIGN.md` system; port the placard/lens model to `native/`, which still reflects the earlier Circle design.
 
 ## Purpose and implemented scope
 

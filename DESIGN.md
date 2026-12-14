@@ -215,13 +215,18 @@ components:
 
 Every restaurant posts tonight's notice in its window, and every new report re-issues it. The system is a street of posted paper: a sidewalk-concrete ground, card-stock notices with a soft paper shadow, everything ruled in ink, and one loud status band at the top of each notice that you can read from across the room. The map is a wall of those placards in miniature; the selected place gets the full notice.
 
+The map reads at a glance, like Waze. Each pin's colour and face say how the night is going (good, mixed, rough, or a flame for hot), and its size says how busy it is. You should not need to read a word to spot the popular place and the one having a rough night. One obvious Report button sits in the middle of the tab bar, and every report earns points, streaks and badges in the spirit of Foursquare check-ins.
+
 Density is operational, not editorial. Numbers are big and condensed, copy is short and plain, and status colour is reserved for the one job of saying how a place is doing right now. Everything else is ink on paper. The world refuses the category default of round pins, a rounded bottom sheet and star chips: pins are rectangular placards hung off a dot, scores are numbered 1 to 5 strips, and the only rotated, printed element is the rubber SAMPLE stamp.
 
 This file supersedes `ideas.md`, which describes the retired "Neighbourhood Field Notes" world.
 
 **Key Characteristics:**
 - Concrete ground, card-stock surfaces, ink text and ink rules.
-- Status hue (green, amber, red, grey) quarantined to placards, pins, status chips, swatches and score strips.
+- Status hue (green, amber, red, grey, plus hot orange) quarantined to placards, pins, status tiles, verdict tiles, swatches and score strips.
+- Verdict before data: a face icon and one word (Hot, Good night, Mixed, Rough night) lead every place; size and a 3-bar meter show busyness.
+- An address on every place card and row.
+- One Report action, always one tap away: the raised disc in the tab bar.
 - Archivo across its width axis: condensed caps for status words and figures, wide for the wordmark; Public Sans for operational copy.
 - 1px ink rules for structure, 1.5px ink outlines for posted objects, soft offset paper shadows for lift.
 - A rubber-stamp SAMPLE mark on every surface showing sample data.
@@ -240,11 +245,14 @@ Neutral paper-and-ink ground with a three-step traffic-light status scale that l
 - **Slammed Red** (`bad`, white `bad-ink`, `bad-tint`): 30 min and up, or a poor score. `bad-tint` backs the service alert note inside a placard.
 - **No-notice Grey** (`none`, `none-ink`): no reports in the window; unissued placards and empty bands.
 
+- **Hot Orange** (`hot`, white `hot-ink`, `hot-tint`): a place that is both busy and good tonight. Flame icon, pins, band and first verdict tile only.
+
 ### Tertiary
 - **Stamp Red** (`stamp-red`): the SAMPLE stamp's ink, the "worse" trend, and the destructive text link. Darker than `bad` so it passes as text.
 - **Alert Red** (`alert-red`): the service-struggling warning glyph inside its white flag disc.
 - **Better Green** (`good-text`): the "better" trend and positive tag lines; the text-safe partner of `good`.
 - **You Blue** (`you`): the viewer's location dot on the map, and the keyboard focus ring on map pins. Nothing else.
+- **Report Amber on Ink**: the Report button is an ink button with an amber megaphone. Amber here marks the one action, never a status.
 
 ### Neutral
 - **Sidewalk Concrete** (`concrete`): the page ground and the report sheet ground.
@@ -256,7 +264,7 @@ Neutral paper-and-ink ground with a three-step traffic-light status scale that l
 - **Park** (`park`): map park fill only.
 
 ### Named Rules
-**The Quarantine Rule.** Status colour (good, mid, bad, none) appears only in placard bands, map pins, status chips, swatches and score strips or pips. Navigation, buttons, headings, panels and decoration stay ink on paper. If a surface is not saying how a place is doing, it does not get a status hue.
+**The Quarantine Rule.** Status colour (good, mid, bad, none, hot) appears only in placard bands, map pins, status tiles, verdict tiles, swatches and score strips or pips. Navigation, buttons, headings, panels and decoration stay ink on paper. If a surface is not saying how a place is doing, it does not get a status hue.
 
 **The Amber Carries Ink Rule.** Text on `mid` is always `ink`. Text on `good` and `bad` is white. Text-sized status words on paper use `good-text` or `stamp-red`, never the band colours.
 
@@ -309,7 +317,8 @@ Square-ish. The common corner is 4px (buttons, fields, panels, placards, map fra
 
 ### Buttons
 - **Shape:** 4px corners, 44px minimum height (52px for the full-width primary).
-- **Ink (primary):** `ink` fill, `card` text, Public Sans 700 15px. One per placard: "Post a report from here".
+- **Ink (primary):** `ink` fill, `card` text, Public Sans 700 15px.
+- **Report:** an ink button with an amber megaphone ("Report", "Report from here"). In the phone tab bar it is a 58px raised disc in the centre slot.
 - **Line (secondary):** `card` fill with a 1px ink rule; `is-on` inverts to ink (Saved).
 - **Icon:** 44px square line button; inverts when on.
 - **Hover / Active:** ink deepens to `ink-hover`; line fills to `street`; press scales to 0.97 over 120ms.
@@ -344,10 +353,22 @@ Square-ish. The common corner is 4px (buttons, fields, panels, placards, map fra
 The full window notice. Top to bottom: a status band in the status colour (status word left, time-window label right, 1.5px ink rule below); the place name and a cuisine, address and walk line; a three-cell Wait / Food / Service grid split by 1px ink rules, each with a swatch, a condensed figure and a trend line; an optional note (an alert note on `bad-tint` with a warning glyph when service is struggling); a footer with posted time, report count and the source stamp; then the actions. When the user's own report lands, the band wipes down (640ms) and the stamp switches to "Your report" on amber. With no notice it becomes an unissued placard with a grey band, which is also the empty-state pattern.
 
 ### Map Pin
-A rectangular placard hung off a small ink dot, hanging above, below, left or right. Name and value cells split by a 1px rule in the pin's status colour, 1.5px ink outline, Pin shadow. Selected pins scale to 1.16 with a 2px ink outline; poor service adds a white flag disc with a red warning glyph at the top corner. Changing lens or window re-issues every pin at once (420ms rotate-and-scale in).
+A rectangular placard hung off a small ink dot, hanging above, below, left or right. A square tile in the vibe colour carries the face icon (flame, smile, meh, frown, dashed circle for no reports); the tile grows with busyness (26, 32, 40px). Beside it, the name and the wait ("25m"). A small heart badge marks a place the viewer recommended. Filters (All, Hot, Short wait, Rough) dim the pins that don't match instead of hiding them. Selected pins scale to 1.16 with a 2px ink outline. Changing filter or window re-issues every pin at once (420ms rotate-and-scale in). A one-line icon key sits under the map: Good, Mixed, Rough, Hot, Bigger = busier.
+
+### Verdict model
+`vibeOf` in `client/src/lib/live.ts`: rough if food or service is under 3.5; good if their average is 4.2 or more (hot when also busy); mixed otherwise. `busyness` comes from report count plus wait. Words: Hot, Good night, Mixed, Rough night, No reports. Busy words: Quiet, Steady, Busy.
+
+### Report Sheet
+Opens from the tab-bar disc, the top-bar Report button (960px+) or "Report from here" on a placard. Top to bottom: "You're at" place and address with Change; four big verdict tiles (Great, Good, Meh, Rough) in their level colours; a wait segmented control; an "I'd recommend it" toggle; a collapsed "Add a tip, dish or photo" section (tip, your pick dish, kudos, photo). A sticky submit reads "Check in & post +N" with live points. Escape closes it.
+
+### Rewards
+Points per report: 10 base, +5 wait, +5 recommend, +5 dish, +10 tip, +10 photo, +3 per kudo. A reward sheet shows the total, a breakdown, the streak and any new badge. Badges (First report, Regular, Explorer, Tipster, Scout, Three-night streak, Pizza Expert) show progress rings on the profile. A points pill with the streak sits in the top bar.
+
+### Tips & Picks
+Each placard has a "Tips & picks" block showing the viewer's own tips and recommended dishes for that place. It never shows invented tips from others. Empty state invites the first tip (+10).
 
 ### Notice Row
-One row of the nearby list: status chip, name over a status-and-scores line, optional service flag. Rows sit in one ink-ruled container, divided by soft rules; selected gets a `street` fill and an inset 2px ink outline.
+One row of the nearby list: a vibe tile in a fixed 46px slot (size still shows busyness), name with a pick heart, the address and walk time, then the vibe and busy words; the wait sits on the right in a big figure. Rows sit in one ink-ruled container, divided by soft rules; selected gets a `street` fill and an inset 2px ink outline.
 
 ### SAMPLE Stamp
 A rubber stamp: 1.5px `bad` outline, `stamp-red` Archivo 800 caps, rotated -3deg (the map's "Sample conditions" variant sits at -2deg on translucent card). The viewer's own report swaps it for an ink-outlined amber "Your report" stamp that thumps in with an overshoot.
@@ -365,6 +386,9 @@ Read-only scores: five 14 by 8px ink-outlined cells; filled cells take the score
 - **Do** set status words and figures in condensed Archivo and operational copy in Public Sans.
 - **Do** use the unissued grey placard as the empty state.
 - **Do** keep text on amber in ink.
+- **Do** lead with the face icon and verdict word, then the numbers.
+- **Do** show the street address on every placard and row.
+- **Do** keep the Report button one tap away on every screen.
 
 ### Don't:
 - **Don't** use eyebrows or kickers above headings.
@@ -373,4 +397,5 @@ Read-only scores: five 14 by 8px ink-outlined cells; filled cells take the score
 - **Don't** colour navigation, headings, buttons or decorative fills with status hues.
 - **Don't** use round map pins or a rounded bottom sheet with star chips.
 - **Don't** present sample signals without a stamp, or as opinions about the real restaurants.
-- **Don't** use status words like PASS or CLOSED; status words are crowd-report words (Flowing, Filling up, Slammed).
+- **Don't** use status words like PASS or CLOSED; status words are crowd-report words (Hot, Good night, Mixed, Rough night).
+- **Don't** show tips or picks from other people until a server provides verified, moderated ones.

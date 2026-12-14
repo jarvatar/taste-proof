@@ -704,3 +704,4 @@ form { display: grid; gap: 14px; }
 .notice-tile-slot { flex: none; width: 46px; display: grid; place-items: center; }
 .filter-chip { padding: 0 12px; gap: 5px; }
 @media (max-width: 380px) { .filter-chip { padding: 0 10px; font-size: 13.5px; } }
+.notice-row-copy .row-address { white-space: normal; overflow: visible; text-overflow: clip; }
