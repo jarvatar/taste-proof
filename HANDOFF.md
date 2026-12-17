@@ -16,7 +16,9 @@ The latest browser work is a **live-notice redesign**. Read `PRODUCT.md` (who it
 
 **Rule to keep:** never present sample readings as real opinions of these businesses. Production live readings must come from verified, moderated, deduplicated reports aggregated server-side (see the production table below).
 
-**Glance redesign (draft PR off PR #1):** pins and rows lead with a face icon and verdict colour (hot, good, mixed, rough), size shows busyness, an address sits on every card, one Report disc sits in the tab bar, and reports earn points, streaks and badges. The model lives in `client/src/lib/live.ts` (`vibeOf`, `busyness`, `pointsFor`, `badgesFor`). Sheets close on Escape. Points and badges are browser-only previews; production needs server-side scoring and anti-fraud.
+**Glance redesign (PR #2):** pins and rows lead with a verdict (hot, good, mixed, rough), size shows busyness, an address sits on every card, one Report button sits in the tab bar, and reports earn points, streaks and badges. The model lives in `client/src/lib/live.ts` (`vibeOf`, `busyness`, `pointsFor`, `badgesFor`). Sheets close on Escape.
+
+**Sticker map restyle (PR #3, off PR #2):** same features, new look. Warm oat ground, glossy round verdict stickers, Instrument Serif names and figures, Figtree for UI, one wine accent for Report. Frosted filter chips with counts, a glass time switch and a peek card float over the map. The place card adds Directions (Google Maps link) and Copy address. Sample friends (fictional, labelled SAMPLE) show on pins, rows and cards via `friendsAt` in `live.ts`; production needs real, consented presence from a server. Points and badges are browser-only previews; production needs server-side scoring and anti-fraud.
 
 **Sensible next steps:** decide whether the Circle tab keeps its warm palette or moves to the `DESIGN.md` system; port the placard/lens model to `native/`, which still reflects the earlier Circle design.
 

@@ -140,7 +140,7 @@ export function vibeRank(notice: Notice | null) {
 export const verdicts = [
   { id: "great", label: "Great", overall: 5 },
   { id: "good", label: "Good", overall: 4 },
-  { id: "meh", label: "Meh", overall: 3 },
+  { id: "meh", label: "Mixed", overall: 3 },
   { id: "rough", label: "Rough", overall: 2 },
 ] as const;
 export type VerdictId = (typeof verdicts)[number]["id"];
@@ -203,3 +203,13 @@ export function postedLabel(minutes: number, window: TimeWindow) {
 
 export function prettyDate(date = new Date()) { return date.toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
 export function overallRead(score: number) { return ["", "Not for me", "A few bright spots", "Glad I tried it", "Worth another table", "A keeper"][score] ?? ""; }
+
+/** SAMPLE ONLY. Invented friends, shown on pins so the social layer reads as intended. Not real people. */
+export type Friend = { initials: string; name: string; hue: number };
+const sampleFriends: Record<string, Friend[]> = {
+  delfina: [{ initials: "MR", name: "Maya", hue: 340 }, { initials: "TK", name: "Theo", hue: 200 }, { initials: "AL", name: "Ana", hue: 30 }],
+  "lers-ros": [{ initials: "PS", name: "Priya", hue: 150 }],
+  beretta: [{ initials: "JD", name: "Jules", hue: 260 }],
+};
+export function friendsAt(placeId: string, showSample: boolean): Friend[] { return showSample ? sampleFriends[placeId] ?? [] : []; }
+export function directionsUrl(place: Place) { return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${place.name}, ${place.address}, San Francisco, CA`)}`; }

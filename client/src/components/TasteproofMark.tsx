@@ -1,10 +1,14 @@
-/** Tasteproof mark: a posted window placard with a check-in tick. */
+/** Tasteproof mark: a round wine sticker with a check-in tick. */
 export function TasteproofMark({ className = "" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 32 32" role="img" aria-label="Tasteproof">
-      <rect x="4" y="3" width="24" height="26" rx="3" fill="#FBFAF6" stroke="#15171A" strokeWidth="2.2" />
-      <path d="M4 6a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v6H4z" fill="#15171A" />
-      <path d="M10.5 19.5l3.8 3.6 7.2-8" fill="none" stroke="#17834A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <defs>
+        <radialGradient id="tp-gloss" cx="35%" cy="28%" r="75%"><stop offset="0" stopColor="#B53A5E" /><stop offset="1" stopColor="#6A1832" /></radialGradient>
+      </defs>
+      <circle cx="16" cy="16" r="14.5" fill="#FFFFFF" />
+      <circle cx="16" cy="16" r="12.2" fill="url(#tp-gloss)" />
+      <ellipse cx="12.5" cy="10" rx="6" ry="3.2" fill="#FFFFFF" opacity=".22" />
+      <path d="M10.4 16.6l3.6 3.5 7.6-8.2" fill="none" stroke="#FFF6EC" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
