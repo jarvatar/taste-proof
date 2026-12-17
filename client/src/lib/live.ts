@@ -138,7 +138,7 @@ export function vibeRank(notice: Notice | null) {
 
 /** The one-tap verdicts in the report sheet. Each maps to the 1 to 5 overall score. */
 export const verdicts = [
-  { id: "great", label: "Great", overall: 5 },
+  { id: "great", label: "Hot", overall: 5 },
   { id: "good", label: "Good", overall: 4 },
   { id: "meh", label: "Mixed", overall: 3 },
   { id: "rough", label: "Rough", overall: 2 },

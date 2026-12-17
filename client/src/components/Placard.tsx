@@ -1,11 +1,17 @@
-import { ArrowRight, Bookmark, Check, CircleDashed, Clock3, Copy, Flame, Frown, Heart, MapPin, Meh, Megaphone, Minus, Navigation, Smile, TrendingDown, TrendingUp, TriangleAlert, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, Bookmark, Check, Clock3, Copy, Heart, MapPin, Megaphone, Minus, Navigation, TrendingDown, TrendingUp, TriangleAlert, UtensilsCrossed } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { busyNames, busyness, directionsUrl, Experience, Friend, Notice, Place, postedLabel, scoreLevel, serviceIsPoor, TimeWindow, Vibe, vibeLevel, vibeOf, vibeWords, waitLabel } from "@/lib/live";
 
 /** One glyph per verdict, so the map reads without words: flame, smile, meh, frown. */
+/** One drawn icon per verdict, so the state reads from the shape alone:
+ * Hot = flame, Good = sun, Mixed = sun behind a cloud, Rough = storm cloud, None = question mark. */
 export function VibeIcon({ vibe, size = 18 }: { vibe: Vibe; size?: number }) {
-  const Icon = vibe === "hot" ? Flame : vibe === "good" ? Smile : vibe === "mixed" ? Meh : vibe === "rough" ? Frown : CircleDashed;
-  return <Icon size={size} strokeWidth={2.4} aria-hidden fill={vibe === "hot" ? "currentColor" : "none"} />;
+  const common = { width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": true, className: `vibe-icon is-${vibe}` } as const;
+  if (vibe === "hot") return <svg {...common}><path fill="currentColor" d="M12 1.6c.7 3.3 3.1 5 4.8 7.3 1.4 1.9 2.5 3.9 2.5 6.3a7.3 7.3 0 0 1-14.6 0c0-2.7 1.4-4.8 3.1-6.4.2 1.8 1 3 2.3 3.5C9.6 8.5 10.4 4.6 12 1.6z" /><path fill="var(--c2, #FF5A1F)" d="M12 11.6c1.8 1.5 3.3 3 3.3 5.1a3.3 3.3 0 0 1-6.6 0c0-1.6 1-2.8 2-3.6.1.8.5 1.3 1.1 1.5-.2-1.2-.1-2.1.2-3z" /></svg>;
+  if (vibe === "good") return <svg {...common}><g stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <line key={a} x1="12" y1="2.6" x2="12" y2="4.9" transform={`rotate(${a} 12 12)`} />)}</g><circle cx="12" cy="12" r="5" fill="currentColor" /></svg>;
+  if (vibe === "mixed") return <svg {...common}><g stroke="#fff" strokeWidth="2" strokeLinecap="round"><line x1="9" y1="1.8" x2="9" y2="3.4" /><line x1="2.6" y1="8.4" x2="4.2" y2="8.4" /><line x1="4.4" y1="3.8" x2="5.5" y2="4.9" /><line x1="13.6" y1="3.8" x2="12.5" y2="4.9" /></g><circle cx="9" cy="8.6" r="3.9" fill="var(--c2, #EFA414)" stroke="#fff" strokeWidth="1.6" /><path fill="#fff" stroke="rgba(36,27,23,.28)" strokeWidth=".9" d="M7.6 21h9.6a4.1 4.1 0 0 0 .7-8.15 5.4 5.4 0 0 0-10.2 1.3A3.45 3.45 0 0 0 7.6 21z" /></svg>;
+  if (vibe === "rough") return <svg {...common}><path fill="currentColor" d="M6.8 15.6h10.6a4.2 4.2 0 0 0 .7-8.35A5.8 5.8 0 0 0 6.9 8.4a3.6 3.6 0 0 0-.1 7.2z" /><path fill="#FFE27A" stroke="var(--c2, #C62B3A)" strokeWidth="1" strokeLinejoin="round" d="M12.9 12.6l-3.2 5h2.6l-1.4 4.9 4.8-6.2h-2.7l1.6-3.7z" /></svg>;
+  return <svg {...common}><path fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" d="M8.9 9.1a3.1 3.1 0 1 1 4.6 2.7c-1 .55-1.5 1.25-1.5 2.3v.5" /><circle cx="12" cy="18.3" r="1.6" fill="currentColor" /></svg>;
 }
 
 /** The glossy verdict sticker: colour and face say how the night is going, size says how busy. */
@@ -60,7 +66,7 @@ export function Placard({ place, notice, window, saved, onReport, onOpen, onSave
       <Sticker vibe={vibe} size={3} className="placard-sticker" />
       <div className="placard-title">
         <h2>{place.name}</h2>
-        <p className="placard-verdict"><b>{vibe === "hot" ? "Hot tonight" : vibeWords[vibe]}</b>{notice ? <span><BusyMeter notice={notice} /> {busyNames[busyness(notice)]}</span> : <span>{windowWords[window]}</span>}</p>
+        <p className="placard-verdict"><b><Sticker vibe={vibe} size={0} />{vibe === "hot" ? "Hot tonight" : vibeWords[vibe]}</b>{notice ? <span><BusyMeter notice={notice} /> {busyNames[busyness(notice)]}</span> : <span>{windowWords[window]}</span>}</p>
         <p className="placard-cuisine">{place.cuisine}{picked && <span className="pick-tag"><Heart size={12} fill="currentColor" aria-hidden /> Your pick</span>}</p>
       </div>
     </header>

@@ -705,3 +705,9 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 .placard-note, .placard-friends { border-radius: 0; }
 .placard > .placard-note.is-alert { border-top: 0; border-radius: 16px; padding: 12px 14px; }
 .map-sample-stamp { left: auto; right: 14px; }
+
+/* Verdict icons: one drawn shape per state (flame, sun, sun behind cloud, storm, question). */
+.placard-verdict > b { gap: 6px; padding-left: 3px; }
+.filter-chip .chip-sticker { margin-left: -5px; }
+.sticker.size-0 .vibe-icon { width: 14px; height: 14px; }
+.sticker.vibe-mixed .vibe-icon { filter: drop-shadow(0 1px 0 rgba(36, 27, 23, .18)); }

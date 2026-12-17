@@ -289,7 +289,7 @@ components:
 
 **Creative North Star: "Sticker Night"**
 
-Tonight in the Mission is a sticker map you want to play with. Every restaurant is a glossy round sticker with a white rim. Its colour and face say how the night is going: a flame for hot, a smile for a good night, a flat face for mixed, a frown for a rough night. Its size says how busy it is. Friends show up as small avatar bubbles on the pins. You should be able to spot the biggest flame and the red frowns without reading a word.
+Tonight in the Mission is a sticker map you want to play with. Every restaurant is a glossy round sticker with a white rim. Its colour and icon say how the night is going: a flame for hot, a sun for a good night, a sun behind a cloud for mixed, a storm cloud for a rough night, a question mark for no reports. Each state reads from the icon alone. Its size says how busy it is. Friends show up as small avatar bubbles on the pins. You should be able to spot the biggest flame and the storm clouds without reading a word.
 
 The ground is warm oat, the cards are soft cream, the ink is espresso, and one deep wine colour belongs to Report and the brand. Controls float over the map as frosted glass pills. Names, titles and big figures are set in Instrument Serif, which gives the app a dressed-up evening feel without turning serious. Everything you operate is set in Figtree. The mood is a nice night out, not a luxury menu and not a review site.
 
@@ -297,7 +297,7 @@ The world refuses two things. It refuses the boxy ruled-card grid of the previou
 
 **Key Characteristics:**
 - Warm oat ground, cream surfaces, espresso ink, one wine accent.
-- Verdict stickers carry the night: hue and face for the verdict, size for busyness.
+- Verdict stickers carry the night: hue and icon for the verdict, size for busyness.
 - Verdict colour lives only in stickers, verdict chips, stat dots and tints.
 - Instrument Serif for names, titles and figures; Figtree for controls and copy.
 - Frosted glass pills float over the map; cards sit on soft ambient shadows.
@@ -316,9 +316,9 @@ A warm paper-and-espresso neutral set, one wine accent, and a four-hue verdict s
 ### Secondary (verdict set)
 Each verdict has a sticker gradient (light to deep), a text colour for words on light grounds, and a tint for washes.
 - **Hot** (#FFB43C to #FF5A1F; text #B8430F; tint #FFE8D6): the flame sticker, the points and streak, rewards and confetti.
-- **Good night** (#43CE85 to #138A4E; text #12703F; tint #DDF2E4): the smile sticker, better trends, earned badges.
-- **Mixed** (#FFD95E to #EFA414; text #8A5A00; tint #FFF1CC): the flat-face sticker. Its icon is ink, never white.
-- **Rough night** (#FF6E62 to #C62B3A; text #AE2331; tint #FBE1DE): the frown sticker, worse trends, the service alert.
+- **Good night** (#43CE85 to #138A4E; text #12703F; tint #DDF2E4): the sun sticker, better trends, earned badges.
+- **Mixed** (#FFD95E to #EFA414; text #8A5A00; tint #FFF1CC): the sun-behind-cloud sticker. Its cloud is white with a faint ink edge, its sun amber.
+- **Rough night** (#FF6E62 to #C62B3A; text #AE2331; tint #FBE1DE): the storm sticker, worse trends, the service alert.
 - **No reports** (#EDE4D6 to #D2C3AF; text #6E5E55; tint #F0E8DC): the dashed-circle sticker for places with nothing yet.
 
 ### Tertiary
