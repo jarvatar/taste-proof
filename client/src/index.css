@@ -134,7 +134,7 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 }
 .field textarea { resize: vertical; line-height: 1.45; }
 .field input:focus, .field textarea:focus, .field select:focus, .sort select:focus, .search input:focus { outline: none; border-color: var(--wine); box-shadow: 0 0 0 4px rgba(123, 30, 58, .14); }
-::placeholder { color: #9A8A80; }
+::placeholder { color: #75655B; }
 .field-count { justify-self: end; color: var(--ink-3); font-size: 12px; }
 .field-help { color: var(--ink-3); font-size: 13px; line-height: 1.45; }
 
@@ -200,7 +200,7 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 .map-tree { fill: #A9C894; }
 .map-bart circle { fill: #2F5DA8; stroke: #fff; stroke-width: 3; }
 .map-bart text { fill: #fff; font: 800 12px var(--sans); }
-.map-label { position: absolute; transform: translate(-50%, -50%); font: 700 10px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #8C7B6E; white-space: nowrap; pointer-events: none; }
+.map-label { position: absolute; transform: translate(-50%, -50%); font: 700 10px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #6E5E55; white-space: nowrap; pointer-events: none; }
 .map-label.is-street { transform: translate(-100%, -50%); }
 .map-label.is-avenue { transform: translate(-50%, -50%) rotate(-90deg); }
 .map-label.is-minor { opacity: .8; }

@@ -1,490 +1,885 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-12T00:14:29.777Z",
+  "generatedAt": "2026-12-17T22:16:01Z",
   "title": "Design System: Tasteproof",
   "extensions": {
     "colorMeta": {
-      "concrete": {
+      "oat": {
         "role": "neutral",
-        "displayName": "Sidewalk Concrete",
-        "canonical": "#E6E2DA",
-        "tonalRamp": [
-          "#0D0B07",
-          "#26241F",
-          "#423F3A",
-          "#605D57",
-          "#838079",
-          "#A8A49D",
-          "#CDCAC3",
-          "#F1EEE8"
-        ]
-      },
-      "concrete-deep": {
-        "role": "neutral",
-        "displayName": "Deep Concrete",
-        "canonical": "#D6D0C4",
-        "tonalRamp": [
-          "#0E0B06",
-          "#27241C",
-          "#433F37",
-          "#625D53",
-          "#858075",
-          "#A9A499",
-          "#CFCAC0",
-          "#F3EEE4"
-        ]
-      },
-      "street": {
-        "role": "neutral",
-        "displayName": "Street",
-        "canonical": "#F4F1EB",
-        "tonalRamp": [
-          "#0C0B08",
-          "#262420",
-          "#413F3B",
-          "#605D59",
-          "#83807A",
-          "#A7A49F",
-          "#CDCAC5",
-          "#F0EEE9"
-        ]
-      },
-      "card": {
-        "role": "neutral",
-        "displayName": "Card Stock",
-        "canonical": "#FBFAF6",
+        "displayName": "Oat",
+        "canonical": "#F3ECE1",
         "tonalRamp": [
           "#0C0B09",
-          "#252422",
-          "#40403D",
-          "#5E5E5A",
-          "#81807D",
-          "#A5A4A1",
-          "#CBCAC7",
-          "#EFEEEB"
+          "#26241F",
+          "#433F39",
+          "#625D54",
+          "#857F76",
+          "#A9A49C",
+          "#CECAC4",
+          "#F0EEEA"
+        ]
+      },
+      "oat-2": {
+        "role": "neutral",
+        "displayName": "Oat 2",
+        "canonical": "#EADFCF",
+        "tonalRamp": [
+          "#0D0B07",
+          "#28231D",
+          "#453F35",
+          "#655C50",
+          "#887F72",
+          "#ABA399",
+          "#CFCAC1",
+          "#F2EEE8"
+        ]
+      },
+      "oat-3": {
+        "role": "neutral",
+        "displayName": "Oat 3",
+        "canonical": "#E0D2BE",
+        "tonalRamp": [
+          "#0E0B06",
+          "#29231B",
+          "#473E33",
+          "#675C4C",
+          "#8A7E6E",
+          "#ADA395",
+          "#D1C9BF",
+          "#F3EEE7"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#FFFBF5",
+        "tonalRamp": [
+          "#0C0B0A",
+          "#252421",
+          "#423F3C",
+          "#605D59",
+          "#83807B",
+          "#A7A4A0",
+          "#CCCAC7",
+          "#F0EEEC"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#808080",
+          "#A4A4A4",
+          "#CACACA",
+          "#EEEEEE"
         ]
       },
       "ink": {
-        "role": "primary",
-        "displayName": "Notice Ink",
-        "canonical": "#15171A",
+        "role": "neutral",
+        "displayName": "Espresso Ink",
+        "canonical": "#241B17",
         "tonalRamp": [
-          "#0A0B0D",
-          "#222427",
-          "#3E4043",
-          "#5B5E61",
-          "#7E8084",
-          "#A2A5A9",
-          "#C8CBCE",
-          "#ECEFF2"
+          "#0D0A09",
+          "#282321",
+          "#453E3B",
+          "#655B57",
+          "#887E79",
+          "#ABA29F",
+          "#D0C9C6",
+          "#F2EDEB"
         ]
       },
       "ink-hover": {
-        "role": "primary",
-        "displayName": "Notice Ink Hover",
-        "canonical": "#2E3136",
+        "role": "neutral",
+        "displayName": "Espresso Hover",
+        "canonical": "#3A2E28",
         "tonalRamp": [
-          "#090B0E",
-          "#222428",
-          "#3D4044",
-          "#5B5E63",
-          "#7D8086",
-          "#A1A5AA",
-          "#C7CBD0",
-          "#EBEFF4"
+          "#0E0A09",
+          "#29231F",
+          "#473E39",
+          "#675B55",
+          "#8A7D77",
+          "#ADA29D",
+          "#D1C9C4",
+          "#F3EDEA"
         ]
       },
       "ink-2": {
         "role": "neutral",
         "displayName": "Ink 2",
-        "canonical": "#45423D",
+        "canonical": "#57473F",
         "tonalRamp": [
-          "#0D0B08",
-          "#262420",
-          "#423F3B",
-          "#605D58",
-          "#83807A",
-          "#A7A49F",
-          "#CDCAC5",
-          "#F1EEE9"
+          "#0E0A08",
+          "#2A221E",
+          "#483D37",
+          "#695A52",
+          "#8C7C74",
+          "#AFA19B",
+          "#D2C8C3",
+          "#F4EDE9"
         ]
       },
       "ink-3": {
         "role": "neutral",
         "displayName": "Ink 3",
-        "canonical": "#5F5A52",
+        "canonical": "#6E5E55",
         "tonalRamp": [
-          "#0D0B07",
-          "#27231E",
-          "#433F39",
-          "#625D55",
-          "#857F77",
-          "#A9A49C",
-          "#CFCAC2",
-          "#F2EEE6"
+          "#0E0A08",
+          "#2A221E",
+          "#483D37",
+          "#695A52",
+          "#8C7D74",
+          "#AEA29B",
+          "#D2C8C3",
+          "#F4EDE9"
         ]
       },
-      "rule-soft": {
+      "line": {
         "role": "neutral",
-        "displayName": "Soft Rule",
-        "canonical": "#C3BDB1",
+        "displayName": "Hairline",
+        "canonical": "rgba(36, 27, 23, .09)",
         "tonalRamp": [
-          "#0E0B06",
-          "#27241C",
-          "#443F37",
-          "#625D53",
-          "#858074",
-          "#A9A499",
-          "#CFCAC0",
-          "#F3EEE4"
+          "#0D0A09",
+          "#282321",
+          "#453E3B",
+          "#655B57",
+          "#887E79",
+          "#ABA29F",
+          "#D0C9C6",
+          "#F2EDEB"
         ]
       },
-      "good": {
-        "role": "secondary",
-        "displayName": "Flowing Green",
-        "canonical": "#17834A",
+      "line-2": {
+        "role": "neutral",
+        "displayName": "Hairline 2",
+        "canonical": "rgba(36, 27, 23, .16)",
         "tonalRamp": [
-          "#001400",
-          "#003108",
-          "#004F22",
-          "#07703D",
-          "#32965C",
-          "#63BA82",
-          "#90E0AA",
-          "#B9FFD0"
+          "#0D0A09",
+          "#282321",
+          "#453E3B",
+          "#655B57",
+          "#887E79",
+          "#ABA29F",
+          "#D0C9C6",
+          "#F2EDEB"
         ]
       },
-      "good-ink": {
-        "role": "secondary",
-        "displayName": "On Flowing Green",
-        "canonical": "#FFFFFF",
+      "glass": {
+        "role": "neutral",
+        "displayName": "Glass",
+        "canonical": "rgba(255, 251, 245, .74)",
         "tonalRamp": [
-          "#0B0B0B",
-          "#242424",
-          "#404040",
-          "#5D5D5D",
-          "#808080",
-          "#A4A4A4",
-          "#CACACA",
-          "#EEEEEE"
+          "#0C0B0A",
+          "#252421",
+          "#423F3C",
+          "#605D59",
+          "#83807B",
+          "#A7A4A0",
+          "#CCCAC7",
+          "#F0EEEC"
+        ]
+      },
+      "wine": {
+        "role": "primary",
+        "displayName": "Wine",
+        "canonical": "#7B1E3A",
+        "tonalRamp": [
+          "#1A0308",
+          "#3E131E",
+          "#672737",
+          "#923D52",
+          "#B96074",
+          "#D78C9A",
+          "#F3B9C2",
+          "#FEE8EB"
+        ]
+      },
+      "wine-2": {
+        "role": "primary",
+        "displayName": "Wine Bright",
+        "canonical": "#A12F55",
+        "tonalRamp": [
+          "#1C0108",
+          "#420E1F",
+          "#6C2038",
+          "#993454",
+          "#C25876",
+          "#DE879C",
+          "#F9B5C4",
+          "#FFE8EC"
+        ]
+      },
+      "wine-ink": {
+        "role": "primary",
+        "displayName": "Wine Cream",
+        "canonical": "#FFF6EC",
+        "tonalRamp": [
+          "#0D0B09",
+          "#27231F",
+          "#443F39",
+          "#635C55",
+          "#867F77",
+          "#A9A39D",
+          "#CECAC4",
+          "#F1EEEA"
+        ]
+      },
+      "wine-tint": {
+        "role": "primary",
+        "displayName": "Wine Tint",
+        "canonical": "#F6E1E6",
+        "tonalRamp": [
+          "#0E0A0B",
+          "#2A2224",
+          "#483C3F",
+          "#69595D",
+          "#8C7B7F",
+          "#AFA0A4",
+          "#D2C7CA",
+          "#F4ECEE"
+        ]
+      },
+      "wine-glint": {
+        "role": "primary",
+        "displayName": "Wine Glint",
+        "canonical": "#FFD0A8",
+        "tonalRamp": [
+          "#130802",
+          "#321F0E",
+          "#543920",
+          "#795534",
+          "#9E7756",
+          "#BE9E82",
+          "#DEC5B1",
+          "#FCEBDD"
+        ]
+      },
+      "hot-1": {
+        "role": "secondary",
+        "displayName": "Hot Amber",
+        "canonical": "#FFB43C",
+        "tonalRamp": [
+          "#160700",
+          "#331F01",
+          "#563908",
+          "#7F5300",
+          "#AC7303",
+          "#CE9A4F",
+          "#EBC38E",
+          "#FFEBD2"
+        ]
+      },
+      "hot-2": {
+        "role": "secondary",
+        "displayName": "Hot Orange",
+        "canonical": "#FF5A1F",
+        "tonalRamp": [
+          "#220000",
+          "#460C00",
+          "#721E00",
+          "#A23205",
+          "#D9480F",
+          "#F37F5B",
+          "#FBB8A4",
+          "#FFE9E2"
+        ]
+      },
+      "hot-text": {
+        "role": "secondary",
+        "displayName": "Hot Text",
+        "canonical": "#B8430F",
+        "tonalRamp": [
+          "#1D0200",
+          "#440F00",
+          "#702200",
+          "#9E3706",
+          "#C75C35",
+          "#E28A6B",
+          "#FCB8A0",
+          "#FEE9E2"
+        ]
+      },
+      "hot-tint": {
+        "role": "secondary",
+        "displayName": "Hot Tint",
+        "canonical": "#FFE8D6",
+        "tonalRamp": [
+          "#0F0A06",
+          "#2B221B",
+          "#4A3D32",
+          "#6B5A4C",
+          "#8F7C6E",
+          "#B1A195",
+          "#D4C8BF",
+          "#F5EDE6"
+        ]
+      },
+      "good-1": {
+        "role": "secondary",
+        "displayName": "Good Light",
+        "canonical": "#43CE85",
+        "tonalRamp": [
+          "#001004",
+          "#012D17",
+          "#0B4C2C",
+          "#007040",
+          "#05995A",
+          "#62BA86",
+          "#9DDCB3",
+          "#D1FADF"
+        ]
+      },
+      "good-2": {
+        "role": "secondary",
+        "displayName": "Good Green",
+        "canonical": "#138A4E",
+        "tonalRamp": [
+          "#001003",
+          "#002D15",
+          "#094D2A",
+          "#186F40",
+          "#38955E",
+          "#72B789",
+          "#A6D9B6",
+          "#D7F8E0"
+        ]
+      },
+      "good-text": {
+        "role": "secondary",
+        "displayName": "Good Text",
+        "canonical": "#12703F",
+        "tonalRamp": [
+          "#001004",
+          "#042C16",
+          "#114C2B",
+          "#216E42",
+          "#489264",
+          "#7BB48D",
+          "#ACD7B9",
+          "#DBF7E3"
         ]
       },
       "good-tint": {
         "role": "secondary",
-        "displayName": "Flowing Tint",
-        "canonical": "#DDEEE3",
+        "displayName": "Good Tint",
+        "canonical": "#DDF2E4",
         "tonalRamp": [
-          "#060D08",
-          "#1D2721",
-          "#37433C",
-          "#546159",
-          "#75857B",
-          "#9AA99F",
-          "#C0CFC5",
-          "#E5F2EA"
+          "#080C09",
+          "#1E2621",
+          "#37433B",
+          "#526258",
+          "#74857A",
+          "#9BA99F",
+          "#C3CEC6",
+          "#E9F1EC"
         ]
       },
-      "good-text": {
-        "role": "tertiary",
-        "displayName": "Better Green",
-        "canonical": "#126B3B",
-        "tonalRamp": [
-          "#001300",
-          "#002F0D",
-          "#004E26",
-          "#236E41",
-          "#439361",
-          "#6FB886",
-          "#99DDAE",
-          "#C1FFD4"
-        ]
-      },
-      "mid": {
+      "mid-1": {
         "role": "secondary",
-        "displayName": "Filling-up Amber",
-        "canonical": "#F1B807",
+        "displayName": "Mixed Light",
+        "canonical": "#FFD95E",
         "tonalRamp": [
-          "#200000",
-          "#3F1800",
-          "#603500",
-          "#835300",
-          "#AC7500",
-          "#CF9C00",
-          "#F4C34F",
-          "#FFE882"
+          "#120A00",
+          "#2E2300",
+          "#4E3E00",
+          "#715B05",
+          "#9A7D0F",
+          "#BCA352",
+          "#DDCA90",
+          "#FBEEC8"
         ]
       },
-      "mid-ink": {
+      "mid-2": {
         "role": "secondary",
-        "displayName": "On Filling-up Amber",
-        "canonical": "#15171A",
+        "displayName": "Mixed Honey",
+        "canonical": "#EFA414",
         "tonalRamp": [
-          "#0A0B0D",
-          "#222427",
-          "#3E4043",
-          "#5B5E61",
-          "#7E8084",
-          "#A2A5A9",
-          "#C8CBCE",
-          "#ECEFF2"
+          "#160700",
+          "#331F00",
+          "#573904",
+          "#7C550F",
+          "#A8751C",
+          "#CE9A4A",
+          "#EBC38B",
+          "#FFEBD1"
+        ]
+      },
+      "mid-text": {
+        "role": "secondary",
+        "displayName": "Mixed Text",
+        "canonical": "#8A5A00",
+        "tonalRamp": [
+          "#140800",
+          "#341F00",
+          "#583801",
+          "#7E540A",
+          "#A37637",
+          "#C39D6D",
+          "#E2C5A1",
+          "#FEEBD3"
         ]
       },
       "mid-tint": {
         "role": "secondary",
-        "displayName": "Filling-up Tint",
-        "canonical": "#FBF0C6",
+        "displayName": "Mixed Tint",
+        "canonical": "#FFF1CC",
         "tonalRamp": [
-          "#110A00",
-          "#2B2407",
-          "#484021",
-          "#675E3B",
-          "#8A805A",
-          "#AEA580",
-          "#D4CBA8",
-          "#F7EFCE"
+          "#0E0B04",
+          "#292415",
+          "#473F29",
+          "#685D40",
+          "#8B7F61",
+          "#ADA48B",
+          "#D1CAB7",
+          "#F3EEE1"
         ]
       },
-      "bad": {
+      "bad-1": {
         "role": "secondary",
-        "displayName": "Slammed Red",
-        "canonical": "#D63A2B",
+        "displayName": "Rough Light",
+        "canonical": "#FF6E62",
         "tonalRamp": [
-          "#320000",
-          "#5A0000",
-          "#820000",
-          "#AD1B10",
-          "#DC4131",
-          "#FF705D",
-          "#FF9D88",
-          "#FFC5B1"
+          "#1F0000",
+          "#480606",
+          "#751714",
+          "#A62824",
+          "#CF5147",
+          "#EA8377",
+          "#FEB5AC",
+          "#FFE9E6"
         ]
       },
-      "bad-ink": {
+      "bad-2": {
         "role": "secondary",
-        "displayName": "On Slammed Red",
-        "canonical": "#FFFFFF",
+        "displayName": "Rough Red",
+        "canonical": "#C62B3A",
         "tonalRamp": [
-          "#0B0B0B",
-          "#242424",
-          "#404040",
-          "#5D5D5D",
-          "#808080",
-          "#A4A4A4",
-          "#CACACA",
-          "#EEEEEE"
+          "#200001",
+          "#4A020B",
+          "#780F1C",
+          "#A91F2E",
+          "#D34A50",
+          "#EE7F7E",
+          "#FCB6B3",
+          "#FEE9E8"
+        ]
+      },
+      "bad-text": {
+        "role": "secondary",
+        "displayName": "Rough Text",
+        "canonical": "#AE2331",
+        "tonalRamp": [
+          "#1F0002",
+          "#47070E",
+          "#741820",
+          "#A42A33",
+          "#CD5154",
+          "#E98381",
+          "#FDB5B2",
+          "#FEE9E7"
         ]
       },
       "bad-tint": {
         "role": "secondary",
-        "displayName": "Slammed Tint",
-        "canonical": "#F7DEDA",
+        "displayName": "Rough Tint",
+        "canonical": "#FBE1DE",
         "tonalRamp": [
-          "#130807",
-          "#2E201E",
-          "#4C3B38",
-          "#6C5855",
-          "#907A77",
-          "#B59F9B",
-          "#DAC5C2",
-          "#FDE9E6"
+          "#0F0A09",
+          "#2B2120",
+          "#4A3C3A",
+          "#6C5856",
+          "#8F7B78",
+          "#B1A09E",
+          "#D5C7C5",
+          "#F5ECEB"
         ]
       },
-      "stamp-red": {
-        "role": "tertiary",
-        "displayName": "Stamp Red",
-        "canonical": "#A32A1E",
-        "tonalRamp": [
-          "#2C0000",
-          "#510000",
-          "#781109",
-          "#A03226",
-          "#CE5343",
-          "#F37D6C",
-          "#FFA795",
-          "#FFCEBD"
-        ]
-      },
-      "alert-red": {
-        "role": "tertiary",
-        "displayName": "Alert Red",
-        "canonical": "#B32616",
-        "tonalRamp": [
-          "#300000",
-          "#560000",
-          "#7E0000",
-          "#A72718",
-          "#D64A37",
-          "#FB7662",
-          "#FFA28D",
-          "#FFCAB5"
-        ]
-      },
-      "none": {
+      "none-1": {
         "role": "secondary",
-        "displayName": "No-notice Grey",
-        "canonical": "#CFC9BE",
-        "tonalRamp": [
-          "#0E0B06",
-          "#27241D",
-          "#433F37",
-          "#625D54",
-          "#857F75",
-          "#A9A49A",
-          "#CFCAC0",
-          "#F3EEE5"
-        ]
-      },
-      "none-ink": {
-        "role": "secondary",
-        "displayName": "On No-notice Grey",
-        "canonical": "#3A3732",
+        "displayName": "No Reports Light",
+        "canonical": "#EDE4D6",
         "tonalRamp": [
           "#0D0B08",
-          "#262420",
-          "#423F3B",
-          "#605D58",
-          "#83807A",
-          "#A7A49E",
-          "#CDCAC5",
+          "#27231E",
+          "#443F37",
+          "#645D52",
+          "#867F74",
+          "#AAA49A",
+          "#CECAC2",
           "#F1EEE9"
+        ]
+      },
+      "none-2": {
+        "role": "secondary",
+        "displayName": "No Reports Deep",
+        "canonical": "#D2C3AF",
+        "tonalRamp": [
+          "#0E0B06",
+          "#29231B",
+          "#473E32",
+          "#675C4C",
+          "#8B7E6D",
+          "#ADA395",
+          "#D1C9BE",
+          "#F3EEE6"
+        ]
+      },
+      "none-text": {
+        "role": "secondary",
+        "displayName": "No Reports Text",
+        "canonical": "#6E5E55",
+        "tonalRamp": [
+          "#0E0A08",
+          "#2A221E",
+          "#483D37",
+          "#695A52",
+          "#8C7D74",
+          "#AEA29B",
+          "#D2C8C3",
+          "#F4EDE9"
+        ]
+      },
+      "none-tint": {
+        "role": "secondary",
+        "displayName": "No Reports Tint",
+        "canonical": "#F0E8DC",
+        "tonalRamp": [
+          "#0D0B08",
+          "#27241F",
+          "#443F38",
+          "#635D53",
+          "#867F75",
+          "#A9A49C",
+          "#CECAC4",
+          "#F1EEEA"
         ]
       },
       "you": {
         "role": "tertiary",
         "displayName": "You Blue",
-        "canonical": "#2B6BE0",
+        "canonical": "#2F6FE4",
         "tonalRamp": [
-          "#010044",
-          "#00146B",
-          "#003594",
-          "#1B55BF",
-          "#3979F0",
-          "#63A1FF",
-          "#8DC9FF",
-          "#B5EFFF"
+          "#000826",
+          "#041F54",
+          "#0F3A86",
+          "#1E56BD",
+          "#417BE5",
+          "#73A4FA",
+          "#B0CCFC",
+          "#E6EFFF"
         ]
       },
-      "park": {
-        "role": "neutral",
-        "displayName": "Park",
-        "canonical": "#C4C8AE",
+      "sample-wash": {
+        "role": "tertiary",
+        "displayName": "Sample Wash",
+        "canonical": "#FCECE8",
         "tonalRamp": [
-          "#0B0C02",
-          "#242616",
-          "#3F422F",
-          "#5D604B",
-          "#7F836B",
-          "#A4A790",
-          "#CACDB7",
-          "#EEF1DC"
+          "#0E0A09",
+          "#292221",
+          "#463D3B",
+          "#675A57",
+          "#8A7D7A",
+          "#ADA29F",
+          "#D1C8C6",
+          "#F3EDEC"
+        ]
+      },
+      "sample-line": {
+        "role": "tertiary",
+        "displayName": "Sample Line",
+        "canonical": "#E3A097",
+        "tonalRamp": [
+          "#150605",
+          "#361B18",
+          "#5B332E",
+          "#824D46",
+          "#A86F68",
+          "#C79790",
+          "#E6C0BB",
+          "#FEE9E6"
+        ]
+      },
+      "map-frame": {
+        "role": "tertiary",
+        "displayName": "Map Frame",
+        "canonical": "#E9DFCF",
+        "tonalRamp": [
+          "#0D0B07",
+          "#27231D",
+          "#453F36",
+          "#645C50",
+          "#877F72",
+          "#AAA499",
+          "#CFCAC1",
+          "#F1EEE8"
+        ]
+      },
+      "map-ground": {
+        "role": "tertiary",
+        "displayName": "Map Ground",
+        "canonical": "#E6DAC7",
+        "tonalRamp": [
+          "#0D0B07",
+          "#28231C",
+          "#463F34",
+          "#665C4D",
+          "#897F6F",
+          "#ACA396",
+          "#D0CAC0",
+          "#F2EEE7"
+        ]
+      },
+      "map-block": {
+        "role": "tertiary",
+        "displayName": "Map Block",
+        "canonical": "#F5EEE3",
+        "tonalRamp": [
+          "#0C0B09",
+          "#26241F",
+          "#433F39",
+          "#625D54",
+          "#857F76",
+          "#A9A49C",
+          "#CECAC4",
+          "#F0EEEA"
+        ]
+      },
+      "map-park": {
+        "role": "tertiary",
+        "displayName": "Map Park",
+        "canonical": "#C9DDB5",
+        "tonalRamp": [
+          "#080D05",
+          "#1F2717",
+          "#39442C",
+          "#546444",
+          "#768765",
+          "#9CAA8F",
+          "#C4CFBA",
+          "#EAF1E3"
+        ]
+      },
+      "map-tree": {
+        "role": "tertiary",
+        "displayName": "Map Tree",
+        "canonical": "#A9C894",
+        "tonalRamp": [
+          "#070E03",
+          "#1C2813",
+          "#344626",
+          "#4E663C",
+          "#708A5D",
+          "#97AD88",
+          "#C0D1B5",
+          "#E7F3E0"
+        ]
+      },
+      "park-ink": {
+        "role": "tertiary",
+        "displayName": "Park Ink",
+        "canonical": "#4F6B3C",
+        "tonalRamp": [
+          "#070E03",
+          "#1C2813",
+          "#334627",
+          "#4D663C",
+          "#6F8A5E",
+          "#97AD89",
+          "#C0D1B5",
+          "#E7F3E0"
+        ]
+      },
+      "bart": {
+        "role": "tertiary",
+        "displayName": "BART Blue",
+        "canonical": "#2F5DA8",
+        "tonalRamp": [
+          "#020A1E",
+          "#0E2345",
+          "#203E71",
+          "#335CA0",
+          "#5480C6",
+          "#82A6E0",
+          "#B0CCF9",
+          "#E6EFFE"
         ]
       }
     },
     "typographyMeta": {
-      "status": {
-        "displayName": "Status",
-        "purpose": "Placard band status word only; 31px under 600px."
-      },
       "display": {
         "displayName": "Display",
-        "purpose": "Page titles; 38px on phones, 48px from 960px."
+        "purpose": "Page titles; 60px from 960px."
+      },
+      "celebration": {
+        "displayName": "Celebration",
+        "purpose": "The reward sheet headline."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Place name on a placard; 23px under 600px."
+        "purpose": "The place name on the place card."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Panel, row, visit and empty-state headings."
+        "purpose": "Section heads, panels, sheets, report groups, Tips & picks."
+      },
+      "peek-name": {
+        "displayName": "Peek Name",
+        "purpose": "The selected place in the map peek card."
       },
       "figure": {
         "displayName": "Figure",
-        "purpose": "Wait minutes and scores in the placard grid; tabular."
+        "purpose": "Waits, scores and points; 30px in rows, 42px on profile stats."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Tips and visit notes, set italic."
       },
       "wordmark": {
         "displayName": "Wordmark",
-        "purpose": "Tasteproof wordmark in the top bar."
-      },
-      "stamp": {
-        "displayName": "Stamp",
-        "purpose": "SAMPLE and Your report stamps only."
+        "purpose": "The Tasteproof wordmark beside the mark."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Operational copy."
+        "purpose": "Copy and help text."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons; 16px on wide buttons."
+      },
+      "chip": {
+        "displayName": "Chip",
+        "purpose": "Filter chips."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Addresses, row state words, the map key."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Uppercase data labels naming the value below them."
+        "purpose": "Uppercase data labels that name a figure, never above a heading."
       },
-      "button": {
-        "displayName": "Button",
-        "purpose": "Button and control text."
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "SAMPLE and Your report stamps, map street names."
+      },
+      "tab": {
+        "displayName": "Tab",
+        "purpose": "Tab bar labels."
       }
     },
     "shadows": [
       {
-        "name": "paper",
-        "value": "0 1px 0 rgba(21,23,26,.18), 0 10px 22px -12px rgba(21,23,26,.45)",
-        "purpose": "Placards, proof card, earned path panel."
+        "name": "card",
+        "value": "0 1px 2px rgba(36, 27, 23, .06), 0 14px 34px -16px rgba(36, 27, 23, .28)",
+        "purpose": "Cards, lists, panels, the points pill, the search field."
       },
       {
-        "name": "pin",
-        "value": "0 1px 0 rgba(21,23,26,.3), 0 6px 12px -6px rgba(21,23,26,.5)",
-        "purpose": "Map pin cards."
+        "name": "float",
+        "value": "0 2px 6px rgba(36, 27, 23, .08), 0 18px 40px -14px rgba(36, 27, 23, .38)",
+        "purpose": "Tab bar and peek card."
       },
       {
-        "name": "sheet",
-        "value": "0 24px 60px -20px rgba(21,23,26,.6)",
-        "purpose": "Dialog sheet from 600px."
+        "name": "wine",
+        "value": "0 2px 4px rgba(123, 30, 58, .2), 0 12px 24px -10px rgba(123, 30, 58, .6)",
+        "purpose": "Report buttons and disc, profile avatar."
       },
       {
-        "name": "scrim",
-        "value": "rgba(21,23,26,.48)",
-        "purpose": "Overlay behind sheets."
+        "name": "sticker",
+        "value": "0 0 0 var(--rim) #fff, 0 7px 12px -5px rgba(36, 27, 23, .5), inset 0 -3px 6px rgba(0, 0, 0, .14)",
+        "purpose": "Sticker rim, drop and inner shade; rim 2px, 3px or 4px by size."
+      },
+      {
+        "name": "glass-chip",
+        "value": "0 6px 16px -8px rgba(36, 27, 23, .4), inset 0 0 0 1px rgba(255, 255, 255, .6)",
+        "purpose": "Floating map chips, time switch, locate button."
+      },
+      {
+        "name": "hairline-inset",
+        "value": "inset 0 0 0 1px rgba(36, 27, 23, .09)",
+        "purpose": "Quiet tiles inside sheets."
+      },
+      {
+        "name": "segmented-on",
+        "value": "0 1px 2px rgba(36, 27, 23, .12), 0 4px 10px -4px rgba(36, 27, 23, .25)",
+        "purpose": "Active segment lift."
+      },
+      {
+        "name": "dialog",
+        "value": "0 30px 70px -24px rgba(36, 27, 23, .6)",
+        "purpose": "Centred sheets from 600px."
+      },
+      {
+        "name": "sheet-up",
+        "value": "0 -10px 40px -12px rgba(36, 27, 23, .4)",
+        "purpose": "Bottom sheets on phones."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 4px rgba(123, 30, 58, .14)",
+        "purpose": "Field focus, with a wine border."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(.16, 1, .3, 1)",
-        "purpose": "Default easing for presses, stamps, sheets and re-issue."
+        "purpose": "Presses, sheet rise, chip and button transforms."
       },
       {
-        "name": "reissue",
-        "value": "420ms ease-out; from opacity .2, scale .7, rotate -5deg",
-        "purpose": "Pins re-issued when the lens or window changes."
-      },
-      {
-        "name": "reissue-band",
-        "value": "640ms ease-out; clip-path wipe from the top",
-        "purpose": "Placard band after the user posts a report."
-      },
-      {
-        "name": "stamp-in",
-        "value": "520ms ease-out; scale 1.9 to .94 to 1, rotate -16deg to -3deg",
-        "purpose": "Your report stamp and celebration stamp."
-      },
-      {
-        "name": "sheet-up",
-        "value": "320ms ease-out; translateY 40px, opacity .4 to 1",
-        "purpose": "Sheets opening."
+        "name": "ease-pop",
+        "value": "cubic-bezier(.34, 1.56, .64, 1)",
+        "purpose": "Sticker slaps, pin pop, switch knob, Report disc tilt."
       },
       {
         "name": "press",
-        "value": "120ms ease-out; scale .97",
-        "purpose": "Button press."
+        "value": "160ms",
+        "purpose": "Button and chip colour and scale changes."
+      },
+      {
+        "name": "pin-pop",
+        "value": "560ms ease-pop, staggered 40ms per pin",
+        "purpose": "Pins pop in when the window or sample setting changes."
+      },
+      {
+        "name": "sticker-slap",
+        "value": "520 to 700ms ease-pop, from scale 1.8 and -24deg",
+        "purpose": "Re-issued place card sticker, chosen verdict, earned badges, reward sticker."
+      },
+      {
+        "name": "stamp-slap",
+        "value": "520ms ease-pop, from scale 1.6 and -12deg",
+        "purpose": "Your report stamp."
+      },
+      {
+        "name": "sheet-rise",
+        "value": "380ms ease-out, from 40px below",
+        "purpose": "Sheets."
+      },
+      {
+        "name": "heat-pulse",
+        "value": "2.2s ease-out infinite",
+        "purpose": "Ring pulse on hot pins."
+      },
+      {
+        "name": "you-pulse",
+        "value": "2.4s ease-out infinite",
+        "purpose": "Your location halo."
       },
       {
         "name": "reduced-motion",
-        "value": "1ms durations",
-        "purpose": "All motion collapses under prefers-reduced-motion."
+        "value": "1ms, one iteration",
+        "purpose": "prefers-reduced-motion cuts all animation and transition."
       }
     ],
     "breakpoints": [
       {
-        "name": "phone-max",
-        "value": "599px"
+        "name": "narrow-max",
+        "value": "359px"
       },
       {
         "name": "tablet",
@@ -498,141 +893,153 @@
   },
   "components": [
     {
+      "name": "Verdict Sticker",
+      "kind": "custom",
+      "refersTo": "verdict-sticker",
+      "description": "Glossy round sticker; hue and face read the night, size reads busyness.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-sticker ds-hot\" style=\"--s:44px\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/></svg></span><span class=\"ds-sticker ds-good\"></span><span class=\"ds-sticker ds-mixed\"></span><span class=\"ds-sticker ds-rough\" style=\"--s:20px;--rim:2px\"></span></div>",
+      "css": ".ds-row{display:flex;gap:16px;align-items:center;padding:12px;background:#F3ECE1} .ds-sticker{--c1:#EDE4D6;--c2:#D2C3AF;--s:32px;--rim:3px;display:inline-grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;color:#fff;background:radial-gradient(circle at 32% 24%, rgba(255,255,255,.62) 0 12%, rgba(255,255,255,0) 40%),linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 0 0 var(--rim) #fff,0 7px 12px -5px rgba(36,27,23,.5),inset 0 -3px 6px rgba(0,0,0,.14);transition:transform 280ms cubic-bezier(.34,1.56,.64,1)} .ds-sticker:hover{transform:scale(1.08) rotate(-4deg)} .ds-hot{--c1:#FFB43C;--c2:#FF5A1F} .ds-good{--c1:#43CE85;--c2:#138A4E} .ds-mixed{--c1:#FFD95E;--c2:#EFA414;color:#241B17} .ds-rough{--c1:#FF6E62;--c2:#C62B3A}"
+    },
+    {
+      "name": "Report Button",
+      "kind": "button",
+      "refersTo": "button-report",
+      "description": "The wine Report action; the only coloured button.",
+      "html": "<button class=\"ds-btn-report\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 11 18-5v12L3 14v-3z\"/><path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/></svg> Report from here</button>",
+      "css": ".ds-btn-report{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;font-family: 'Figtree', system-ui, sans-serif;font-weight:700;font-size:15px;color:#FFF6EC;background:linear-gradient(160deg,#A12F55,#7B1E3A);box-shadow:0 2px 4px rgba(123,30,58,.2),0 12px 24px -10px rgba(123,30,58,.6);cursor:pointer;transition:transform 160ms cubic-bezier(.16,1,.3,1)} .ds-btn-report svg{color:#FFD0A8} .ds-btn-report:hover{background:linear-gradient(160deg,#B23560,#861F40)} .ds-btn-report:focus-visible{outline:2.5px solid #7B1E3A;outline-offset:3px} .ds-btn-report:active{transform:scale(.96)}"
+    },
+    {
       "name": "Ink Button",
       "kind": "button",
       "refersTo": "button-ink",
-      "description": "Primary action; one per placard (\"Post a report from here\").",
-      "html": "<button class=\"ds-btn-ink\">Post a report from here</button>",
-      "css": ".ds-btn-ink{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;width:340px;padding:0 16px;border:0;border-radius:4px;background:var(--ink,#15171A);color:var(--card,#FBFAF6);font:700 16px/1 \"Public Sans\",system-ui,sans-serif;cursor:pointer;transition:background-color 160ms ease,transform 120ms cubic-bezier(.16,1,.3,1)}.ds-btn-ink:hover{background:#2E3136}.ds-btn-ink:active{transform:scale(.97)}.ds-btn-ink:focus-visible{outline:2px solid #15171A;outline-offset:3px}"
+      "description": "Primary non-report action.",
+      "html": "<button class=\"ds-btn-ink\">Post report</button>",
+      "css": ".ds-btn-ink{min-height:44px;padding:0 18px;border:0;border-radius:999px;font-family: 'Figtree', system-ui, sans-serif;font-weight:700;font-size:15px;background:#241B17;color:#FFFBF5;cursor:pointer;transition:background-color 160ms ease,transform 160ms cubic-bezier(.16,1,.3,1)} .ds-btn-ink:hover{background:#3A2E28} .ds-btn-ink:focus-visible{outline:2.5px solid #7B1E3A;outline-offset:3px} .ds-btn-ink:active{transform:scale(.96)}"
     },
     {
       "name": "Line Button",
       "kind": "button",
       "refersTo": "button-line",
-      "description": "Secondary action on card stock with a 1px ink rule; inverts to ink when on.",
-      "html": "<button class=\"ds-btn-line\">Open record &rarr;</button>",
-      "css": ".ds-btn-line{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #15171A;border-radius:4px;background:#FBFAF6;color:#15171A;font:700 15px/1 \"Public Sans\",system-ui,sans-serif;cursor:pointer;transition:background-color 160ms ease,transform 120ms cubic-bezier(.16,1,.3,1)}.ds-btn-line:hover{background:#F4F1EB}.ds-btn-line:active{transform:scale(.97)}.ds-btn-line:focus-visible{outline:2px solid #15171A;outline-offset:3px}"
-    },
-    {
-      "name": "Segmented Control",
-      "kind": "nav",
-      "refersTo": "segmented-on",
-      "description": "Time window and map lens switch; the selected segment is solid ink.",
-      "html": "<div class=\"ds-seg\"><button class=\"is-on\">Now</button><button>1h ago</button><button>3h ago</button><button>Last week</button></div>",
-      "css": ".ds-seg{display:inline-flex;border:1px solid #15171A;border-radius:4px;background:#FBFAF6;overflow:hidden}.ds-seg button{min-height:40px;padding:0 12px;border:0;border-right:1px solid #15171A;background:none;font:700 14px/1 \"Public Sans\",system-ui,sans-serif;color:#45423D;cursor:pointer;transition:background-color 140ms ease,color 140ms ease}.ds-seg button:last-child{border-right:0}.ds-seg button:hover:not(.is-on){background:#F4F1EB;color:#15171A}.ds-seg button.is-on{background:#15171A;color:#FBFAF6}.ds-seg button:focus-visible{outline:2px solid #F1B807;outline-offset:-4px}"
-    },
-    {
-      "name": "Score Strip",
-      "kind": "input",
-      "refersTo": "segmented-on",
-      "description": "Numbered 1 to 5 score input; the chosen segment takes its status colour. Replaces star ratings.",
-      "html": "<div class=\"ds-score\" role=\"radiogroup\" aria-label=\"Overall\"><button>1</button><button>2</button><button>3</button><button class=\"is-on\">4</button><button>5</button></div>",
-      "css": ".ds-score{display:flex;width:300px;border:1px solid #15171A;border-radius:4px;background:#FBFAF6;overflow:hidden}.ds-score button{flex:1;min-height:44px;border:0;border-right:1px solid #15171A;background:none;font:800 17px/1 Archivo,\"Arial Narrow\",sans-serif;color:#45423D;cursor:pointer}.ds-score button:last-child{border-right:0}.ds-score button:hover:not(.is-on){background:#F4F1EB;color:#15171A}.ds-score button.is-on{background:#17834A;color:#fff}.ds-score button:focus-visible{outline:2px solid #F1B807;outline-offset:-4px}"
-    },
-    {
-      "name": "Field",
-      "kind": "input",
-      "refersTo": "field",
-      "description": "Text input on card stock with a 1px ink rule.",
-      "html": "<label class=\"ds-field\"><span>Dish</span><input placeholder=\"Name the dish you tried\"></label>",
-      "css": ".ds-field{display:grid;gap:6px;width:300px}.ds-field span{font:700 13px/1.2 \"Public Sans\",system-ui,sans-serif;color:#45423D}.ds-field input{min-height:44px;padding:10px 12px;border:1px solid #15171A;border-radius:4px;background:#FBFAF6;color:#15171A;font:400 16px \"Public Sans\",system-ui,sans-serif}.ds-field input::placeholder{color:#5F5A52}.ds-field input:focus{outline:2px solid #15171A;outline-offset:1px}"
+      "description": "Secondary action such as Details or Save; on state turns ink.",
+      "html": "<button class=\"ds-btn-line\">Save</button> <button class=\"ds-btn-line is-on\">Saved</button>",
+      "css": ".ds-btn-line{min-height:44px;padding:0 18px;border:1px solid rgba(36,27,23,.16);border-radius:999px;background:#fff;color:#241B17;font-family: 'Figtree', system-ui, sans-serif;font-weight:700;font-size:15px;cursor:pointer} .ds-btn-line:hover{background:#FFFBF5;border-color:rgba(36,27,23,.28)} .ds-btn-line:focus-visible{outline:2.5px solid #7B1E3A;outline-offset:3px} .ds-btn-line:active{transform:scale(.96)} .ds-btn-line.is-on{background:#241B17;border-color:#241B17;color:#FFFBF5}"
     },
     {
       "name": "Filter Chip",
       "kind": "chip",
-      "refersTo": "chip",
-      "description": "Cuisine filter; selected inverts to ink.",
-      "html": "<div class=\"ds-chips\"><button class=\"is-on\">All</button><button>Italian</button><button>Thai</button></div>",
-      "css": ".ds-chips{display:flex;gap:8px}.ds-chips button{min-height:36px;padding:0 14px;border:1px solid #15171A;border-radius:3px;background:#FBFAF6;color:#15171A;font:700 14px \"Public Sans\",system-ui,sans-serif;cursor:pointer}.ds-chips button:hover:not(.is-on){background:#F4F1EB}.ds-chips button.is-on{background:#15171A;color:#FBFAF6}.ds-chips button:focus-visible{outline:2px solid #15171A;outline-offset:3px}"
+      "refersTo": "filter-chip",
+      "description": "Frosted glass chip with a count, floating over the map.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/></svg> Hot <span>2</span></button><button class=\"ds-chip is-on\">All <span>6</span></button></div>",
+      "css": ".ds-chips{display:flex;gap:7px;padding:16px;background:#E6DAC7} .ds-chip{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 13px;border:0;border-radius:999px;background:rgba(255,251,245,.74);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 6px 16px -8px rgba(36,27,23,.4),inset 0 0 0 1px rgba(255,255,255,.6);font-family: 'Figtree', system-ui, sans-serif;font-weight:700;font-size:13.5px;color:#241B17;cursor:pointer} .ds-chip svg{width:16px;height:16px;color:#FF5A1F} .ds-chip span{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:rgba(36,27,23,.08);font-size:11.5px} .ds-chip:focus-visible{outline:2.5px solid #7B1E3A;outline-offset:3px} .ds-chip:active{transform:scale(.95)} .ds-chip.is-on{background:#241B17;color:#FFFBF5} .ds-chip.is-on span{background:rgba(255,255,255,.18)}"
     },
     {
-      "name": "Placard",
-      "kind": "card",
-      "refersTo": "placard",
-      "description": "The window notice: status band, name, Wait/Food/Service grid, posted line with the SAMPLE stamp.",
-      "html": "<article class=\"ds-placard\"><header class=\"ds-band\"><b>Filling up</b><span>Tonight</span></header><div class=\"ds-head\"><h2>Delfina</h2><p>Cal-Italian trattoria · 4 min walk</p></div><dl class=\"ds-grid\"><div><dt>Wait</dt><dd><i style=\"background:#F1B807\"></i>25<small>min</small></dd></div><div><dt>Food</dt><dd><i style=\"background:#17834A\"></i>4.6</dd></div><div><dt>Service</dt><dd><i style=\"background:#F1B807\"></i>3.9</dd></div></dl><footer class=\"ds-foot\"><span>Posted 4 min ago · 6 reports</span><span class=\"ds-stamp\">Sample</span></footer></article>",
-      "css": ".ds-placard{width:360px;background:#FBFAF6;border:1.5px solid #15171A;border-radius:4px;box-shadow:0 1px 0 rgba(21,23,26,.18),0 10px 22px -12px rgba(21,23,26,.45);overflow:hidden;color:#15171A;font:400 15px/1.5 \"Public Sans\",system-ui,sans-serif}.ds-band{display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px 10px;border-bottom:1.5px solid #15171A;background:#F1B807;color:#15171A}.ds-band b{font:900 36px/.86 Archivo,\"Arial Narrow\",sans-serif;font-stretch:68%;text-transform:uppercase}.ds-band span{font:700 12px/1.2 \"Public Sans\",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}.ds-head{padding:12px 14px 10px}.ds-head h2{margin:0;font:800 26px/1.05 Archivo,\"Arial Narrow\",sans-serif;font-stretch:96%}.ds-head p{margin:4px 0 0;font-size:13.5px;color:#5F5A52}.ds-grid{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-top:1px solid #15171A}.ds-grid div{padding:9px 12px 10px;border-right:1px solid #15171A}.ds-grid div:last-child{border-right:0}.ds-grid dt{font:700 12px/1.2 \"Public Sans\",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5F5A52}.ds-grid dd{display:flex;align-items:center;gap:7px;margin:4px 0 0;font:900 30px/1 Archivo,\"Arial Narrow\",sans-serif;font-stretch:80%;font-variant-numeric:tabular-nums}.ds-grid i{width:10px;height:10px;border-radius:2px}.ds-grid small{font-size:13px;font-weight:700;align-self:flex-end}.ds-foot{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-top:1px solid #15171A;font-size:13px;color:#5F5A52}.ds-stamp{display:inline-block;padding:3px 7px 2px;border:1.5px solid #D63A2B;border-radius:2px;color:#A32A1E;font:800 11px/1.2 Archivo,\"Arial Narrow\",sans-serif;font-stretch:110%;letter-spacing:.12em;text-transform:uppercase;rotate:-3deg}"
-    },
-    {
-      "name": "Map Pin",
-      "kind": "custom",
-      "refersTo": "placard-band-bad",
-      "description": "Rectangular placard pin with name and value cells and the Pin shadow; never a round pin.",
-      "html": "<button class=\"ds-pin\"><span>Pizzeria D.</span><span class=\"v\">50m</span></button>",
-      "css": ".ds-pin{display:inline-flex;align-items:center;padding:0;border:1.5px solid #15171A;border-radius:3px;background:#D63A2B;color:#fff;font:800 13.5px/1 Archivo,\"Arial Narrow\",sans-serif;font-stretch:92%;box-shadow:0 1px 0 rgba(21,23,26,.3),0 6px 12px -6px rgba(21,23,26,.5);cursor:pointer;transition:scale 200ms cubic-bezier(.16,1,.3,1)}.ds-pin span{padding:6px 8px}.ds-pin .v{border-left:1px solid currentColor;font-variant-numeric:tabular-nums}.ds-pin:hover{scale:1.06}.ds-pin:focus-visible{outline:3px solid #2B6BE0;outline-offset:2px}"
-    },
-    {
-      "name": "Notice Row",
-      "kind": "custom",
-      "refersTo": "notice-chip",
-      "description": "Nearby list row: status chip, name, status and score line, inside one ink-ruled list.",
-      "html": "<div class=\"ds-list\"><button class=\"ds-row\"><span class=\"chip\">No wait</span><span class=\"copy\"><b>Base Camp</b><small>Flowing · Food 4.3 · Service 4.4</small></span></button><button class=\"ds-row\"><span class=\"chip\" style=\"background:#F1B807;color:#15171A\">25m</span><span class=\"copy\"><b>Delfina</b><small>Filling up · Food 4.6 · Service 3.9</small></span></button></div>",
-      "css": ".ds-list{width:360px;border:1px solid #15171A;border-radius:4px;background:#FBFAF6;overflow:hidden}.ds-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-bottom:1px solid #C3BDB1;background:none;text-align:left;cursor:pointer;font:400 15px \"Public Sans\",system-ui,sans-serif;color:#15171A;transition:background-color 140ms ease}.ds-row:last-child{border-bottom:0}.ds-row:hover{background:#F4F1EB}.ds-row:focus-visible{outline:2px solid #15171A;outline-offset:-2px}.ds-row .chip{min-width:64px;padding:6px 6px 5px;border-radius:3px;background:#17834A;color:#fff;text-align:center;font:800 14px/1 Archivo,\"Arial Narrow\",sans-serif;font-stretch:88%}.ds-row .copy{display:grid;gap:2px}.ds-row small{font-size:13px;color:#5F5A52}"
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field with a wine focus halo.",
+      "html": "<label class=\"ds-field\"><span>Favourite dish</span><input placeholder=\"What should people order?\"></label>",
+      "css": ".ds-field{display:grid;gap:6px;font-family: 'Figtree', system-ui, sans-serif;} .ds-field span{font-weight:700;font-size:13px;color:#57473F} .ds-field input{min-height:46px;padding:11px 14px;border:1px solid rgba(36,27,23,.16);border-radius:13px;background:#fff;color:#241B17;font:inherit;font-size:16px} .ds-field input:focus{outline:none;border-color:#7B1E3A;box-shadow:0 0 0 4px rgba(123,30,58,.14)}"
     },
     {
       "name": "Tab Bar",
       "kind": "nav",
-      "refersTo": "tabbar",
-      "description": "Phone bottom navigation; the active tab is ink with a 3px top bar.",
-      "html": "<nav class=\"ds-tabs\"><button class=\"is-active\">Map</button><button>Places</button><button>Circle</button><button>My visits</button><button>You</button></nav>",
-      "css": ".ds-tabs{display:flex;width:390px;background:#FBFAF6;border-top:1px solid #15171A}.ds-tabs button{flex:1;position:relative;padding:12px 0;border:0;background:none;font:700 12px/1 \"Public Sans\",system-ui,sans-serif;color:#5F5A52;cursor:pointer}.ds-tabs button:hover{color:#15171A}.ds-tabs button.is-active{color:#15171A}.ds-tabs button.is-active::before{content:\"\";position:absolute;left:22%;right:22%;top:-1px;height:3px;background:#15171A}.ds-tabs button:focus-visible{outline:2px solid #15171A;outline-offset:-3px}"
+      "refersTo": "tab-bar",
+      "description": "Floating phone tab bar with the raised wine Report disc in the centre.",
+      "html": "<nav class=\"ds-tabbar\"><button class=\"is-active\">Map</button><button>Places</button><button class=\"ds-tab-report\"><span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 11 18-5v12L3 14v-3z\"/><path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/></svg></span>Report</button><button>Circle</button><button>Visits</button><button>You</button></nav>",
+      "css": ".ds-tabbar{display:grid;grid-template-columns:repeat(6,1fr);align-items:center;height:68px;margin:40px 12px 12px;padding:0 4px;border-radius:26px;background:rgba(255,251,245,.9);box-shadow:0 2px 6px rgba(36,27,23,.08),0 18px 40px -14px rgba(36,27,23,.38);font-family: 'Figtree', system-ui, sans-serif;} .ds-tabbar button{display:grid;justify-items:center;gap:3px;min-height:56px;align-content:center;border:0;background:none;border-radius:18px;color:#6E5E55;font:700 11.5px/1 'Figtree',sans-serif;cursor:pointer} .ds-tabbar button:hover{color:#241B17} .ds-tabbar button:focus-visible{outline:2.5px solid #7B1E3A;outline-offset:3px} .ds-tabbar button.is-active{color:#7B1E3A;background:#F6E1E6} .ds-tab-report span{display:grid;place-items:center;width:60px;height:60px;margin-top:-30px;border-radius:50%;color:#FFD0A8;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.35) 0 12%,transparent 42%),linear-gradient(160deg,#A12F55,#7B1E3A);box-shadow:0 0 0 4px #FFFBF5,0 2px 4px rgba(123,30,58,.2),0 12px 24px -10px rgba(123,30,58,.6);transition:transform 220ms cubic-bezier(.34,1.56,.64,1)} .ds-tabbar .ds-tab-report{color:#241B17} .ds-tab-report:hover span{transform:translateY(-2px) rotate(-6deg)} .ds-tab-report:active span{transform:scale(.92)}"
+    },
+    {
+      "name": "Peek Card",
+      "kind": "card",
+      "refersTo": "peek-card",
+      "description": "Frosted card over the map for the selected place, with address, chips, Directions and Report.",
+      "html": "<div class=\"ds-peek\"><span class=\"ds-peek-sticker\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/></svg></span><div class=\"ds-peek-copy\"><b>Delfina</b><small><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg> 3621 18th Street</small><span class=\"ds-peek-chips\"><i class=\"hot\">Hot</i><i>25 min</i><i class=\"smp\">Sample</i></span></div><div class=\"ds-peek-actions\"><button aria-label=\"Directions\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg></button><button class=\"rep\" aria-label=\"Report\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 11 18-5v12L3 14v-3z\"/><path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/></svg></button></div></div>",
+      "css": ".ds-peek{display:flex;align-items:center;gap:12px;margin:12px;padding:10px 10px 10px 12px;border-radius:24px;background:rgba(255,251,245,.93);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 2px 6px rgba(36,27,23,.08),0 18px 40px -14px rgba(36,27,23,.38);font-family: 'Figtree', system-ui, sans-serif;color:#241B17} .ds-peek-sticker{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;background:radial-gradient(circle at 32% 24%, rgba(255,255,255,.62) 0 12%, rgba(255,255,255,0) 40%),linear-gradient(160deg,#FFB43C,#FF5A1F);box-shadow:0 0 0 3px #fff,0 7px 12px -5px rgba(36,27,23,.5)} .ds-peek-copy{flex:1;display:grid;gap:4px;min-width:0} .ds-peek-copy b{font-family: 'Instrument Serif', Georgia, serif;font-weight:400;font-size:23px;line-height:1} .ds-peek-copy small{display:flex;gap:4px;align-items:center;color:#57473F;font-size:12.5px;font-weight:600} .ds-peek-copy small svg{color:#7B1E3A} .ds-peek-chips{display:flex;gap:5px} .ds-peek-chips i{font-style:normal;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:#EADFCF;font-weight:700;font-size:11.5px;color:#57473F} .ds-peek-chips i.hot{background:#FFE8D6;color:#B8430F} .ds-peek-chips i.smp{border:1px dashed #E3A097;background:#FCECE8;color:#AE2331;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800} .ds-peek-actions{display:flex;flex-direction:column;gap:6px} .ds-peek-actions button{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#2F6FE4;box-shadow:inset 0 0 0 1px rgba(36,27,23,.16);cursor:pointer} .ds-peek-actions button.rep{color:#FFD0A8;background:linear-gradient(160deg,#A12F55,#7B1E3A);box-shadow:0 2px 4px rgba(123,30,58,.2),0 12px 24px -10px rgba(123,30,58,.6)} .ds-peek-actions button:focus-visible{outline:2.5px solid #7B1E3A;outline-offset:3px} .ds-peek-actions button:active{transform:scale(.92)}"
+    },
+    {
+      "name": "Place Card",
+      "kind": "card",
+      "refersTo": "place-card",
+      "description": "One flat cream card with a verdict tint wash and hairline-separated sections.",
+      "html": "<article class=\"ds-place\"><header><span class=\"ds-place-sticker\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/></svg></span><div><h2>Delfina</h2><p class=\"ds-verdict\"><b>Hot tonight</b> Busy</p></div></header><p class=\"ds-addr\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg><span><b>3621 18th Street</b><small>4 min walk · Mission, SF</small></span></p><dl class=\"ds-stats\"><div><dt>Wait</dt><dd>25<small>min</small></dd></div><div><dt>Food</dt><dd>4.6</dd></div><div><dt>Service</dt><dd>4.4</dd></div></dl><p class=\"ds-foot\">Tonight · 12 min ago · 9 reports <span class=\"ds-stamp\">Sample</span></p></article>",
+      "css": ".ds-place{display:grid;padding:20px;border-radius:30px;background:linear-gradient(180deg,#FFE8D6 0,#FFFBF5 170px);box-shadow:0 1px 2px rgba(36,27,23,.06),0 14px 34px -16px rgba(36,27,23,.28);font-family: 'Figtree', system-ui, sans-serif;color:#241B17;max-width:420px} .ds-place>*+*{margin-top:16px;padding-top:16px;border-top:1px solid rgba(36,27,23,.09)} .ds-place>header+*{border-top:0;padding-top:0;margin-top:18px} .ds-place header{display:flex;gap:16px;align-items:center} .ds-place-sticker{display:inline-grid;place-items:center;width:58px;height:58px;margin:4px;border-radius:50%;color:#fff;background:radial-gradient(circle at 32% 24%, rgba(255,255,255,.62) 0 12%, rgba(255,255,255,0) 40%),linear-gradient(160deg,#FFB43C,#FF5A1F);box-shadow:0 0 0 4px #fff,0 7px 12px -5px rgba(36,27,23,.5)} .ds-place-sticker svg{width:30px;height:30px} .ds-place h2{margin:0;font-family: 'Instrument Serif', Georgia, serif;font-weight:400;font-size:36px;line-height:1;letter-spacing:-.01em} .ds-verdict{margin:6px 0 0;display:flex;gap:10px;align-items:center;font-weight:700;font-size:13.5px;color:#57473F} .ds-verdict b{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.7);color:#B8430F} .ds-addr{display:flex;gap:10px;margin:0} .ds-addr svg{color:#7B1E3A;margin-top:2px} .ds-addr span{display:grid} .ds-addr small{color:#6E5E55;font-size:13px} .ds-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0} .ds-stats div{padding:0 12px} .ds-stats div:first-child{padding-left:0} .ds-stats div+div{border-left:1px solid rgba(36,27,23,.09)} .ds-stats dt{font:800 11px/1 'Figtree',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#6E5E55} .ds-stats dd{margin:4px 0 0;font-family: 'Instrument Serif', Georgia, serif;font-size:36px;line-height:1} .ds-stats dd small{font-family: 'Figtree', system-ui, sans-serif;font-weight:700;font-size:12px;color:#6E5E55;margin-left:3px} .ds-foot{display:flex;justify-content:space-between;align-items:center;margin:0;color:#6E5E55;font-size:13px} .ds-stamp{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;border:1px dashed #E3A097;background:#FCECE8;color:#AE2331;font:800 10px/1 'Figtree',sans-serif;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-2deg)}"
+    },
+    {
+      "name": "SAMPLE Stamp",
+      "kind": "chip",
+      "refersTo": "source-stamp",
+      "description": "Tilted dashed stamp on every surface showing sample data; your own report swaps to wine.",
+      "html": "<span class=\"ds-stamp\">Sample</span> <span class=\"ds-stamp is-yours\">Your report</span>",
+      "css": ".ds-stamp{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;border:1px dashed #E3A097;background:#FCECE8;color:#AE2331;font:800 10px/1 'Figtree',sans-serif;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-2deg);margin:8px} .ds-stamp.is-yours{border:0;background:linear-gradient(160deg,#A12F55,#7B1E3A);color:#FFF6EC}"
     }
   ],
   "narrative": {
-    "northStar": "The Window Placard",
-    "overview": "Every restaurant posts tonight's notice in its window, and every new report re-issues it. The system is a street of posted paper: a sidewalk-concrete ground, card-stock notices with a soft paper shadow, everything ruled in ink, and one loud status band at the top of each notice that you can read from across the room. The map is a wall of those placards in miniature; the selected place gets the full notice.\n\nDensity is operational, not editorial. Numbers are big and condensed, copy is short and plain, and status colour is reserved for the one job of saying how a place is doing right now. Everything else is ink on paper. The world refuses the category default of round pins, a rounded bottom sheet and star chips: pins are rectangular placards hung off a dot, scores are numbered 1 to 5 strips, and the only rotated, printed element is the rubber SAMPLE stamp.\n\nThis file supersedes `ideas.md`, which describes the retired \"Neighbourhood Field Notes\" world.",
+    "northStar": "Sticker Night",
+    "overview": "Tonight in the Mission is a sticker map you want to play with. Every restaurant is a glossy round sticker with a white rim. Its colour and face say how the night is going: a flame for hot, a smile for a good night, a flat face for mixed, a frown for a rough night. Its size says how busy it is. Friends show up as small avatar bubbles on the pins. You should be able to spot the biggest flame and the red frowns without reading a word.\n\nThe ground is warm oat, the cards are soft cream, the ink is espresso, and one deep wine colour belongs to Report and the brand. Controls float over the map as frosted glass pills. Names, titles and big figures are set in Instrument Serif, which gives the app a dressed-up evening feel without turning serious. Everything you operate is set in Figtree. The mood is a nice night out, not a luxury menu and not a review site.\n\nThe world refuses two things. It refuses the boxy ruled-card grid of the previous build: there are no ink rules and no boxes inside boxes, only hairline warm dividers. It refuses the white card with red stars of the category review app: there are no star ratings anywhere. Reporting is a game. Each report slaps a sticker onto the place and lands a reward sticker with points, a streak and badges.",
     "keyCharacteristics": [
-      "Concrete ground, card-stock surfaces, ink text and ink rules.",
-      "Status hue (green, amber, red, grey) quarantined to placards, pins, status chips, swatches and score strips.",
-      "Archivo across its width axis: condensed caps for status words and figures, wide for the wordmark; Public Sans for operational copy.",
-      "1px ink rules for structure, 1.5px ink outlines for posted objects, soft offset paper shadows for lift.",
-      "A rubber-stamp SAMPLE mark on every surface showing sample data.",
-      "Re-issue motion: notices and pins stamp in with a short overshoot when the lens, window or a report changes them."
+      "Warm oat ground, cream surfaces, espresso ink, one wine accent.",
+      "Verdict stickers carry the night: hue and face for the verdict, size for busyness.",
+      "Verdict colour lives only in stickers, verdict chips, stat dots and tints.",
+      "Instrument Serif for names, titles and figures; Figtree for controls and copy.",
+      "Frosted glass pills float over the map; cards sit on soft ambient shadows.",
+      "Generous radii everywhere: pills, 26px cards, 30px hero surfaces.",
+      "Hairline warm dividers (9% ink) instead of rules or nested boxes.",
+      "A dashed, slightly tilted SAMPLE stamp on every surface that shows sample data.",
+      "Pop motion: stickers slap in with an overshoot and settle."
     ],
     "rules": [
       {
-        "name": "The Quarantine Rule",
-        "body": "Status colour (good, mid, bad, none) appears only in placard bands, map pins, status chips, swatches and score strips or pips. Navigation, buttons, headings, panels and decoration stay ink on paper. If a surface is not saying how a place is doing, it does not get a status hue.",
+        "name": "The Sticker Owns Colour Rule",
+        "body": "Verdict hues appear only in stickers, verdict chips, stat dots, row state words and card tints. A button, heading or panel is never green, amber or red to decorate.",
         "section": "colors"
       },
       {
-        "name": "The Amber Carries Ink Rule",
-        "body": "Text on `mid` is always `ink`. Text on `good` and `bad` is white. Text-sized status words on paper use `good-text` or `stamp-red`, never the band colours.",
+        "name": "The One Wine Rule",
+        "body": "Wine means Report, the brand, or your own choice. It never colours a verdict, and nothing else is wine.",
         "section": "colors"
       },
       {
-        "name": "The Width Axis Rule",
-        "body": "Hierarchy in Archivo is set by width as much as size: condensed (68 to 84%) for status and figures, near-normal (88 to 96%) for names and headings, wide (110 to 118%) for the wordmark and stamp.",
+        "name": "The Serif Speaks, The Sans Works Rule",
+        "body": "If it is a name, a heading or a number you read from across the table, it is Instrument Serif. If you tap it or scan it as meta, it is Figtree.",
         "section": "typography"
       },
       {
-        "name": "The Label Is Data Rule",
-        "body": "Uppercase tracked labels name the number or cell they sit on. Nothing above a heading: no eyebrows, no kickers.",
+        "name": "The No Eyebrow Rule",
+        "body": "No small label sits above a heading. The verdict line sits under the place name, and data labels name figures, not sections.",
         "section": "typography"
       },
       {
-        "name": "The Paper Shadow Rule",
-        "body": "Structure is drawn with 1px ink rules and soft, blurred, offset paper shadows. Never a hard, unblurred block shadow.",
+        "name": "The Gloss Rule",
+        "body": "Only stickers, the Report disc and button, earned badge seals, streak steps and the brand mark get the glossy treatment: a radial highlight at 32% 24% over a 160 degree gradient. Cards and controls stay matte.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Flat Card Rule",
+        "body": "The place card is one surface. Its sections are separated by hairlines and space, never by nested white boxes. Only the service alert keeps its own tinted, rounded panel.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep status colour inside placard bands, map pins, status chips, swatches and score strips or pips.",
-      "Do put a SAMPLE stamp on every surface that shows sample data: the placard footer, the nearby list heading, each place row, and the map frame.",
-      "Do show scores as numbered 1 to 5 segmented strips for input and five pips or a numeric value with a swatch for reading.",
-      "Do draw structure with 1px ink rules and lift posted objects with the soft offset Paper shadow.",
-      "Do set status words and figures in condensed Archivo and operational copy in Public Sans.",
-      "Do use the unissued grey placard as the empty state.",
-      "Do keep text on amber in ink."
+      "**Do** let the sticker carry the verdict: hue and face for the night, size for how busy.",
+      "**Do** use only the crowd-report status words: Hot, Good night, Mixed, Rough night, No reports. Busyness words are Quiet, Steady, Busy.",
+      "**Do** show the address on every place card, peek card and row.",
+      "**Do** keep Report one tap away everywhere: the raised wine disc in the phone tab bar, the top-bar Report button from 960px, the Report button on every place card and peek card.",
+      "**Do** put a SAMPLE stamp on every surface that shows sample data, and say plainly that sample conditions are not real opinions of these restaurants.",
+      "**Do** label sample friends as SAMPLE. They are fictional people.",
+      "**Do** show only the viewer's own tips and picks until a server provides verified ones.",
+      "**Do** separate place card sections with hairlines (rgba 36, 27, 23 at 9%) and space.",
+      "**Do** set names, headings and figures in Instrument Serif, and controls in Figtree.",
+      "**Do** keep every target at least 44px, and honour reduced motion by cutting animations to a single frame."
     ],
     "donts": [
-      "Don't use eyebrows or kickers above headings.",
-      "Don't use star ratings, star icons or star chips anywhere.",
-      "Don't use hard, unblurred offset block shadows.",
-      "Don't colour navigation, headings, buttons or decorative fills with status hues.",
-      "Don't use round map pins or a rounded bottom sheet with star chips.",
-      "Don't present sample signals without a stamp, or as opinions about the real restaurants.",
-      "Don't use status words like PASS or CLOSED; status words are crowd-report words (Flowing, Filling up, Slammed)."
+      "**Don't** use star ratings anywhere. Scores are numbers with a coloured dot or a 1 to 5 segmented choice.",
+      "**Don't** put an eyebrow or kicker above a heading.",
+      "**Don't** present sample data as real opinions of these restaurants, or invent reviews, ratings, user counts or crowd activity beyond the labelled sample.",
+      "**Don't** nest white boxes inside the place card, or draw ink rules and outlines. That was the rejected boxy look.",
+      "**Don't** use verdict colours on buttons, headings or panels, or wine for anything but Report, the brand and your own choices.",
+      "**Don't** add hard offset shadows; every shadow is soft and pooled.",
+      "**Don't** add a loose anchor dot under map pins.",
+      "**Don't** add a second accent colour or a second display face."
     ]
   }
 }

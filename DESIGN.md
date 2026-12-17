@@ -1,401 +1,467 @@
 ---
 name: Tasteproof
-description: Live, crowd-reported restaurant notices, posted like placards in a window and re-issued by every report.
+description: Tonight in the Mission as a sticker map. Every restaurant is a glossy verdict sticker, re-issued by every report.
 colors:
-  concrete: "#E6E2DA"
-  concrete-deep: "#D6D0C4"
-  street: "#F4F1EB"
-  card: "#FBFAF6"
-  ink: "#15171A"
-  ink-hover: "#2E3136"
-  ink-2: "#45423D"
-  ink-3: "#5F5A52"
-  rule-soft: "#C3BDB1"
-  good: "#17834A"
-  good-ink: "#FFFFFF"
-  good-tint: "#DDEEE3"
-  good-text: "#126B3B"
-  mid: "#F1B807"
-  mid-ink: "#15171A"
-  mid-tint: "#FBF0C6"
-  bad: "#D63A2B"
-  bad-ink: "#FFFFFF"
-  bad-tint: "#F7DEDA"
-  stamp-red: "#A32A1E"
-  alert-red: "#B32616"
-  none: "#CFC9BE"
-  none-ink: "#3A3732"
-  you: "#2B6BE0"
-  park: "#C4C8AE"
+  oat: "#F3ECE1"
+  oat-2: "#EADFCF"
+  oat-3: "#E0D2BE"
+  cream: "#FFFBF5"
+  white: "#FFFFFF"
+  ink: "#241B17"
+  ink-hover: "#3A2E28"
+  ink-2: "#57473F"
+  ink-3: "#6E5E55"
+  line: "rgba(36, 27, 23, .09)"
+  line-2: "rgba(36, 27, 23, .16)"
+  glass: "rgba(255, 251, 245, .74)"
+  wine: "#7B1E3A"
+  wine-2: "#A12F55"
+  wine-ink: "#FFF6EC"
+  wine-tint: "#F6E1E6"
+  wine-glint: "#FFD0A8"
+  hot-1: "#FFB43C"
+  hot-2: "#FF5A1F"
+  hot-text: "#B8430F"
+  hot-tint: "#FFE8D6"
+  good-1: "#43CE85"
+  good-2: "#138A4E"
+  good-text: "#12703F"
+  good-tint: "#DDF2E4"
+  mid-1: "#FFD95E"
+  mid-2: "#EFA414"
+  mid-text: "#8A5A00"
+  mid-tint: "#FFF1CC"
+  bad-1: "#FF6E62"
+  bad-2: "#C62B3A"
+  bad-text: "#AE2331"
+  bad-tint: "#FBE1DE"
+  none-1: "#EDE4D6"
+  none-2: "#D2C3AF"
+  none-text: "#6E5E55"
+  none-tint: "#F0E8DC"
+  you: "#2F6FE4"
+  sample-wash: "#FCECE8"
+  sample-line: "#E3A097"
+  map-frame: "#E9DFCF"
+  map-ground: "#E6DAC7"
+  map-block: "#F5EEE3"
+  map-park: "#C9DDB5"
+  map-tree: "#A9C894"
+  park-ink: "#4F6B3C"
+  bart: "#2F5DA8"
 typography:
-  status:
-    fontFamily: "Archivo, Arial Narrow, sans-serif"
-    fontSize: "36px"
-    fontWeight: 900
-    lineHeight: 0.86
-    letterSpacing: "-0.005em"
-    fontVariation: "'wdth' 68"
   display:
-    fontFamily: "Archivo, Arial Narrow, sans-serif"
-    fontSize: "48px"
-    fontWeight: 900
+    fontFamily: "Instrument Serif, Iowan Old Style, Georgia, serif"
+    fontSize: "46px"
+    fontWeight: 400
     lineHeight: 0.95
-    letterSpacing: "-0.01em"
-    fontVariation: "'wdth' 84"
+    letterSpacing: "-0.015em"
+  celebration:
+    fontFamily: "Instrument Serif, Iowan Old Style, Georgia, serif"
+    fontSize: "52px"
+    fontWeight: 400
+    lineHeight: 1
   headline:
-    fontFamily: "Archivo, Arial Narrow, sans-serif"
-    fontSize: "26px"
-    fontWeight: 800
-    lineHeight: 1.05
+    fontFamily: "Instrument Serif, Iowan Old Style, Georgia, serif"
+    fontSize: "36px"
+    fontWeight: 400
+    lineHeight: 1
     letterSpacing: "-0.01em"
-    fontVariation: "'wdth' 96"
   title:
-    fontFamily: "Archivo, Arial Narrow, sans-serif"
-    fontSize: "20px"
-    fontWeight: 800
-    lineHeight: 1.1
-    fontVariation: "'wdth' 92"
+    fontFamily: "Instrument Serif, Iowan Old Style, Georgia, serif"
+    fontSize: "28px"
+    fontWeight: 400
+    lineHeight: 1.05
+  peek-name:
+    fontFamily: "Instrument Serif, Iowan Old Style, Georgia, serif"
+    fontSize: "23px"
+    fontWeight: 400
+    lineHeight: 1
   figure:
-    fontFamily: "Archivo, Arial Narrow, sans-serif"
-    fontSize: "30px"
-    fontWeight: 900
+    fontFamily: "Instrument Serif, Iowan Old Style, Georgia, serif"
+    fontSize: "36px"
+    fontWeight: 400
     lineHeight: 1
     fontFeature: "'tnum'"
-    fontVariation: "'wdth' 80"
+  quote:
+    fontFamily: "Instrument Serif, Iowan Old Style, Georgia, serif"
+    fontSize: "19px"
+    fontWeight: 400
+    lineHeight: 1.3
   wordmark:
-    fontFamily: "Archivo, Arial Narrow, sans-serif"
-    fontSize: "22px"
-    fontWeight: 900
+    fontFamily: "Instrument Serif, Iowan Old Style, Georgia, serif"
+    fontSize: "27px"
+    fontWeight: 400
     lineHeight: 1
     letterSpacing: "-0.01em"
-    fontVariation: "'wdth' 118"
-  stamp:
-    fontFamily: "Archivo, Arial Narrow, sans-serif"
-    fontSize: "11px"
-    fontWeight: 800
-    lineHeight: 1.2
-    letterSpacing: "0.12em"
-    fontVariation: "'wdth' 110"
   body:
-    fontFamily: "Public Sans, system-ui, sans-serif"
+    fontFamily: "Figtree, system-ui, -apple-system, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.5
-  label:
-    fontFamily: "Public Sans, system-ui, sans-serif"
-    fontSize: "12px"
-    fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "0.06em"
-  button:
-    fontFamily: "Public Sans, system-ui, sans-serif"
+    fontFeature: "'tnum'"
+  control:
+    fontFamily: "Figtree, system-ui, -apple-system, sans-serif"
     fontSize: "15px"
     fontWeight: 700
     lineHeight: 1
+  chip:
+    fontFamily: "Figtree, system-ui, -apple-system, sans-serif"
+    fontSize: "13.5px"
+    fontWeight: 700
+    lineHeight: 1
+  meta:
+    fontFamily: "Figtree, system-ui, -apple-system, sans-serif"
+    fontSize: "12.5px"
+    fontWeight: 600
+    lineHeight: 1.35
+  label:
+    fontFamily: "Figtree, system-ui, -apple-system, sans-serif"
+    fontSize: "11px"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "0.09em"
+  stamp:
+    fontFamily: "Figtree, system-ui, -apple-system, sans-serif"
+    fontSize: "10px"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "0.12em"
+  tab:
+    fontFamily: "Figtree, system-ui, -apple-system, sans-serif"
+    fontSize: "11.5px"
+    fontWeight: 700
+    lineHeight: 1
 rounded:
-  hair: "2px"
-  tag: "3px"
-  base: "4px"
-  sheet: "8px"
-  full: "9999px"
+  pill: "999px"
+  hero: "30px"
+  card: "26px"
+  peek: "24px"
+  tile-lg: "22px"
+  md: "18px"
+  row: "16px"
+  tile: "14px"
+  sm: "13px"
 spacing:
-  xxs: "4px"
-  xs: "8px"
-  sm: "12px"
-  md: "14px"
+  xs: "4px"
+  sm: "8px"
+  md: "12px"
   lg: "16px"
-  xl: "24px"
-  xxl: "32px"
+  xl: "20px"
+  2xl: "24px"
 components:
+  button-report:
+    backgroundColor: "{colors.wine}"
+    textColor: "{colors.wine-ink}"
+    typography: "{typography.control}"
+    rounded: "{rounded.pill}"
+    padding: "0 18px"
+    height: "44px"
+  button-report-wide:
+    backgroundColor: "{colors.wine}"
+    textColor: "{colors.wine-ink}"
+    rounded: "{rounded.pill}"
+    height: "54px"
+    width: "100%"
   button-ink:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.card}"
-    typography: "{typography.button}"
-    rounded: "{rounded.base}"
-    padding: "0 16px"
+    textColor: "{colors.cream}"
+    typography: "{typography.control}"
+    rounded: "{rounded.pill}"
+    padding: "0 18px"
     height: "44px"
   button-ink-hover:
     backgroundColor: "{colors.ink-hover}"
-  button-ink-disabled:
-    backgroundColor: "{colors.rule-soft}"
-    textColor: "{colors.ink-2}"
-  button-ink-wide:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.card}"
-    rounded: "{rounded.base}"
-    height: "52px"
-    width: "100%"
   button-line:
-    backgroundColor: "{colors.card}"
+    backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.base}"
-    padding: "0 16px"
+    typography: "{typography.control}"
+    rounded: "{rounded.pill}"
+    padding: "0 18px"
     height: "44px"
-  button-line-hover:
-    backgroundColor: "{colors.street}"
   button-line-on:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.card}"
-  segmented-on:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.card}"
-    height: "40px"
-  field:
-    backgroundColor: "{colors.card}"
+    textColor: "{colors.cream}"
+  button-icon:
+    backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.base}"
-    padding: "10px 12px"
+    rounded: "{rounded.pill}"
+    size: "44px"
+  tile-button:
+    backgroundColor: "{colors.oat}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.tile}"
+    padding: "0 10px"
     height: "44px"
-  chip:
-    backgroundColor: "{colors.card}"
+  filter-chip:
+    backgroundColor: "{colors.glass}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.tag}"
-    padding: "0 14px"
-    height: "36px"
-  chip-on:
+    typography: "{typography.chip}"
+    rounded: "{rounded.pill}"
+    padding: "0 13px"
+    height: "40px"
+  filter-chip-on:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.card}"
-  placard:
-    backgroundColor: "{colors.card}"
+    textColor: "{colors.cream}"
+  segmented:
+    backgroundColor: "{colors.oat-2}"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.pill}"
+    padding: "4px"
+  segmented-on:
+    backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.base}"
-  placard-band-good:
-    backgroundColor: "{colors.good}"
-    textColor: "{colors.good-ink}"
-    typography: "{typography.status}"
-    padding: "12px 14px 10px"
-  placard-band-mid:
-    backgroundColor: "{colors.mid}"
-    textColor: "{colors.mid-ink}"
-    typography: "{typography.status}"
-    padding: "12px 14px 10px"
-  placard-band-bad:
-    backgroundColor: "{colors.bad}"
-    textColor: "{colors.bad-ink}"
-    typography: "{typography.status}"
-    padding: "12px 14px 10px"
-  placard-band-none:
-    backgroundColor: "{colors.none}"
-    textColor: "{colors.none-ink}"
-    typography: "{typography.status}"
-    padding: "12px 14px 10px"
-  notice-chip:
-    rounded: "{rounded.tag}"
-    padding: "6px 6px 5px"
-    width: "64px"
-  sample-stamp:
-    textColor: "{colors.stamp-red}"
+  input:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "11px 14px"
+    height: "46px"
+  map-pin-label:
+    backgroundColor: "{colors.glass}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    height: "24px"
+  map-pin-label-selected:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.cream}"
+  peek-card:
+    backgroundColor: "{colors.cream}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.peek}"
+    padding: "10px 10px 10px 12px"
+  place-card:
+    backgroundColor: "{colors.cream}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.hero}"
+    padding: "20px"
+  notice-list:
+    backgroundColor: "{colors.cream}"
+    rounded: "{rounded.card}"
+    padding: "6px"
+  source-stamp:
+    backgroundColor: "{colors.sample-wash}"
+    textColor: "{colors.bad-text}"
     typography: "{typography.stamp}"
-    rounded: "{rounded.hair}"
-    padding: "3px 7px 2px"
-  sample-stamp-yours:
-    backgroundColor: "{colors.mid}"
+    rounded: "{rounded.pill}"
+    padding: "0 9px"
+    height: "22px"
+  source-stamp-yours:
+    backgroundColor: "{colors.wine}"
+    textColor: "{colors.wine-ink}"
+  points-pill:
+    backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
-  panel:
-    backgroundColor: "{colors.card}"
-    rounded: "{rounded.base}"
-    padding: "16px"
-  topbar:
-    backgroundColor: "{colors.card}"
-    height: "64px"
-    padding: "0 16px"
-  tabbar:
-    backgroundColor: "{colors.card}"
+    rounded: "{rounded.pill}"
+    padding: "0 12px 0 5px"
+    height: "38px"
+  tab-bar:
+    backgroundColor: "{colors.cream}"
     textColor: "{colors.ink-3}"
+    typography: "{typography.tab}"
+    rounded: "{rounded.card}"
+    height: "68px"
+  tab-active:
+    backgroundColor: "{colors.wine-tint}"
+    textColor: "{colors.wine}"
+  tab-report-disc:
+    backgroundColor: "{colors.wine}"
+    textColor: "{colors.wine-glint}"
+    rounded: "{rounded.pill}"
+    size: "60px"
+  verdict-tile:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.tile-lg}"
+    padding: "14px 4px 12px"
+  sheet:
+    backgroundColor: "{colors.cream}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.hero}"
+    padding: "26px 18px 22px"
 ---
 
-<!-- Supersedes the retired "Neighbourhood Field Notes" world described in ideas.md. That file is kept for history only; it is not design authority. -->
+<!-- Replaces the retired "Window Placard" world (concrete ground, ink rules, Archivo, boxy placards). The user rejected it as too boxy. ideas.md and its "Neighbourhood Field Notes" world are history only, not design authority. -->
 
 # Design System: Tasteproof
 
 ## Overview
 
-**Creative North Star: "The Window Placard"**
+**Creative North Star: "Sticker Night"**
 
-Every restaurant posts tonight's notice in its window, and every new report re-issues it. The system is a street of posted paper: a sidewalk-concrete ground, card-stock notices with a soft paper shadow, everything ruled in ink, and one loud status band at the top of each notice that you can read from across the room. The map is a wall of those placards in miniature; the selected place gets the full notice.
+Tonight in the Mission is a sticker map you want to play with. Every restaurant is a glossy round sticker with a white rim. Its colour and face say how the night is going: a flame for hot, a smile for a good night, a flat face for mixed, a frown for a rough night. Its size says how busy it is. Friends show up as small avatar bubbles on the pins. You should be able to spot the biggest flame and the red frowns without reading a word.
 
-The map reads at a glance, like Waze. Each pin's colour and face say how the night is going (good, mixed, rough, or a flame for hot), and its size says how busy it is. You should not need to read a word to spot the popular place and the one having a rough night. One obvious Report button sits in the middle of the tab bar, and every report earns points, streaks and badges in the spirit of Foursquare check-ins.
+The ground is warm oat, the cards are soft cream, the ink is espresso, and one deep wine colour belongs to Report and the brand. Controls float over the map as frosted glass pills. Names, titles and big figures are set in Instrument Serif, which gives the app a dressed-up evening feel without turning serious. Everything you operate is set in Figtree. The mood is a nice night out, not a luxury menu and not a review site.
 
-Density is operational, not editorial. Numbers are big and condensed, copy is short and plain, and status colour is reserved for the one job of saying how a place is doing right now. Everything else is ink on paper. The world refuses the category default of round pins, a rounded bottom sheet and star chips: pins are rectangular placards hung off a dot, scores are numbered 1 to 5 strips, and the only rotated, printed element is the rubber SAMPLE stamp.
-
-This file supersedes `ideas.md`, which describes the retired "Neighbourhood Field Notes" world.
+The world refuses two things. It refuses the boxy ruled-card grid of the previous build: there are no ink rules and no boxes inside boxes, only hairline warm dividers. It refuses the white card with red stars of the category review app: there are no star ratings anywhere. Reporting is a game. Each report slaps a sticker onto the place and lands a reward sticker with points, a streak and badges.
 
 **Key Characteristics:**
-- Concrete ground, card-stock surfaces, ink text and ink rules.
-- Status hue (green, amber, red, grey, plus hot orange) quarantined to placards, pins, status tiles, verdict tiles, swatches and score strips.
-- Verdict before data: a face icon and one word (Hot, Good night, Mixed, Rough night) lead every place; size and a 3-bar meter show busyness.
-- An address on every place card and row.
-- One Report action, always one tap away: the raised disc in the tab bar.
-- Archivo across its width axis: condensed caps for status words and figures, wide for the wordmark; Public Sans for operational copy.
-- 1px ink rules for structure, 1.5px ink outlines for posted objects, soft offset paper shadows for lift.
-- A rubber-stamp SAMPLE mark on every surface showing sample data.
-- Re-issue motion: notices and pins stamp in with a short overshoot when the lens, window or a report changes them.
+- Warm oat ground, cream surfaces, espresso ink, one wine accent.
+- Verdict stickers carry the night: hue and face for the verdict, size for busyness.
+- Verdict colour lives only in stickers, verdict chips, stat dots and tints.
+- Instrument Serif for names, titles and figures; Figtree for controls and copy.
+- Frosted glass pills float over the map; cards sit on soft ambient shadows.
+- Generous radii everywhere: pills, 26px cards, 30px hero surfaces.
+- Hairline warm dividers (9% ink) instead of rules or nested boxes.
+- A dashed, slightly tilted SAMPLE stamp on every surface that shows sample data.
+- Pop motion: stickers slap in with an overshoot and settle.
 
 ## Colors
 
-Neutral paper-and-ink ground with a three-step traffic-light status scale that lives only inside notices.
+A warm paper-and-espresso neutral set, one wine accent, and a four-hue verdict set that stays inside stickers.
 
 ### Primary
-- **Notice Ink** (`ink`): text, every structural rule, primary buttons, the selected state of segmented controls and chips, the active tab bar and top nav underline, focus outlines. Hover on ink buttons deepens to `ink-hover`.
+- **Wine** (#7B1E3A): the Report action everywhere, the brand mark, focus rings, active tab, checked switches, progress meters, your picks, and the address pin icon. Gradients run from **Wine Bright** (#A12F55) to Wine at 160 degrees. Text on wine is **Wine Cream** (#FFF6EC); the Report icon is **Wine Glint** (#FFD0A8). **Wine Tint** (#F6E1E6) is the selected wash for tabs, choices and the pick tag.
 
-### Secondary (status scale, quarantined)
-- **Flowing Green** (`good`, white `good-ink`, `good-tint`): under 10 min wait, or a score of 4 and up.
-- **Filling-up Amber** (`mid`, ink `mid-ink`, `mid-tint`): 10 to 30 min, or a middling score. Amber always carries ink text, never white.
-- **Slammed Red** (`bad`, white `bad-ink`, `bad-tint`): 30 min and up, or a poor score. `bad-tint` backs the service alert note inside a placard.
-- **No-notice Grey** (`none`, `none-ink`): no reports in the window; unissued placards and empty bands.
-
-- **Hot Orange** (`hot`, white `hot-ink`, `hot-tint`): a place that is both busy and good tonight. Flame icon, pins, band and first verdict tile only.
+### Secondary (verdict set)
+Each verdict has a sticker gradient (light to deep), a text colour for words on light grounds, and a tint for washes.
+- **Hot** (#FFB43C to #FF5A1F; text #B8430F; tint #FFE8D6): the flame sticker, the points and streak, rewards and confetti.
+- **Good night** (#43CE85 to #138A4E; text #12703F; tint #DDF2E4): the smile sticker, better trends, earned badges.
+- **Mixed** (#FFD95E to #EFA414; text #8A5A00; tint #FFF1CC): the flat-face sticker. Its icon is ink, never white.
+- **Rough night** (#FF6E62 to #C62B3A; text #AE2331; tint #FBE1DE): the frown sticker, worse trends, the service alert.
+- **No reports** (#EDE4D6 to #D2C3AF; text #6E5E55; tint #F0E8DC): the dashed-circle sticker for places with nothing yet.
 
 ### Tertiary
-- **Stamp Red** (`stamp-red`): the SAMPLE stamp's ink, the "worse" trend, and the destructive text link. Darker than `bad` so it passes as text.
-- **Alert Red** (`alert-red`): the service-struggling warning glyph inside its white flag disc.
-- **Better Green** (`good-text`): the "better" trend and positive tag lines; the text-safe partner of `good`.
-- **You Blue** (`you`): the viewer's location dot on the map, and the keyboard focus ring on map pins. Nothing else.
-- **Report Amber on Ink**: the Report button is an ink button with an amber megaphone. Amber here marks the one action, never a status.
+- **You Blue** (#2F6FE4): your location dot and its pulse, the locate button, Directions and Copy address icons, and the keyboard focus ring on map pins. Nothing else.
+- **Sample Wash** (#FCECE8) with **Sample Line** (#E3A097, dashed) and Rough text: the SAMPLE stamp only.
+- **Map set**: frame #E9DFCF, ground #E6DAC7, blocks #F5EEE3, park #C9DDB5, trees #A9C894, park name #4F6B3C, BART #2F5DA8. These colours live inside the map and nowhere else.
 
 ### Neutral
-- **Sidewalk Concrete** (`concrete`): the page ground and the report sheet ground.
-- **Deep Concrete** (`concrete-deep`): map blocks and the map frame.
-- **Street** (`street`): map streets, hover fill on ink-ruled controls, the desktop right rail, unreported pin cards.
-- **Card Stock** (`card`): every notice, panel, list, field and bar surface.
-- **Ink 2 / Ink 3** (`ink-2`, `ink-3`): secondary copy and metadata; `ink-3` is the floor for readable text.
-- **Soft Rule** (`rule-soft`): row dividers inside an ink-ruled container, and the disabled ink button.
-- **Park** (`park`): map park fill only.
+- **Oat** (#F3ECE1): the page ground, the top bar wash, tile buttons, selected rows. **Oat 2** (#EADFCF) is the segmented track and quiet chip fill. **Oat 3** (#E0D2BE) is the off switch, dashed unearned seals and disabled fills.
+- **Cream** (#FFFBF5): cards, lists, sheets, the peek card and the tab bar. **White** (#FFFFFF) is for fields, line buttons, the points pill and sticker rims.
+- **Espresso Ink** (#241B17): all primary text, ink buttons, selected chips and pin labels. Hover deepens to #3A2E28. **Ink 2** (#57473F) is secondary copy; **Ink 3** (#6E5E55) is meta text and labels.
+- **Hairline** (rgba 36, 27, 23 at 9%) divides rows and card sections; **Hairline 2** (16%) outlines fields and line buttons.
+- **Glass** (rgba 255, 251, 245 at 74%) with a 14px blur is the floating map chrome.
 
 ### Named Rules
-**The Quarantine Rule.** Status colour (good, mid, bad, none, hot) appears only in placard bands, map pins, status tiles, verdict tiles, swatches and score strips or pips. Navigation, buttons, headings, panels and decoration stay ink on paper. If a surface is not saying how a place is doing, it does not get a status hue.
+**The Sticker Owns Colour Rule.** Verdict hues appear only in stickers, verdict chips, stat dots, row state words and card tints. A button, heading or panel is never green, amber or red to decorate.
 
-**The Amber Carries Ink Rule.** Text on `mid` is always `ink`. Text on `good` and `bad` is white. Text-sized status words on paper use `good-text` or `stamp-red`, never the band colours.
+**The One Wine Rule.** Wine means Report, the brand, or your own choice. It never colours a verdict, and nothing else is wine.
 
 ## Typography
 
-**Display Font:** Archivo, variable width 62 to 125 and weight 400 to 900 (with Arial Narrow)
-**Body Font:** Public Sans 400 to 700 (with system-ui)
-
-**Character:** Archivo is the signwriter: squeezed to 68% width in heavy caps it becomes the status word on a window notice, and stretched to 118% it becomes the wordmark. Public Sans does the plain operational talking.
+**Display Font:** Instrument Serif (with Iowan Old Style, Georgia), regular weight only, italic for quotes and the park name. It carries every place name, every heading and every big number.
+**Body Font:** Figtree (with system-ui), 400 to 800, with tabular figures on by default. It carries every control, label and line of operational copy.
 
 ### Hierarchy
-- **Status** (900, 36px, 31px under 600px, line-height 0.86, width 68%, uppercase): the status word in a placard band ("FILLING UP"). Nowhere else.
-- **Display** (900, 38px, 48px from 960px, line-height 0.95, width 84%): page titles. The report sheet title uses the same voice at 32px, width 82%.
-- **Headline** (800, 26px, 23px under 600px, line-height 1.05, width 96%): the place name on a placard.
-- **Title** (800, 20px, line-height 1.1, width 92 to 94%): panel headings, place-row and visit names, empty-state titles. Section and sheet headings step down to 15 to 18px in the same voice.
-- **Figure** (900, 30px, line-height 1, width 80%, tabular): wait minutes and Food/Service values in the placard grid; profile stats at 34px. Pin cards use 800 at 12 to 13.5px, width 92%; status chips 800 at 14px, width 88%.
-- **Body** (400, 15px, line-height 1.5): operational copy. Long notes cap at 56 to 65ch.
-- **Label** (Public Sans 700, 12px, 0.06em tracking, uppercase): data labels that name a value directly below them (WAIT, FOOD, SERVICE, table headers, stat names), and the band's time-window word. Field labels are 13px 700 in sentence case.
-- **Stamp** (Archivo 800, 11px, 0.12em tracking, width 110%, uppercase): the SAMPLE stamp only.
+- **Display** (serif 400, 46px, 0.95, -0.015em; 60px from 960px): page titles.
+- **Celebration** (serif 400, 52px, 1): the reward sheet headline.
+- **Headline** (serif 400, 36px, 1, -0.01em; 30px under 360px): the place name on the place card.
+- **Title** (serif 400, 24 to 32px, about 1.05): section heads such as "Best bets tonight", panels, sheets, the report groups and Tips & picks.
+- **Peek name** (serif 400, 23px): the selected place in the map peek card.
+- **Figure** (serif 400, 36px on the card, 30px in rows, 42px on profile stats): waits, scores, points.
+- **Quote** (serif italic 400, 19px, 1.3): tips and visit notes.
+- **Wordmark** (serif 400, 27px, -0.01em): "Tasteproof" beside the mark.
+- **Body** (Figtree 400, 15px, 1.5): copy and help text, at most about 58ch.
+- **Control** (Figtree 700, 15px, 1): buttons; 16px on wide buttons.
+- **Chip** (Figtree 700, 13.5px): filter chips; 12 to 13px in segmented controls and pin labels.
+- **Meta** (Figtree 600, 12.5px): addresses under names, row state words, the map key.
+- **Label** (Figtree 800, 11px, 0.09em, uppercase): data labels such as Wait, Food, Service and table heads. They sit beside or above the figure they name, never above a heading.
+- **Stamp** (Figtree 800, 10px, 0.12em, uppercase): the SAMPLE and Your report stamps, and map street names.
 
 ### Named Rules
-**The Width Axis Rule.** Hierarchy in Archivo is set by width as much as size: condensed (68 to 84%) for status and figures, near-normal (88 to 96%) for names and headings, wide (110 to 118%) for the wordmark and stamp.
+**The Serif Speaks, The Sans Works Rule.** If it is a name, a heading or a number you read from across the table, it is Instrument Serif. If you tap it or scan it as meta, it is Figtree.
 
-**The Label Is Data Rule.** Uppercase tracked labels name the number or cell they sit on. Nothing above a heading: no eyebrows, no kickers.
+**The No Eyebrow Rule.** No small label sits above a heading. The verdict line sits under the place name, and data labels name figures, not sections.
 
 ## Layout
 
-Mobile first. Phone: a 64px sticky top bar (wordmark, neighbourhood and time, report action), a row of two segmented controls (time window and map lens), a 270 to 284px map frame, a one-line legend, then the selected placard and the nearby notice list, with a fixed bottom tab bar. From 600px, labels expand from short ("1h", "Wk") to long, and sheets become centred dialogs. From 960px, the tab bar is replaced by an inline top nav; the map page splits into a sticky full-height map column and a 420px right rail on `street`, separated by a 1px ink rule. Content pages cap at 1180px with a 360px side column when split.
+Mobile first, with three breakpoints: under 360px tightens padding and figures, 600px turns sheets into centred dialogs and widens grids, and 960px moves to desktop.
 
-Spacing runs on a tight 4px-based rhythm: 8 to 12px inside rows, 14 to 16px card padding, 16 to 24px page gutters, 32px desktop page padding. Lists are single ink-ruled containers with soft-rule row dividers, not stacks of separate cards.
+On a phone the map fills most of the screen (68svh, at least 480px, inset 10px, 30px corners). Filter chips with counts float 12px from the top, a glass time switch and locate button sit below them, and a floating peek card rests 10px above the bottom of the map. Below the map come the map key, then the full place card and the Best bets list. A slim sticky top bar (60px) holds the wordmark and the points pill. A floating tab bar (68px, inset 12px from the sides and bottom) holds six columns with the raised wine Report disc in the centre. Content leaves 116px of bottom padding for it.
+
+From 960px the top bar grows to 68px and gains the pill nav, the place and clock, and a wine Report button. The tab bar and peek card disappear. The map becomes a sticky left column at full viewport height, and a 440px right rail holds the place card and the list. Other pages use a 1180px max width with 28px by 32px padding and a 360px side column.
+
+Spacing runs on a 4px base. The common steps are 8, 12, 16 and 20px. Cards pad 20px (16px under 360px), sheets pad 26px by 18px (24px from 600px), and card sections are separated by 16px of space above a hairline.
 
 ## Elevation & Depth
 
-Mostly flat paper with ink rules. Lift is reserved for things that are posted or picked up: the placard, the earned proof card and the map pin cards cast a soft offset paper shadow; the desktop dialog sheet casts a deeper one. Panels, lists, fields and bars sit flat with a 1px ink rule.
+Soft, warm and lifted. Surfaces float on ambient espresso-tinted shadows with a negative spread so the shadow pools under the object. There are no hard offset shadows and no ink outlines.
 
 ### Shadow Vocabulary
-- **Paper** (`box-shadow: 0 1px 0 rgba(21,23,26,.18), 0 10px 22px -12px rgba(21,23,26,.45)`): placards, the earned Pizza Expert panel, the proof card.
-- **Pin** (`box-shadow: 0 1px 0 rgba(21,23,26,.3), 0 6px 12px -6px rgba(21,23,26,.5)`): map pin cards.
-- **Sheet** (`box-shadow: 0 24px 60px -20px rgba(21,23,26,.6)`): the dialog sheet from 600px.
-- **Scrim** (`rgba(21,23,26,.48)`): the overlay behind sheets.
+- **Card** (`0 1px 2px rgba(36,27,23,.06), 0 14px 34px -16px rgba(36,27,23,.28)`): cards, lists, panels, the points pill, the search field.
+- **Float** (`0 2px 6px rgba(36,27,23,.08), 0 18px 40px -14px rgba(36,27,23,.38)`): the tab bar and the peek card.
+- **Wine** (`0 2px 4px rgba(123,30,58,.2), 0 12px 24px -10px rgba(123,30,58,.6)`): every Report button and disc, and the profile avatar.
+- **Sticker** (`0 0 0 3px #fff, 0 7px 12px -5px rgba(36,27,23,.5), inset 0 -3px 6px rgba(0,0,0,.14)`): the white rim, drop and inner shade of a sticker. The rim is 2px on the smallest size and 4px on the largest.
+- **Glass chip** (`0 6px 16px -8px rgba(36,27,23,.4), inset 0 0 0 1px rgba(255,255,255,.6)`): floating map chips, the time switch and the locate button.
+- **Hairline inset** (`inset 0 0 0 1px` Hairline): quiet tiles inside sheets, such as verdict tiles and choice rows.
+- **Dialog** (`0 30px 70px -24px rgba(36,27,23,.6)`): sheets from 600px. On phones the sheet rises from the bottom with `0 -10px 40px -12px rgba(36,27,23,.4)`.
 
 ### Named Rules
-**The Paper Shadow Rule.** Structure is drawn with 1px ink rules and soft, blurred, offset paper shadows. Never a hard, unblurred block shadow.
+**The Gloss Rule.** Only stickers, the Report disc and button, earned badge seals, streak steps and the brand mark get the glossy treatment: a radial highlight at 32% 24% over a 160 degree gradient. Cards and controls stay matte.
+
+**The Flat Card Rule.** The place card is one surface. Its sections are separated by hairlines and space, never by nested white boxes. Only the service alert keeps its own tinted, rounded panel.
 
 ## Shapes
 
-Square-ish. The common corner is 4px (buttons, fields, panels, placards, map frame); tags and posted bits are 3px (pin cards, status chips, filter chips, place-row status blocks, photos); the stamp, swatches, meters and pips are 2px or less. The desktop sheet is the one 8px corner. Circles are reserved for the you-dot, map dots, avatars, the warning flag disc, check-in icon, path steps and the switch. Posted objects (placards, pins, status blocks, stamps, flags, check-in) take a 1.5px ink outline; everything structural takes 1px. Unreported pins use a dashed outline.
+Everything is round or generously rounded. Pills (999px) for buttons, chips, segmented controls, pin labels, stamps and the points pill. Hero surfaces (the map frame, the place card and sheets) are 30px. Cards and lists are 26px, the tab bar is 26px, the peek card is 24px, verdict tiles 22px, rows and inner tiles 14 to 18px, fields 13px. Stickers, avatars, the you dot and badge seals are circles. The only rotated objects are stamps, tilted -2 degrees, and stickers that tilt a few degrees on hover.
 
 ## Components
 
-### Buttons
-- **Shape:** 4px corners, 44px minimum height (52px for the full-width primary).
-- **Ink (primary):** `ink` fill, `card` text, Public Sans 700 15px.
-- **Report:** an ink button with an amber megaphone ("Report", "Report from here"). In the phone tab bar it is a 58px raised disc in the centre slot.
-- **Line (secondary):** `card` fill with a 1px ink rule; `is-on` inverts to ink (Saved).
-- **Icon:** 44px square line button; inverts when on.
-- **Hover / Active:** ink deepens to `ink-hover`; line fills to `street`; press scales to 0.97 over 120ms.
-- **Text link:** underlined 1px, thickening to 2px on hover.
-
-### Segmented Controls
-- One ink-ruled bar with ink dividers; the selected segment is solid ink with card text. Used for the time window, the map lens, wait buckets, and score input.
-- **Score strip:** five numbered segments 1 to 5 in Archivo 800 17px; the chosen segment fills with its status colour.
-
-### Chips
-- **Filter chips:** card fill, 1px ink rule, 3px corners, 36px tall, Public Sans 700 14px; selected inverts to ink.
-- **Status chip:** a 64px-wide block in the lens's status colour carrying the value ("25m", "No wait") in condensed Archivo.
-- **Fact pills:** soft-rule outline, 14px radius, for visit facts only.
-
-### Cards / Containers
-- **Corner Style:** 4px.
-- **Background:** `card` on `concrete`.
-- **Shadow Strategy:** flat with 1px ink rule; placards and proof cards use the Paper shadow and a 1.5px ink outline.
-- **Internal Padding:** 14 to 16px.
-
-### Inputs / Fields
-- **Style:** card fill, 1px ink rule, 4px corners, 44px tall, 16px text, `ink-3` placeholder.
-- **Focus:** 2px ink outline at 1px offset. Global focus is a 2px ink outline at 3px offset.
-- **Switch:** 44 by 26 ink-ruled track; checked fills ink with a card knob.
-
-### Navigation
-- **Top bar:** card, 1px ink bottom rule, wordmark in wide Archivo with the placard mark.
-- **Tab bar (phone):** card, 1px ink top rule, five icon-over-label tabs in Public Sans 700 12px `ink-3`; active turns ink with a 3px ink bar on the top edge.
-- **Top nav (960px+):** same tabs inline in 15px; active gets a 3px ink underline sitting on the bar's rule.
-
-### Placard (signature)
-The full window notice. Top to bottom: a status band in the status colour (status word left, time-window label right, 1.5px ink rule below); the place name and a cuisine, address and walk line; a three-cell Wait / Food / Service grid split by 1px ink rules, each with a swatch, a condensed figure and a trend line; an optional note (an alert note on `bad-tint` with a warning glyph when service is struggling); a footer with posted time, report count and the source stamp; then the actions. When the user's own report lands, the band wipes down (640ms) and the stamp switches to "Your report" on amber. With no notice it becomes an unissued placard with a grey band, which is also the empty-state pattern.
+### Verdict Sticker (signature)
+Glossy, round and tappable-looking. Four sizes: 20px (quiet), 32px (steady), 44px (busy) and 58px (the place card hero). The face icon is white with a faint drop shadow, except on Mixed, where it is ink. Hot pins also pulse a 2px hot ring outward every 2.2 seconds. On hover a pin sticker scales to 1.08 and tilts -4 degrees; the selected pin scales to 1.16.
 
 ### Map Pin
-A rectangular placard hung off a small ink dot, hanging above, below, left or right. A square tile in the vibe colour carries the face icon (flame, smile, meh, frown, dashed circle for no reports); the tile grows with busyness (26, 32, 40px). Beside it, the name and the wait ("25m"). A small heart badge marks a place the viewer recommended. Filters (All, Hot, Short wait, Rough) dim the pins that don't match instead of hiding them. Selected pins scale to 1.16 with a 2px ink outline. Changing filter or window re-issues every pin at once (420ms rotate-and-scale in). A one-line icon key sits under the map: Good, Mixed, Rough, Hot, Bigger = busier.
+A sticker plus a frosted name pill (24px, glass, Figtree 700 12px) with a small wait chip (oat, or hot or rough tint). Pins hang above, below, left or right of their point with no anchor dot. The selected pin's label turns ink with cream text. A wine heart marks your pick and sample friend avatars sit on the pin. Dimmed pins drop to 38% opacity and 20% saturation. On phones, unselected pins show only the sticker and the wait unless they are hot or your pick.
 
-### Verdict model
-`vibeOf` in `client/src/lib/live.ts`: rough if food or service is under 3.5; good if their average is 4.2 or more (hot when also busy); mixed otherwise. `busyness` comes from report count plus wait. Words: Hot, Good night, Mixed, Rough night, No reports. Busy words: Quiet, Steady, Busy.
+### Peek Card
+A frosted cream card floating over the bottom of the map on phones. It holds a size 2 sticker, the serif place name, the address with a pin icon, verdict and wait chips, then two 42px round buttons stacked on the right: Directions (white, blue icon) and Report (wine gradient, glint icon).
 
-### Report Sheet
-Opens from the tab-bar disc, the top-bar Report button (960px+) or "Report from here" on a placard. Top to bottom: "You're at" place and address with Change; four big verdict tiles (Great, Good, Meh, Rough) in their level colours; a wait segmented control; an "I'd recommend it" toggle; a collapsed "Add a tip, dish or photo" section (tip, your pick dish, kudos, photo). A sticky submit reads "Check in & post +N" with live points. Escape closes it.
-
-### Rewards
-Points per report: 10 base, +5 wait, +5 recommend, +5 dish, +10 tip, +10 photo, +3 per kudo. A reward sheet shows the total, a breakdown, the streak and any new badge. Badges (First report, Regular, Explorer, Tipster, Scout, Three-night streak, Pizza Expert) show progress rings on the profile. A points pill with the streak sits in the top bar.
-
-### Tips & Picks
-Each placard has a "Tips & picks" block showing the viewer's own tips and recommended dishes for that place. It never shows invented tips from others. Empty state invites the first tip (+10).
+### Place Card
+One flat cream surface, 30px corners, 20px padding, with a verdict tint washing down from the top 170px. The hero row pairs the 58px sticker with the serif name, a verdict line (a white 70% pill with the verdict word, then the busy meter and Quiet, Steady or Busy) and the cuisine. Below, separated by hairlines: the address block with Directions and Copy address tile buttons, the three stats (Wait, Food, Service) split by vertical hairlines with a coloured dot and a trend line, the note or service alert, sample friends, the posted time and stamps, Tips & picks, and finally a wide Report button with Details and Save beneath it.
 
 ### Notice Row
-One row of the nearby list: a vibe tile in a fixed 46px slot (size still shows busyness), name with a pick heart, the address and walk time, then the vibe and busy words; the wait sits on the right in a big figure. Rows sit in one ink-ruled container, divided by soft rules; selected gets a `street` fill and an inset 2px ink outline.
+Lives in a cream list with 6px padding. A 50px slot holds a sticker sized by busyness, then the name (Figtree 700 15.5px), the address and walk time, a state line in verdict text colour, and the wait as a 30px serif figure on the right. Hover adds a 3.5% ink wash; selected rows sit on oat.
+
+### Buttons
+- **Report** (wine gradient, cream text, wine shadow): the only coloured button. Hover deepens the gradient. Disabled turns oat 3 with no shadow.
+- **Ink** (espresso, cream text): primary non-report actions. Hover #3A2E28.
+- **Line** (white, Hairline 2 border): secondary actions. Hover goes cream. The pressed or on state turns ink.
+- **Icon** (44px circle, white, Hairline 2): close and small tools.
+- **Tile** (oat, 14px corners, 44px): Directions and Copy address inside the place card, with blue icons.
+- All buttons press to 0.96 scale. Minimum target is 44px.
+
+### Chips and Segmented Controls
+Filter chips are 40px glass pills with a coloured icon and a count bubble; on is ink with cream text. Page chips are white pills with a hairline. Segmented controls sit on an oat 2 track; the active segment is white with a small lift. Score segments use 20px serif numbers and fill with the verdict deep colour when chosen.
+
+### Inputs
+White fields, 46px tall, 13px corners, Hairline 2 border, 16px text. Focus swaps the border to wine and adds a 4px wine halo at 14%. The search field is a pill with the card shadow. Switches are 46 by 28px oat 3 tracks that turn wine, with a white knob that pops across.
+
+### Navigation
+The top bar is oat at 82% with a 16px blur. From 960px the nav is a white pill group whose active item turns ink. On phones the tab bar is a 26px cream pill floating 12px from the edges, six columns, with Figtree 700 11.5px labels. The active tab is wine on wine tint. The centre column is the Report disc: a 60px glossy wine circle raised 30px above the bar, ringed with 4px of cream, which tilts -6 degrees on hover.
+
+### Report Sheet and Verdict Tiles
+The report sheet rises from the bottom on phones and centres from 600px. Four verdict tiles (white, 22px corners, hairline) each hold a 50px sticker and the verdict word. The chosen tile fills with its verdict tint and a 2.5px verdict ring, and its sticker slaps in; the others desaturate. A sticky submit bar fades up from cream and holds the wide Report button with its points total.
+
+### Rewards
+The celebration sheet drops confetti dots in verdict colours, slaps a 96px hot sticker (wine when a badge is earned), and lists points line by line with hairlines between. Badge seals are dashed oat 3 circles until earned, then glossy hue gradients that slap in. Streak steps fill as hot stickers.
 
 ### SAMPLE Stamp
-A rubber stamp: 1.5px `bad` outline, `stamp-red` Archivo 800 caps, rotated -3deg (the map's "Sample conditions" variant sits at -2deg on translucent card). The viewer's own report swaps it for an ink-outlined amber "Your report" stamp that thumps in with an overshoot.
+A 22px pill in Sample Wash with a dashed Sample Line border, Rough text, Stamp type, tilted -2 degrees. It reads "Sample" for sample data and sample friends. Your own report swaps it for a wine "Your report" stamp that slaps in. The map shows a "Sample conditions" stamp in its corner whenever sample data is on.
 
-### Score Pips
-Read-only scores: five 14 by 8px ink-outlined cells; filled cells take the score's status colour.
+### Brand Mark
+A 32px round wine sticker with a white rim, a gloss highlight and a cream check-in tick, with a soft wine drop shadow. The same mark is the favicon.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep status colour inside placard bands, map pins, status chips, swatches and score strips or pips.
-- **Do** put a SAMPLE stamp on every surface that shows sample data: the placard footer, the nearby list heading, each place row, and the map frame.
-- **Do** show scores as numbered 1 to 5 segmented strips for input and five pips or a numeric value with a swatch for reading.
-- **Do** draw structure with 1px ink rules and lift posted objects with the soft offset Paper shadow.
-- **Do** set status words and figures in condensed Archivo and operational copy in Public Sans.
-- **Do** use the unissued grey placard as the empty state.
-- **Do** keep text on amber in ink.
-- **Do** lead with the face icon and verdict word, then the numbers.
-- **Do** show the street address on every placard and row.
-- **Do** keep the Report button one tap away on every screen.
+- **Do** let the sticker carry the verdict: hue and face for the night, size for how busy.
+- **Do** use only the crowd-report status words: Hot, Good night, Mixed, Rough night, No reports. Busyness words are Quiet, Steady, Busy.
+- **Do** show the address on every place card, peek card and row.
+- **Do** keep Report one tap away everywhere: the raised wine disc in the phone tab bar, the top-bar Report button from 960px, the Report button on every place card and peek card.
+- **Do** put a SAMPLE stamp on every surface that shows sample data, and say plainly that sample conditions are not real opinions of these restaurants.
+- **Do** label sample friends as SAMPLE. They are fictional people.
+- **Do** show only the viewer's own tips and picks until a server provides verified ones.
+- **Do** separate place card sections with hairlines (rgba 36, 27, 23 at 9%) and space.
+- **Do** set names, headings and figures in Instrument Serif, and controls in Figtree.
+- **Do** keep every target at least 44px, and honour reduced motion by cutting animations to a single frame.
 
 ### Don't:
-- **Don't** use eyebrows or kickers above headings.
-- **Don't** use star ratings, star icons or star chips anywhere.
-- **Don't** use hard, unblurred offset block shadows.
-- **Don't** colour navigation, headings, buttons or decorative fills with status hues.
-- **Don't** use round map pins or a rounded bottom sheet with star chips.
-- **Don't** present sample signals without a stamp, or as opinions about the real restaurants.
-- **Don't** use status words like PASS or CLOSED; status words are crowd-report words (Hot, Good night, Mixed, Rough night).
-- **Don't** show tips or picks from other people until a server provides verified, moderated ones.
+- **Don't** use star ratings anywhere. Scores are numbers with a coloured dot or a 1 to 5 segmented choice.
+- **Don't** put an eyebrow or kicker above a heading.
+- **Don't** present sample data as real opinions of these restaurants, or invent reviews, ratings, user counts or crowd activity beyond the labelled sample.
+- **Don't** nest white boxes inside the place card, or draw ink rules and outlines. That was the rejected boxy look.
+- **Don't** use verdict colours on buttons, headings or panels, or wine for anything but Report, the brand and your own choices.
+- **Don't** add hard offset shadows; every shadow is soft and pooled.
+- **Don't** add a loose anchor dot under map pins.
+- **Don't** add a second accent colour or a second display face.
