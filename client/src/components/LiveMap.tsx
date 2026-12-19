@@ -1,7 +1,7 @@
 import { Heart } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
-import { busyNames, busyness, Notice, Place, vibeLevel, vibeOf, vibeWords, waitLabel } from "@/lib/live";
-import { VibeIcon } from "@/components/Placard";
+import { busyNames, busyness, driversOf, Friend, Notice, Place, vibeLevel, vibeOf, vibeWords, waitLabel } from "@/lib/live";
+import { DriverBadges, FriendStack, Sticker, WaitText } from "@/components/Placard";
 
 /** Pilot coordinates live in a 740 x 720 Mission grid; the drawn street grid extends past it to fill any frame. */
 const W = 740, H = 720;
@@ -14,10 +14,11 @@ const streets = streetNames.map((name, i) => ({ name, y: 40 + (i - 3) * 80, majo
 const labelledStreets = new Set(["16th", "18th", "22nd", "24th"]);
 const labelledAvenues = new Set(["Guerrero", "Valencia", "Mission", "Folsom"]);
 
-/** The Mission as a wall of posted notices: each pin is a tiny placard coloured by the active lens. */
-export function LiveMap({ places, notices, selectedId, onSelect, issueKey, showSample, pickIds, dimmedIds }: {
+/** The Mission as a sticker map: each place is a glossy sticker whose colour, face and size read its night. */
+export function LiveMap({ places, notices, selectedId, onSelect, issueKey, showSample, pickIds, dimmedIds, friends = {}, children }: {
   places: Place[]; notices: Record<string, Notice | null>; selectedId: string;
   onSelect: (id: string) => void; issueKey: string; showSample: boolean; pickIds: string[]; dimmedIds?: string[];
+  friends?: Record<string, Friend[]>; children?: React.ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: W, h: H });
@@ -30,22 +31,30 @@ export function LiveMap({ places, notices, selectedId, onSelect, issueKey, showS
   }, []);
   // Fit the whole pilot grid with an inset, and let the surrounding streets fill the rest of the frame.
   // The wider side inset keeps pins that hang left or right inside narrow (320px) frames.
-  const s = Math.min((box.w - 96) / W, (box.h - 24) / H);
-  const ox = (box.w - W * s) / 2, oy = (box.h - H * s) / 2;
+  // Leave room for the floating chips at the top and the peek card at the bottom.
+  const wide = typeof window !== "undefined" && window.innerWidth >= 960;
+  const top = 112, bottom = wide ? 48 : 150;
+  const side = box.w < 600 ? 64 : 120;
+  const s = Math.min((box.w - side) / W, (box.h - top - bottom) / H);
+  const ox = (box.w - W * s) / 2, oy = top + (box.h - top - bottom - H * s) / 2;
   const at = (x: number, y: number) => ({ left: ox + x * s, top: oy + y * s });
   const viewBox = `${-ox / s} ${-oy / s} ${box.w / s} ${box.h / s}`;
 
   return <div ref={ref} className="live-map" role="group" aria-label="Map of nearby restaurants in the Mission">
     <svg viewBox={viewBox} aria-hidden="true" focusable="false">
-      <rect x={-2000} y={-2000} width={5000} height={5000} className="map-block" />
-      <rect x={-50} y={200} width={110} height={160} className="map-park" />
-      {streets.map((st) => <line key={st.name} x1={-2000} x2={3000} y1={st.y} y2={st.y} className={st.major ? "map-street is-major" : "map-street"} />)}
-      {avenues.map((a) => <line key={a.name} y1={-2000} y2={3000} x1={a.x} x2={a.x} className={a.major ? "map-street is-major" : "map-street"} />)}
-      {[40, 680].map((y) => <rect key={y} x={382} y={y - 8} width={16} height={16} rx={2} className="map-bart" />)}
+      <rect x={-2000} y={-2000} width={5000} height={5000} className="map-ground" />
+      {avenues.slice(0, -1).flatMap((a, i) => streets.slice(0, -1).map((st, j) => {
+        const next = avenues[i + 1], below = streets[j + 1];
+        const gapX = (a.major ? 9 : 6) + (next.major ? 9 : 6) - 6, gapY = (st.major ? 9 : 6) + (below.major ? 9 : 6) - 6;
+        const isPark = a.name === "Church" && (st.name === "18th" || st.name === "19th");
+        return <rect key={`${a.name}-${st.name}`} x={a.x + gapX / 2 + 3} y={st.y + gapY / 2 + 3} width={next.x - a.x - gapX - 6} height={below.y - st.y - gapY - 6} rx={9} className={isPark ? "map-park" : "map-block"} />;
+      }))}
+      {[[-20, 230], [10, 262], [32, 228], [-8, 300], [30, 318], [8, 338]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={9} className="map-tree" />)}
+      {[40, 680].map((y) => <g key={y} className="map-bart"><circle cx={390} cy={y} r={11} /><text x={390} y={y + 4} textAnchor="middle">B</text></g>)}
     </svg>
-    <span className="map-label map-park-label" style={at(-38, 290)}>Dolores Park</span>
+    <span className="map-label map-park-label" style={at(5, 365)}>Dolores Park</span>
     {streets.filter((st) => labelledStreets.has(st.name)).map((st) => <span key={st.name} className="map-label is-street" style={at(W + 30, st.y)}>{st.name} St</span>)}
-    {avenues.filter((a) => labelledAvenues.has(a.name)).map((a) => <span key={a.name} className={`map-label is-avenue ${a.name === "Mission" ? "" : "is-minor"}`} style={at(a.x, H + 14)}>{a.name}</span>)}
+    {avenues.filter((a) => labelledAvenues.has(a.name)).map((a) => <span key={a.name} className={`map-label is-avenue ${a.name === "Mission" ? "" : "is-minor"}`} style={at(a.x, 120)}>{a.name}</span>)}
     <span className="map-label is-bart" style={at(404, 52)}>16th St BART</span>
     <span className="you-dot" style={at(280, 440)}><span className="sr-only">Your simulated location, Valencia and 21st</span></span>
     {places.map((place, index) => {
@@ -54,18 +63,20 @@ export function LiveMap({ places, notices, selectedId, onSelect, issueKey, showS
       const size = busyness(notice);
       const picked = pickIds.includes(place.id);
       return <button key={`${place.id}-${issueKey}`} type="button"
-        className={`map-pin hang-${place.map.hang} level-${vibeLevel(vibe)} vibe-${vibe} size-${size} ${place.id === selectedId ? "is-selected" : ""} ${dimmedIds?.includes(place.id) ? "is-dimmed" : ""}`}
+        className={`map-pin ${vibe === "hot" || picked ? "is-named" : ""} hang-${place.map.hang} level-${vibeLevel(vibe)} vibe-${vibe} size-${size} ${place.id === selectedId ? "is-selected" : ""} ${dimmedIds?.includes(place.id) ? "is-dimmed" : ""}`}
         style={{ ...at(place.map.x, place.map.y), animationDelay: `${index * 40}ms` }}
         onClick={() => onSelect(place.id)} aria-pressed={place.id === selectedId}
-        aria-label={`${place.name}: ${vibeWords[vibe]}${notice ? `, ${busyNames[size].toLowerCase()}, wait ${waitLabel(notice)}` : ""}${picked ? ", your pick" : ""}`}>
+        aria-label={`${place.name}: ${vibeWords[vibe]}${notice ? `, ${busyNames[size].toLowerCase()}, wait ${waitLabel(notice)}${driversOf(notice).length ? `, ${driversOf(notice).slice(0, 2).map((driver) => driver.label.toLowerCase()).join(", ")}` : ""}` : ""}${picked ? ", your pick" : ""}${friends[place.id]?.length ? `, ${friends[place.id].length} friend${friends[place.id].length > 1 ? "s" : ""} here (sample)` : ""}`}>
         <span className="map-pin-dot" aria-hidden />
         <span className="map-pin-card" aria-hidden>
-          <span className="map-pin-tile"><VibeIcon vibe={vibe} /></span>
-          <span className="map-pin-text"><span className="map-pin-name">{place.short}</span>{notice && <span className="map-pin-wait">{notice.wait ? `${notice.wait}m` : "0m"}</span>}</span>
-          {picked && <span className="map-pin-pick"><Heart size={11} strokeWidth={2.5} fill="currentColor" /></span>}
+          <span className="map-pin-badge"><Sticker vibe={vibe} size={size} className="map-pin-sticker" /><DriverBadges notice={notice} bare /></span>
+          <span className="map-pin-text"><span className="map-pin-name">{place.short}</span>{notice && <span className="map-pin-wait"><WaitText notice={notice} compact /></span>}</span>
+          {picked && <span className="map-pin-pick"><Heart size={10} strokeWidth={2.5} fill="currentColor" /></span>}
+          {(friends[place.id]?.length ?? 0) > 0 && <span className="map-pin-friends"><FriendStack friends={friends[place.id]} max={2} /></span>}
         </span>
       </button>;
     })}
     {showSample && <span className="map-sample-stamp">Sample conditions</span>}
+    {children}
   </div>;
 }
