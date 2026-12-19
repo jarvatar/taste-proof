@@ -1,17 +1,43 @@
-import { ArrowRight, Bookmark, Check, Clock3, Copy, Heart, MapPin, Megaphone, Minus, Navigation, TrendingDown, TrendingUp, TriangleAlert, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, ConciergeBell, Hourglass, Users, Bookmark, Check, Clock3, Copy, Heart, MapPin, Megaphone, Minus, Navigation, TrendingDown, TrendingUp, TriangleAlert, UtensilsCrossed } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { busyNames, busyness, directionsUrl, Experience, Friend, Notice, Place, postedLabel, scoreLevel, serviceIsPoor, TimeWindow, Vibe, vibeLevel, vibeOf, vibeWords, waitLabel } from "@/lib/live";
+import { busyNames, busyness, deltaIsProblem, deltaText, directionsUrl, DriverId, driversOf, waitDelta, Experience, Friend, Notice, Place, postedLabel, scoreLevel, serviceIsPoor, TimeWindow, Vibe, vibeLevel, vibeOf, vibeWords, waitLabel } from "@/lib/live";
 
 /** One glyph per verdict, so the map reads without words: flame, smile, meh, frown. */
-/** One drawn icon per verdict, so the state reads from the shape alone:
- * Hot = flame, Good = sun, Mixed = sun behind a cloud, Rough = storm cloud, None = question mark. */
+/** One drawn icon per status, each a different shape so the state reads without colour:
+ * Hot = flame, Good = check, Mixed = so-so wave, Rough = alert mark, None = question mark. */
 export function VibeIcon({ vibe, size = 18 }: { vibe: Vibe; size?: number }) {
   const common = { width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": true, className: `vibe-icon is-${vibe}` } as const;
   if (vibe === "hot") return <svg {...common}><path fill="currentColor" d="M12 1.6c.7 3.3 3.1 5 4.8 7.3 1.4 1.9 2.5 3.9 2.5 6.3a7.3 7.3 0 0 1-14.6 0c0-2.7 1.4-4.8 3.1-6.4.2 1.8 1 3 2.3 3.5C9.6 8.5 10.4 4.6 12 1.6z" /><path fill="var(--c2, #FF5A1F)" d="M12 11.6c1.8 1.5 3.3 3 3.3 5.1a3.3 3.3 0 0 1-6.6 0c0-1.6 1-2.8 2-3.6.1.8.5 1.3 1.1 1.5-.2-1.2-.1-2.1.2-3z" /></svg>;
-  if (vibe === "good") return <svg {...common}><g stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <line key={a} x1="12" y1="2.6" x2="12" y2="4.9" transform={`rotate(${a} 12 12)`} />)}</g><circle cx="12" cy="12" r="5" fill="currentColor" /></svg>;
-  if (vibe === "mixed") return <svg {...common}><g stroke="#fff" strokeWidth="2" strokeLinecap="round"><line x1="9" y1="1.8" x2="9" y2="3.4" /><line x1="2.6" y1="8.4" x2="4.2" y2="8.4" /><line x1="4.4" y1="3.8" x2="5.5" y2="4.9" /><line x1="13.6" y1="3.8" x2="12.5" y2="4.9" /></g><circle cx="9" cy="8.6" r="3.9" fill="var(--c2, #EFA414)" stroke="#fff" strokeWidth="1.6" /><path fill="#fff" stroke="rgba(36,27,23,.28)" strokeWidth=".9" d="M7.6 21h9.6a4.1 4.1 0 0 0 .7-8.15 5.4 5.4 0 0 0-10.2 1.3A3.45 3.45 0 0 0 7.6 21z" /></svg>;
-  if (vibe === "rough") return <svg {...common}><path fill="currentColor" d="M6.8 15.6h10.6a4.2 4.2 0 0 0 .7-8.35A5.8 5.8 0 0 0 6.9 8.4a3.6 3.6 0 0 0-.1 7.2z" /><path fill="#FFE27A" stroke="var(--c2, #C62B3A)" strokeWidth="1" strokeLinejoin="round" d="M12.9 12.6l-3.2 5h2.6l-1.4 4.9 4.8-6.2h-2.7l1.6-3.7z" /></svg>;
+  if (vibe === "good") return <svg {...common}><path fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" d="M5 12.6l4.6 4.5L19 7.4" /></svg>;
+  if (vibe === "mixed") return <svg {...common}><path fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" d="M3.6 13.2c1.5-2.6 3.3-2.6 4.8 0s3.3 2.6 4.8 0 3.3-2.6 4.8 0 1.6 1.4 2.4.8" /></svg>;
+  if (vibe === "rough") return <svg {...common}><path fill="currentColor" d="M10.2 4.4a1.8 1.8 0 0 1 3.6 0l-.5 9.4a1.3 1.3 0 0 1-2.6 0z" /><circle cx="12" cy="19" r="2" fill="currentColor" /></svg>;
   return <svg {...common}><path fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" d="M8.9 9.1a3.1 3.1 0 1 1 4.6 2.7c-1 .55-1.5 1.25-1.5 2.3v.5" /><circle cx="12" cy="18.3" r="1.6" fill="currentColor" /></svg>;
+}
+
+/** Why a place has its status: service bell, hourglass, plate with a down arrow, people. */
+export function DriverIcon({ id, size = 14 }: { id: DriverId; size?: number }) {
+  if (id === "service") return <ConciergeBell size={size} strokeWidth={2.4} aria-hidden />;
+  if (id === "wait") return <Hourglass size={size} strokeWidth={2.4} aria-hidden />;
+  if (id === "slammed") return <Users size={size} strokeWidth={2.4} aria-hidden />;
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><ellipse cx="10" cy="15" rx="8" ry="4.4" /><ellipse cx="10" cy="14.6" rx="3.6" ry="1.8" /><path d="M19.5 3v8M16.8 8.4l2.7 2.8 2.7-2.8" /></svg>;
+}
+
+/** The top one or two drivers, as small labelled pills (or bare dots on map pins). */
+export function DriverBadges({ notice, max = 2, bare = false }: { notice: Notice | null; max?: number; bare?: boolean }) {
+  const drivers = driversOf(notice).slice(0, max);
+  if (!drivers.length) return null;
+  return <span className={`drivers ${bare ? "is-bare" : ""}`}>{drivers.map((driver) => <span key={driver.id} className={`driver sev-${driver.severity} is-${driver.id}`} title={driver.label}><DriverIcon id={driver.id} size={bare ? 11 : 13} />{!bare && <span>{driver.label}</span>}</span>)}</span>;
+}
+
+/** Wait colour follows the bump over usual, not the raw minutes. */
+function waitLevel(notice: Notice) { const delta = waitDelta(notice); if (delta === undefined) return notice.wait < 10 ? "good" : notice.wait < 30 ? "mid" : "bad"; return delta >= 20 ? "bad" : delta > 10 ? "mid" : "good"; }
+
+/** "15 min, +5": the wait with how far it is from usual; a bump over 10 min is flagged. */
+export function WaitText({ notice, suffix = "", compact = false }: { notice: Notice | null; suffix?: string; compact?: boolean }) {
+  if (!notice) return <>—</>;
+  const extra = deltaText(notice);
+  const show = extra && (waitDelta(notice) ?? 0) > 0;
+  return <span className="wait-text">{waitLabel(notice)}{suffix}{show && <span className={`wait-delta ${deltaIsProblem(notice) ? "is-problem" : ""}`} title="Compared with the usual wait">{compact ? " " : ", "}{extra}</span>}</span>;
 }
 
 /** The glossy verdict sticker: colour and face say how the night is going, size says how busy. */
@@ -67,6 +93,7 @@ export function Placard({ place, notice, window, saved, onReport, onOpen, onSave
       <div className="placard-title">
         <h2>{place.name}</h2>
         <p className="placard-verdict"><b><Sticker vibe={vibe} size={0} />{vibe === "hot" ? "Hot tonight" : vibeWords[vibe]}</b>{notice ? <span><BusyMeter notice={notice} /> {busyNames[busyness(notice)]}</span> : <span>{windowWords[window]}</span>}</p>
+        {notice && <DriverBadges notice={notice} />}
         <p className="placard-cuisine">{place.cuisine}{picked && <span className="pick-tag"><Heart size={12} fill="currentColor" aria-hidden /> Your pick</span>}</p>
       </div>
     </header>
@@ -79,7 +106,7 @@ export function Placard({ place, notice, window, saved, onReport, onOpen, onSave
     </div>
     {notice ? <>
       <dl className="placard-grid">
-        <div className={`stat level-${notice.wait < 10 ? "good" : notice.wait < 30 ? "mid" : "bad"}`}><dt>Wait</dt><dd>{notice.wait ? notice.wait : "0"}<small>min</small></dd><Trend now={notice.wait} before={notice.previous?.wait} kind="wait" /></div>
+        <div className={`stat level-${waitLevel(notice)}`}><dt>Wait</dt><dd>{notice.wait ? notice.wait : "0"}<small>min</small></dd>{notice.usual !== undefined ? <span className={`trend is-usual ${deltaIsProblem(notice) ? "is-worse" : "is-flat"}`}>Usual {notice.usual} min{deltaText(notice) && <b>, {deltaText(notice)}</b>}</span> : <Trend now={notice.wait} before={notice.previous?.wait} kind="wait" />}</div>
         <div className={`stat level-${scoreLevel(notice.food)}`}><dt>Food</dt><dd>{notice.food.toFixed(1)}</dd><Trend now={notice.food} before={notice.previous?.food} kind="score" /></div>
         <div className={`stat level-${scoreLevel(notice.service)}`}><dt>Service</dt><dd>{notice.service.toFixed(1)}</dd><Trend now={notice.service} before={notice.previous?.service} kind="score" /></div>
       </dl>
@@ -116,7 +143,8 @@ export function NoticeRow({ place, notice, selected, onSelect, picked, trailing,
       <span className="notice-row-copy">
         <b>{place.name}{picked && <Heart size={13} fill="currentColor" aria-label="Your pick" className="row-pick" />}</b>
         <small className="row-address">{place.address} · {place.walkMinutes} min</small>
-        <small className={`row-state vibe-${vibe}`}>{vibeWords[vibe]}{notice && <> · {busyNames[busyness(notice)]}</>}{friends.length > 0 && <FriendStack friends={friends} max={2} />}</small>
+        <small className={`row-state vibe-${vibe}`}>{vibeWords[vibe]}{notice && <> · <WaitText notice={notice} /></>}{friends.length > 0 && <FriendStack friends={friends} max={2} />}</small>
+        {notice && <DriverBadges notice={notice} />}
       </span>
       <span className="notice-wait"><b>{notice ? (notice.wait ? notice.wait : "0") : "—"}</b><small>{notice ? "min" : ""}</small></span>
     </button>

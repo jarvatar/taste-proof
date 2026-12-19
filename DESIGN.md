@@ -289,7 +289,7 @@ components:
 
 **Creative North Star: "Sticker Night"**
 
-Tonight in the Mission is a sticker map you want to play with. Every restaurant is a glossy round sticker with a white rim. Its colour and icon say how the night is going: a flame for hot, a sun for a good night, a sun behind a cloud for mixed, a storm cloud for a rough night, a question mark for no reports. Each state reads from the icon alone. Its size says how busy it is. Friends show up as small avatar bubbles on the pins. You should be able to spot the biggest flame and the storm clouds without reading a word.
+Tonight in the Mission is a sticker map you want to play with. Every restaurant is a glossy round sticker with a white rim. Its colour and icon say how the night is going: a flame for hot, a check for a good night, a so-so wave on a split amber sticker for mixed, an alert mark for a rough night, a question mark for no reports. Each state reads from the icon alone. Small driver badges say why: a service bell (service down or slow), an hourglass (long wait), a plate with a down arrow (food slipping), people (slammed). Waits show against usual, like "15 min, +5"; a bump of 10 minutes or less is normal and never makes a place Rough. Its size says how busy it is. Friends show up as small avatar bubbles on the pins. You should be able to spot the biggest flame and the red alert marks without reading a word.
 
 The ground is warm oat, the cards are soft cream, the ink is espresso, and one deep wine colour belongs to Report and the brand. Controls float over the map as frosted glass pills. Names, titles and big figures are set in Instrument Serif, which gives the app a dressed-up evening feel without turning serious. Everything you operate is set in Figtree. The mood is a nice night out, not a luxury menu and not a review site.
 
@@ -316,9 +316,9 @@ A warm paper-and-espresso neutral set, one wine accent, and a four-hue verdict s
 ### Secondary (verdict set)
 Each verdict has a sticker gradient (light to deep), a text colour for words on light grounds, and a tint for washes.
 - **Hot** (#FFB43C to #FF5A1F; text #B8430F; tint #FFE8D6): the flame sticker, the points and streak, rewards and confetti.
-- **Good night** (#43CE85 to #138A4E; text #12703F; tint #DDF2E4): the sun sticker, better trends, earned badges.
-- **Mixed** (#FFD95E to #EFA414; text #8A5A00; tint #FFF1CC): the sun-behind-cloud sticker. Its cloud is white with a faint ink edge, its sun amber.
-- **Rough night** (#FF6E62 to #C62B3A; text #AE2331; tint #FBE1DE): the storm sticker, worse trends, the service alert.
+- **Good night** (#43CE85 to #138A4E; text #12703F; tint #DDF2E4): the check sticker, better trends, earned badges.
+- **Mixed** (#FFD95E to #EFA414; text #8A5A00; tint #FFF1CC): the split amber sticker with an inked so-so wave.
+- **Rough night** (#FF6E62 to #C62B3A; text #AE2331; tint #FBE1DE): the alert sticker, worse trends, the service alert.
 - **No reports** (#EDE4D6 to #D2C3AF; text #6E5E55; tint #F0E8DC): the dashed-circle sticker for places with nothing yet.
 
 ### Tertiary

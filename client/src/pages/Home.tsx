@@ -13,7 +13,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { TasteproofMark } from "@/components/TasteproofMark";
 import { SocialHome } from "@/components/SocialHome";
 import { LiveMap } from "@/components/LiveMap";
-import { EmptyNotice, FriendStack, friendsLine, NoticeRow, Placard, SourceStamp, Sticker } from "@/components/Placard";
+import { DriverBadges, EmptyNotice, FriendStack, friendsLine, NoticeRow, Placard, SourceStamp, Sticker, WaitText } from "@/components/Placard";
 import {
   Badge, badgesFor, busyness, directionsUrl, Experience, Friend, friendsAt, KudoKey, noticeFor, Notice, overallRead, places, pointsFor,
   prettyDate, scoreLevel, streakDays, TimeWindow, totalPoints, Vibe, verdicts, VerdictId, vibeOf, vibeRank, vibeWords, windows,
@@ -200,7 +200,8 @@ export default function Home() {
                   <span className="peek-copy">
                     <b>{selectedPlace.name}</b>
                     <small><MapPin size={12} aria-hidden /> {selectedPlace.address} · {selectedPlace.walkMinutes} min</small>
-                    <span className="peek-chips"><span className={`peek-chip vibe-${vibeOf(selectedNotice)}`}>{vibeWords[vibeOf(selectedNotice)]}</span>{selectedNotice && <span className="peek-chip">{selectedNotice.wait ? `${selectedNotice.wait} min wait` : "No wait"}</span>}{friendMap[selectedPlace.id].length > 0 && <span className="peek-chip is-friends"><FriendStack friends={friendMap[selectedPlace.id]} max={2} /></span>}</span>
+                    <span className="peek-chips"><span className={`peek-chip vibe-${vibeOf(selectedNotice)}`}>{vibeWords[vibeOf(selectedNotice)]}</span>{selectedNotice && <span className="peek-chip"><WaitText notice={selectedNotice} /></span>}{friendMap[selectedPlace.id].length > 0 && <span className="peek-chip is-friends"><FriendStack friends={friendMap[selectedPlace.id]} max={2} /></span>}</span>
+                    {selectedNotice && <DriverBadges notice={selectedNotice} />}
                   </span>
                 </button>
                 <div className="peek-actions">
@@ -246,6 +247,7 @@ export default function Home() {
             <div className="place-row-copy">
               <h3><button type="button" className="link-title" onClick={() => openRecord(place.id)}>{place.name}</button>{pickIds.includes(place.id) && <span className="pick-tag"><Heart size={12} fill="currentColor" aria-hidden /> Your pick</span>}</h3>
               {friendMap[place.id].length > 0 && <p className="row-friends"><FriendStack friends={friendMap[place.id]} max={3} /> {friendsLine(friendMap[place.id])}</p>}
+              {notice && <p className="row-drivers"><WaitText notice={notice} suffix=" wait" /><DriverBadges notice={notice} /></p>}
               <p className="row-address"><MapPin size={14} aria-hidden /> <b>{place.address}</b> · {place.walkMinutes} min walk</p>
               <p>{place.cuisine}</p>
               {notice && <p className="place-row-scores"><span><i className={`swatch level-${scoreLevel(notice.food)}`} aria-hidden /> Food {notice.food.toFixed(1)}</span><span><i className={`swatch level-${scoreLevel(notice.service)}`} aria-hidden /> Service {notice.service.toFixed(1)}</span>{notice.withSample && <SourceStamp source="sample" />}<SourceStamp source={notice.source} /></p>}

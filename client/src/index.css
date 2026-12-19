@@ -711,3 +711,30 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 .filter-chip .chip-sticker { margin-left: -5px; }
 .sticker.size-0 .vibe-icon { width: 14px; height: 14px; }
 .sticker.vibe-mixed .vibe-icon { filter: drop-shadow(0 1px 0 rgba(36, 27, 23, .18)); }
+
+/* Drivers: why a place has its status. Pills on cards and rows, bare dots on map pins. */
+.drivers { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.driver { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px 0 7px; border-radius: 999px; font: 700 12px/1 var(--sans); white-space: nowrap; background: rgba(36, 27, 23, .06); color: var(--ink-2); }
+.driver.sev-2 { background: var(--bad-tint); color: var(--bad-text); }
+.driver.sev-1 { background: var(--mid-tint); color: var(--mid-text); }
+.placard-title .drivers { margin-top: 8px; }
+.notice-row-copy .drivers { margin-top: 5px; }
+.peek-copy .drivers { margin-top: 6px; }
+.peek-copy .driver { height: 22px; font-size: 11.5px; }
+.map-pin-badge { position: relative; display: inline-grid; flex: none; }
+.drivers.is-bare { position: absolute; right: -7px; bottom: -5px; gap: 0; flex-wrap: nowrap; }
+.drivers.is-bare .driver { width: 20px; height: 20px; padding: 0; justify-content: center; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px -1px rgba(36, 27, 23, .35); }
+.drivers.is-bare .driver + .driver { margin-left: -5px; }
+.drivers.is-bare .driver.sev-2 { background: var(--bad-2); color: #fff; }
+.drivers.is-bare .driver.sev-1 { background: var(--mid-1); color: var(--ink); }
+.drivers.is-bare .driver.sev-0 { color: var(--ink); }
+.wait-delta { font-weight: 600; opacity: .72; }
+.wait-delta.is-problem { opacity: 1; font-weight: 800; color: var(--bad-text); }
+.row-drivers { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-weight: 700; color: var(--ink); }
+.stat .trend b { font-weight: 800; }
+/* Mixed reads as its own thing: an amber so-so wave, inked, on a sticker with a darker band. */
+.sticker.vibe-mixed { background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, .62) 0 12%, rgba(255, 255, 255, 0) 40%), linear-gradient(180deg, var(--mid-1) 0 50%, var(--mid-2) 50% 100%); }
+.map-pin-wait { white-space: nowrap; }
+.wait-text { display: inline; white-space: nowrap; }
+.wait-text .wait-delta { display: inline; }
+.stat .trend.is-usual { display: block; }

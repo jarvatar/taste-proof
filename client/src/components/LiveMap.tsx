@@ -1,7 +1,7 @@
 import { Heart } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
-import { busyNames, busyness, Friend, Notice, Place, vibeLevel, vibeOf, vibeWords, waitLabel } from "@/lib/live";
-import { FriendStack, Sticker } from "@/components/Placard";
+import { busyNames, busyness, driversOf, Friend, Notice, Place, vibeLevel, vibeOf, vibeWords, waitLabel } from "@/lib/live";
+import { DriverBadges, FriendStack, Sticker, WaitText } from "@/components/Placard";
 
 /** Pilot coordinates live in a 740 x 720 Mission grid; the drawn street grid extends past it to fill any frame. */
 const W = 740, H = 720;
@@ -33,7 +33,7 @@ export function LiveMap({ places, notices, selectedId, onSelect, issueKey, showS
   // The wider side inset keeps pins that hang left or right inside narrow (320px) frames.
   // Leave room for the floating chips at the top and the peek card at the bottom.
   const wide = typeof window !== "undefined" && window.innerWidth >= 960;
-  const top = 112, bottom = wide ? 48 : 118;
+  const top = 112, bottom = wide ? 48 : 150;
   const side = box.w < 600 ? 64 : 120;
   const s = Math.min((box.w - side) / W, (box.h - top - bottom) / H);
   const ox = (box.w - W * s) / 2, oy = top + (box.h - top - bottom - H * s) / 2;
@@ -66,11 +66,11 @@ export function LiveMap({ places, notices, selectedId, onSelect, issueKey, showS
         className={`map-pin ${vibe === "hot" || picked ? "is-named" : ""} hang-${place.map.hang} level-${vibeLevel(vibe)} vibe-${vibe} size-${size} ${place.id === selectedId ? "is-selected" : ""} ${dimmedIds?.includes(place.id) ? "is-dimmed" : ""}`}
         style={{ ...at(place.map.x, place.map.y), animationDelay: `${index * 40}ms` }}
         onClick={() => onSelect(place.id)} aria-pressed={place.id === selectedId}
-        aria-label={`${place.name}: ${vibeWords[vibe]}${notice ? `, ${busyNames[size].toLowerCase()}, wait ${waitLabel(notice)}` : ""}${picked ? ", your pick" : ""}${friends[place.id]?.length ? `, ${friends[place.id].length} friend${friends[place.id].length > 1 ? "s" : ""} here (sample)` : ""}`}>
+        aria-label={`${place.name}: ${vibeWords[vibe]}${notice ? `, ${busyNames[size].toLowerCase()}, wait ${waitLabel(notice)}${driversOf(notice).length ? `, ${driversOf(notice).slice(0, 2).map((driver) => driver.label.toLowerCase()).join(", ")}` : ""}` : ""}${picked ? ", your pick" : ""}${friends[place.id]?.length ? `, ${friends[place.id].length} friend${friends[place.id].length > 1 ? "s" : ""} here (sample)` : ""}`}>
         <span className="map-pin-dot" aria-hidden />
         <span className="map-pin-card" aria-hidden>
-          <Sticker vibe={vibe} size={size} className="map-pin-sticker" />
-          <span className="map-pin-text"><span className="map-pin-name">{place.short}</span>{notice && <span className="map-pin-wait">{notice.wait ? `${notice.wait} min` : "No wait"}</span>}</span>
+          <span className="map-pin-badge"><Sticker vibe={vibe} size={size} className="map-pin-sticker" /><DriverBadges notice={notice} bare /></span>
+          <span className="map-pin-text"><span className="map-pin-name">{place.short}</span>{notice && <span className="map-pin-wait"><WaitText notice={notice} compact /></span>}</span>
           {picked && <span className="map-pin-pick"><Heart size={10} strokeWidth={2.5} fill="currentColor" /></span>}
           {(friends[place.id]?.length ?? 0) > 0 && <span className="map-pin-friends"><FriendStack friends={friends[place.id]} max={2} /></span>}
         </span>

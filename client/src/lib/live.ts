@@ -31,6 +31,8 @@ export type Experience = {
 export type Reading = { wait: number; food: number; service: number; reports: number; note?: string };
 export type Notice = Reading & {
   source: "sample" | "yours"; postedMinutesAgo: number; previous?: Reading;
+  /** The usual wait for this night (same night last week). Undefined when unknown or when this is last week. */
+  usual?: number;
   /** A "yours" notice that also blends in sample counts, fallbacks or trends; it must still carry a SAMPLE stamp. */
   withSample?: boolean;
 };
@@ -72,12 +74,13 @@ export function noticeFor(placeId: string, window: TimeWindow, showSample: boole
   const index = windowOrder.indexOf(window);
   const sample = showSample ? samples[window] : undefined;
   const previous = showSample && index < windowOrder.length - 1 ? samples[windowOrder[index + 1]] : undefined;
+  const usual = showSample && window !== "week" ? samples.week.wait : undefined;
   if (window === "now") {
     const own = experiences.find((experience) => experience.placeId === placeId && experience.createdAt && Date.now() - Date.parse(experience.createdAt) < OWN_REPORT_WINDOW_MS);
     if (own) {
       const minutes = Math.max(0, Math.round((Date.now() - Date.parse(own.createdAt!)) / 60000));
       return {
-        source: "yours", postedMinutesAgo: minutes, previous: sample, withSample: !!sample,
+        source: "yours", postedMinutesAgo: minutes, previous: sample, withSample: !!sample, usual,
         wait: own.wait ?? sample?.wait ?? 0,
         food: own.kudos.food || own.overall,
         service: own.kudos.service || sample?.service || own.overall,
@@ -87,7 +90,7 @@ export function noticeFor(placeId: string, window: TimeWindow, showSample: boole
     }
   }
   if (!sample) return null;
-  return { ...sample, source: "sample", postedMinutesAgo: postedAgo[window], previous };
+  return { ...sample, source: "sample", postedMinutesAgo: postedAgo[window], previous, usual };
 }
 
 export function busyLevel(wait: number): Exclude<Level, "none"> { return wait < 10 ? "good" : wait < 30 ? "mid" : "bad"; }
@@ -111,14 +114,43 @@ export const legend: Record<Lens, { level: Exclude<Level, "none">; label: string
 
 /* ---------- Glance model: colour says how tonight is going, size says how busy it is. ---------- */
 
-/** How tonight is going. Hot = going well and busy. Rough = food or service is struggling. */
+/* ---------- Drivers: why a place has its status. ---------- */
+
+export type DriverId = "service" | "wait" | "food" | "slammed";
+/** severity 2 = a real problem, 1 = worth knowing, 0 = neutral (busy, not bad). */
+export type Driver = { id: DriverId; label: string; severity: 0 | 1 | 2 };
+
+/** Minutes over (or under) the usual wait. A bump of 10 or less is normal for a Friday. */
+export function waitDelta(notice: Notice | null) { return notice && notice.usual !== undefined ? notice.wait - notice.usual : undefined; }
+export const WAIT_OK_BUMP = 10;
+
+/** What is driving tonight's status, worst first. */
+export function driversOf(notice: Notice | null): Driver[] {
+  if (!notice) return [];
+  const out: Driver[] = [];
+  if (notice.service < 3.5) out.push({ id: "service", label: "Service down", severity: 2 });
+  else if (notice.service < 4) out.push({ id: "service", label: "Service slow", severity: 1 });
+  const delta = waitDelta(notice);
+  if (delta !== undefined && delta >= 20) out.push({ id: "wait", label: `Long wait +${delta}`, severity: 2 });
+  else if (delta !== undefined && delta > WAIT_OK_BUMP) out.push({ id: "wait", label: `Long wait +${delta}`, severity: 1 });
+  if (notice.food < 3.5) out.push({ id: "food", label: "Food slipping", severity: 2 });
+  else if (notice.food < 4) out.push({ id: "food", label: "Food slipping", severity: 1 });
+  if (busyness(notice) === 2) out.push({ id: "slammed", label: "Slammed", severity: 0 });
+  return out.sort((a, b) => b.severity - a.severity);
+}
+
+/** How tonight is going, from the drivers. A small wait bump alone never makes a place Rough.
+ * Rough: a real problem, or two smaller ones. Mixed: one smaller one. Hot: busy with nothing wrong
+ * (or one small thing while the food is excellent). Good: nothing wrong. */
 export type Vibe = "hot" | "good" | "mixed" | "rough" | "none";
 export function vibeOf(notice: Notice | null): Vibe {
   if (!notice) return "none";
-  if (notice.food < 3.5 || notice.service < 3.5) return "rough";
-  const quality = (notice.food + notice.service) / 2;
-  if (quality >= 4.2) return busyness(notice) === 2 ? "hot" : "good";
-  return "mixed";
+  const drivers = driversOf(notice);
+  const watch = drivers.filter((driver) => driver.severity === 1).length;
+  if (drivers.some((driver) => driver.severity === 2) || watch >= 2) return "rough";
+  const busy = busyness(notice) === 2;
+  if (watch === 1) return busy && notice.food >= 4.4 ? "hot" : "mixed";
+  return busy ? "hot" : "good";
 }
 /** 0 quiet, 1 steady, 2 busy: from report count and wait. */
 export function busyness(notice: Notice | null): 0 | 1 | 2 {
@@ -131,6 +163,11 @@ export function vibeLevel(vibe: Vibe): Level { return vibe === "hot" || vibe ===
 export const vibeWords: Record<Vibe, string> = { hot: "Hot", good: "Good night", mixed: "Mixed", rough: "Rough night", none: "No reports" };
 export const busyNames = ["Quiet", "Steady", "Busy"] as const;
 export function waitLabel(notice: Notice | null) { if (!notice) return "—"; return notice.wait ? `${notice.wait} min` : "No wait"; }
+/** "+5", "-10" or "" against the usual wait. */
+export function deltaText(notice: Notice | null) { const delta = waitDelta(notice); return delta ? `${delta > 0 ? "+" : "-"}${Math.abs(delta)}` : ""; }
+/** "15 min, +5" */
+export function waitWithUsual(notice: Notice | null) { const extra = deltaText(notice); return extra ? `${waitLabel(notice)}, ${extra}` : waitLabel(notice); }
+export const deltaIsProblem = (notice: Notice | null) => (waitDelta(notice) ?? 0) > WAIT_OK_BUMP;
 export function vibeRank(notice: Notice | null) {
   const order: Record<Vibe, number> = { hot: 0, good: 1, mixed: 2, rough: 3, none: 4 };
   return order[vibeOf(notice)] * 10 - busyness(notice);

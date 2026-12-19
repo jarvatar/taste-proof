@@ -18,6 +18,8 @@ The latest browser work is a **live-notice redesign**. Read `PRODUCT.md` (who it
 
 **Glance redesign (PR #2):** pins and rows lead with a verdict (hot, good, mixed, rough), size shows busyness, an address sits on every card, one Report button sits in the tab bar, and reports earn points, streaks and badges. The model lives in `client/src/lib/live.ts` (`vibeOf`, `busyness`, `pointsFor`, `badgesFor`). Sheets close on Escape.
 
+**Status drivers (PR #3):** `driversOf()` in `client/src/lib/live.ts` decides why a place has its status (service, wait vs usual, food, slammed), and `vibeOf()` follows it: any real problem or two small ones is Rough, one small one is Mixed, busy with nothing wrong is Hot. The usual wait is the same night last week. A bump of 10 min or less never counts.
+
 **Sticker map restyle (PR #3, off PR #2):** same features, new look. Warm oat ground, glossy round verdict stickers, Instrument Serif names and figures, Figtree for UI, one wine accent for Report. Frosted filter chips with counts, a glass time switch and a peek card float over the map. The place card adds Directions (Google Maps link) and Copy address. Sample friends (fictional, labelled SAMPLE) show on pins, rows and cards via `friendsAt` in `live.ts`; production needs real, consented presence from a server. Points and badges are browser-only previews; production needs server-side scoring and anti-fraud.
 
 **Sensible next steps:** decide whether the Circle tab keeps its warm palette or moves to the `DESIGN.md` system; port the placard/lens model to `native/`, which still reflects the earlier Circle design.
