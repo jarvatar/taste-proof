@@ -83,7 +83,7 @@ export function SocialHome({ places, experiences, savedPlaceIds, draftPlaceId, d
         <p className="field-help">Saved just for you. Add your people when you’re ready to plan.</p>
       </section>
       <section className="panel">
-        <button className="row-link" type="button" onClick={onOpenPlaces}><Camera size={17} /><span><b>Find somewhere to report</b><small>{places.length} places on the Mission map · {savedPlaceIds.length} saved</small></span><ChevronRight size={17} /></button>
+        <button className="row-link" type="button" onClick={onOpenPlaces}><Camera size={17} /><span><b>Find somewhere to report</b><small>{places.length} places across both example areas · {savedPlaceIds.length} saved</small></span><ChevronRight size={17} /></button>
       </section>
     </aside>
     {composerOpen ? <ComposerModal experiences={experiences} initialExperienceId={initialExperienceId} onClose={() => setComposerOpen(false)} onPost={publishPost} /> : null}

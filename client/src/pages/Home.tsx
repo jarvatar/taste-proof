@@ -5,7 +5,7 @@
  * stay separate, dated entries.
  */
 import {
-  ArrowUpRight, Award, Bookmark, Camera, Check, ChevronDown, ChevronRight, Crown, FileImage, Flame, Frown, Heart,
+  ArrowUpRight, Award, BellRing, Bookmark, BookmarkCheck, Camera, History, Check, ChevronDown, ChevronRight, Crown, FileImage, Flame, Frown, Heart,
   LocateFixed, Map as MapIcon, MapPin, Megaphone, Navigation, Search, Sparkles, Timer, Trophy, UserRound, UsersRound,
   UtensilsCrossed, Wine, X, NotebookPen, List, Zap,
 } from "lucide-react";
@@ -15,6 +15,7 @@ import { SocialHome } from "@/components/SocialHome";
 import { LiveMap } from "@/components/LiveMap";
 import { DriverBadges, EmptyNotice, FriendStack, friendsLine, NoticeRow, Placard, SourceStamp, Sticker, WaitText } from "@/components/Placard";
 import {
+  AreaId, areaOf, areas, hasSlipped, historyFor, Pattern, patternOf, sampleSpots, statusWords, driversOf,
   Badge, badgesFor, busyness, directionsUrl, Experience, Friend, friendsAt, KudoKey, noticeFor, Notice, overallRead, places, pointsFor,
   prettyDate, scoreLevel, streakDays, TimeWindow, totalPoints, Vibe, verdicts, VerdictId, vibeOf, vibeRank, vibeWords, windows,
 } from "@/lib/live";
@@ -81,30 +82,50 @@ export default function Home() {
   const [circleComposerExperienceId, setCircleComposerExperienceId] = useState<string | undefined>();
   const [isProofCardOpen, setIsProofCardOpen] = useState(false);
   const [reward, setReward] = useState<Reward | null>(null);
+  const [area, setArea] = useState<AreaId>("mission");
+  const [dismissedAlerts, setDismissedAlerts] = useState<string[]>([]);
 
   useEffect(() => {
     setExperiences(read<Experience[]>("tasteproof-prototype-experiences", []));
     setSavedPlaceIds(read<string[]>("tasteproof-prototype-saved-places", []));
     setPlanningNotes(read<Record<string, string>>("tasteproof-prototype-planning-notes", {}));
     setShowSample(read<boolean>("tasteproof-prototype-show-sample", true));
+    const savedArea = read<AreaId>("tasteproof-prototype-area", "mission");
+    if (areas.some((item) => item.id === savedArea)) { setArea(savedArea); if (savedArea !== "mission") setSelectedPlaceId(places.find((place) => place.area === savedArea)!.id); }
     const draft = read<{ placeId?: string; note?: string }>("tasteproof-prototype-dinner-draft", {});
     setDinnerDraftPlaceId(draft.placeId ?? ""); setDinnerDraftNote(draft.note ?? "");
   }, []);
 
-  const selectedPlace = places.find((place) => place.id === selectedPlaceId) ?? places[0];
+  const areaInfo = areaOf(area);
+  const areaPlaces = useMemo(() => places.filter((place) => place.area === area), [area]);
+  const selectedPlace = places.find((place) => place.id === selectedPlaceId) ?? areaPlaces[0];
   const notices = useMemo(() => Object.fromEntries(places.map((place) => [place.id, noticeFor(place.id, timeWindow, showSample, experiences)])) as Record<string, Notice | null>, [timeWindow, showSample, experiences]);
   const nowNotices = useMemo(() => Object.fromEntries(places.map((place) => [place.id, noticeFor(place.id, "now", showSample, experiences)])) as Record<string, Notice | null>, [showSample, experiences]);
-  const hotSorted = useMemo(() => [...places].sort((a, b) => vibeRank(notices[a.id]) - vibeRank(notices[b.id]) || a.walkMinutes - b.walkMinutes), [notices]);
+  const patterns = useMemo(() => Object.fromEntries(places.map((place) => [place.id, patternOf(historyFor(place.id, showSample, experiences))])) as Record<string, Pattern | null>, [showSample, experiences]);
+  // My spots: the places the viewer rotates through. Until they save their own, the suburb shows SAMPLE spots.
+  const ownSpots = areaPlaces.filter((place) => savedPlaceIds.includes(place.id)).map((place) => place.id);
+  const usingSampleSpots = !ownSpots.length && showSample && sampleSpots[area].length > 0;
+  const spotIds = ownSpots.length ? ownSpots : usingSampleSpots ? sampleSpots[area] : [];
+  // For your spots, trouble first: rough, mixed, good, then places with only recent history.
+  const concernOf = (id: string) => { const vibe = vibeOf(notices[id]); return notices[id] ? ({ rough: 0, mixed: 1, hot: 2, good: 2, none: 4 } as Record<Vibe, number>)[vibe] : patterns[id] ? 3 : 4; };
+  const rankOf = (id: string) => notices[id] ? vibeRank(notices[id]) : patterns[id] ? 35 : 50;
+  const hotSorted = useMemo(() => [...areaPlaces].sort((a, b) => (areaInfo.kind === "suburb" ? Number(spotIds.includes(b.id)) - Number(spotIds.includes(a.id)) || concernOf(a.id) - concernOf(b.id) : 0) || rankOf(a.id) - rankOf(b.id) || a.walkMinutes - b.walkMinutes), [areaPlaces, notices, patterns, spotIds.join()]);
   const shownPlaces = hotSorted.filter((place) => matchesFilter(mapFilter, notices[place.id]));
-  const dimmedIds = places.filter((place) => !matchesFilter(mapFilter, notices[place.id])).map((place) => place.id);
+  const dimmedIds = areaPlaces.filter((place) => !matchesFilter(mapFilter, notices[place.id])).map((place) => place.id);
+  const slipped = spotIds.filter((id) => hasSlipped(nowNoticeOf(id)));
+  const alerts = slipped.filter((id) => !dismissedAlerts.includes(id));
+  function nowNoticeOf(id: string) { return noticeFor(id, "now", showSample, experiences); }
+  const hotNow = areaPlaces.filter((place) => vibeOf(notices[place.id]) === "hot");
+  const leadIds = areaInfo.kind === "suburb" ? [...spotIds].sort((a, b) => Number(slipped.includes(b)) - Number(slipped.includes(a)) || concernOf(a) - concernOf(b))
+    : (hotNow.length ? hotNow : hotSorted.slice(0, 3)).map((place) => place.id);
   const friendMap = useMemo(() => Object.fromEntries(places.map((place) => [place.id, friendsAt(place.id, showSample)])) as Record<string, Friend[]>, [showSample]);
-  const filterCounts = useMemo(() => Object.fromEntries(mapFilters.map(({ id }) => [id, places.filter((place) => matchesFilter(id, notices[place.id])).length])) as Record<MapFilter, number>, [notices]);
+  const filterCounts = useMemo(() => Object.fromEntries(mapFilters.map(({ id }) => [id, areaPlaces.filter((place) => matchesFilter(id, notices[place.id])).length])) as Record<MapFilter, number>, [notices, areaPlaces]);
   const pickIds = useMemo(() => Array.from(new Set(experiences.filter((experience) => experience.recommend).map((experience) => experience.placeId))), [experiences]);
   const points = useMemo(() => totalPoints(experiences), [experiences]);
   const streak = useMemo(() => streakDays(experiences), [experiences]);
   const badges = useMemo(() => badgesFor(experiences), [experiences]);
   const filteredPlaces = useMemo(() => {
-    let scoped = cuisineFilter === "All" ? places : places.filter((place) => place.cuisinePath === cuisineFilter);
+    let scoped = cuisineFilter === "All" ? areaPlaces : areaPlaces.filter((place) => place.cuisinePath === cuisineFilter);
     if (cocktailFilter) scoped = scoped.filter((place) => place.hasOfficialCocktailSample);
     scoped = scoped.filter((place) => `${place.name} ${place.cuisine} ${place.address}`.toLowerCase().includes(query.toLowerCase()));
     return [...scoped].sort((a, b) => {
@@ -114,14 +135,14 @@ export default function Home() {
       if (!na || !nb) return na ? -1 : nb ? 1 : a.name.localeCompare(b.name);
       return sortKey === "wait" ? na.wait - nb.wait : sortKey === "food" ? nb.food - na.food : nb.service - na.service;
     });
-  }, [cocktailFilter, cuisineFilter, query, sortKey, nowNotices]);
+  }, [cocktailFilter, cuisineFilter, query, sortKey, nowNotices, areaPlaces]);
   const selectedExperiences = experiences.filter((experience) => experience.placeId === selectedPlaceId);
   const uniqueVisitedPlaces = new Set(experiences.map((experience) => experience.placeId)).size;
   const dishPaths = useMemo(() => { const tally = new Map<string, number>(); experiences.filter((experience) => experience.dish.trim()).forEach((experience) => tally.set(experience.dish.trim(), (tally.get(experience.dish.trim()) ?? 0) + 1)); return Array.from(tally.entries()).sort((a, b) => b[1] - a[1]); }, [experiences]);
   const pizzaVisits = useMemo(() => experiences.filter((experience) => experience.pizzaVisit), [experiences]);
   const pizzaPlaceCount = useMemo(() => new Set(pizzaVisits.map((experience) => experience.placeId)).size, [pizzaVisits]);
   const pizzaExpertEarned = pizzaVisits.length >= 3;
-  const cuisineFilters = ["All", ...Array.from(new Set(places.map((place) => place.cuisinePath)))];
+  const cuisineFilters = ["All", ...Array.from(new Set(areaPlaces.map((place) => place.cuisinePath)))];
   const comparison = selectedExperiences.length >= 2 ? { latest: selectedExperiences[0], previous: selectedExperiences[1], delta: selectedExperiences[0].overall - selectedExperiences[1].overall } : null;
   const italianCount = experiences.filter((experience) => experience.cuisinePath === "Italian").length;
 
@@ -131,6 +152,10 @@ export default function Home() {
   function pickVerdict(id: VerdictId) { setVerdict(id); setOverall(verdicts.find((item) => item.id === id)!.overall); }
   const draftPoints = pointsFor({ wait: wait ?? undefined, kudos, review, dish, photoUrl, recommend });
   function selectImage(event: React.ChangeEvent<HTMLInputElement>) { const file = event.currentTarget.files?.[0]; if (!file) return; setPhotoName(file.name); setPhotoUrl(URL.createObjectURL(file)); }
+  function switchArea(next: AreaId) {
+    setArea(next); write("tasteproof-prototype-area", next); setMapFilter("all"); setCuisineFilter("All"); setCocktailFilter(false);
+    setSelectedPlaceId(next === "mission" ? "delfina" : places.find((place) => place.area === next)!.id);
+  }
   function toggleSample() { setShowSample((current) => { write("tasteproof-prototype-show-sample", !current); return !current; }); }
   function saveExperience(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -157,6 +182,9 @@ export default function Home() {
   function saveDinnerDraft(placeId: string, note: string) { setDinnerDraftPlaceId(placeId); setDinnerDraftNote(note); write("tasteproof-prototype-dinner-draft", { placeId, note }); }
 
   const selectedNotice = notices[selectedPlace.id];
+  const selectedPattern = selectedNotice ? null : patterns[selectedPlace.id];
+  const selectedVibe: Vibe = selectedNotice ? vibeOf(selectedNotice) : selectedPattern ? selectedPattern.vibe : "none";
+  const selectedWords = selectedNotice ? statusWords(selectedNotice) : selectedPattern ? selectedPattern.words : vibeWords.none;
   const anySheetOpen = isRecordOpen || isCaptureOpen || isProofCardOpen || Boolean(reward);
   useEffect(() => {
     if (!anySheetOpen) return;
@@ -175,7 +203,7 @@ export default function Home() {
       <button className="brand" type="button" onClick={() => go("map")} aria-label="Tasteproof, back to the map"><TasteproofMark className="brand-mark" /><span>Tasteproof</span></button>
       <nav className="topnav" aria-label="Primary">{navItems.map(({ id, label }) => <button key={id} type="button" className={tab === id ? "is-active" : ""} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}>{label}</button>)}</nav>
       <div className="topbar-end">
-        <span className="where"><b>Mission, SF</b><span>{clock}</span></span>
+        <span className="where"><b>{areaInfo.name}</b><span>{clock}</span></span>
         <button className="points-pill" type="button" onClick={() => go("profile")} aria-label={`${points} points${streak ? `, ${streak}-day streak` : ""}. Open your profile`}><Zap size={15} fill="currentColor" aria-hidden /><b>{points}</b><span className="points-unit">pts</span>{streak > 0 && <span className="points-streak"><Flame size={13} fill="currentColor" aria-hidden />{streak}</span>}</button>
         <button className="btn btn-report topbar-report" type="button" onClick={() => openCapture()}><Megaphone size={18} aria-hidden /> Report</button>
       </div>
@@ -185,22 +213,39 @@ export default function Home() {
       {tab === "map" && <section className="map-page" aria-labelledby="map-title">
         <h1 id="map-title" className="sr-only">What's happening near you tonight</h1>
         <div className="map-column">
+          <div className="area-switch" role="radiogroup" aria-label="Example area">{areas.map((item) => <button key={item.id} type="button" role="radio" aria-checked={area === item.id} className={area === item.id ? "is-on" : ""} onClick={() => switchArea(item.id)}><b>{item.name}</b><small>{item.kind === "city" ? "City" : "Suburb"}</small></button>)}</div>
+          <section className={`lead is-${areaInfo.kind}`} aria-labelledby="lead-title">
+            <div className="lead-head"><h2 id="lead-title">{areaInfo.lead}</h2>{(usingSampleSpots || (areaInfo.kind === "city" && showSample)) && <SourceStamp source="sample" />}</div>
+            {alerts.map((id) => { const place = places.find((item) => item.id === id)!; const why = driversOf(nowNoticeOf(id)).filter((driver) => driver.severity > 0).map((driver) => driver.label.toLowerCase()).join(", "); return <div key={id} className="spot-alert" role="status">
+              <BellRing size={18} aria-hidden />
+              <p><b>{place.short} slipped tonight.</b> {why ? `${why[0].toUpperCase()}${why.slice(1)} compared with its usual.` : "Worse than its usual."}</p>
+              <button className="link-btn" type="button" onClick={() => setSelectedPlaceId(id)}>See it</button>
+              <button className="btn btn-icon" type="button" onClick={() => setDismissedAlerts((current) => [...current, id])} aria-label={`Dismiss the alert for ${place.name}`}><X size={16} /></button>
+            </div>; })}
+            {leadIds.length ? <div className="lead-strip">{leadIds.map((id) => { const place = places.find((item) => item.id === id)!; const notice = notices[id]; const pattern = notice ? null : patterns[id]; const vibe = notice ? vibeOf(notice) : pattern ? pattern.vibe : "none";
+              return <button key={id} type="button" className={`lead-card vibe-${vibe} ${slipped.includes(id) && areaInfo.kind === "suburb" ? "is-slipped" : ""} ${id === selectedPlace.id ? "is-on" : ""}`} onClick={() => setSelectedPlaceId(id)} aria-pressed={id === selectedPlace.id}>
+                <span className="map-pin-badge"><Sticker vibe={vibe} size={1} className={pattern ? "is-history" : ""} />{notice && <DriverBadges notice={notice} bare />}</span>
+                <span className="lead-copy"><b>{place.short}</b><small>{notice ? statusWords(notice) : pattern ? <><History size={11} aria-hidden /> {pattern.words}</> : "No reports"}</small></span>
+              </button>; })}</div>
+              : <p className="quiet lead-empty">Save the places you rotate through with <b>Add to my spots</b>. They show here first, with an alert if one slips.</p>}
+            {usingSampleSpots && <p className="lead-note">Sample spots. Add your own and they replace these.</p>}
+          </section>
           <div className="map-frame">
-            <LiveMap places={places} notices={notices} selectedId={selectedPlace.id} onSelect={setSelectedPlaceId} issueKey={`${timeWindow}-${showSample}`} showSample={showSample} pickIds={pickIds} dimmedIds={dimmedIds} friends={friendMap}>
+            <LiveMap places={areaPlaces} area={area} patterns={patterns} notices={notices} selectedId={selectedPlace.id} onSelect={setSelectedPlaceId} issueKey={`${timeWindow}-${showSample}`} showSample={showSample} pickIds={pickIds} dimmedIds={dimmedIds} friends={friendMap}>
               <div className="map-controls">
                 <div className="filter-chips" role="radiogroup" aria-label="Show on the map">{mapFilters.map(({ id, label, icon: Icon }) => <button key={id} type="button" role="radio" aria-checked={mapFilter === id} className={`filter-chip is-${id} ${mapFilter === id ? "is-on" : ""}`} onClick={() => setMapFilter(id)}>{id === "hot" || id === "rough" ? <Sticker vibe={id} size={0} className="chip-sticker" /> : <Icon size={15} aria-hidden />}{label}{id !== "all" && <span className="chip-count">{filterCounts[id]}</span>}</button>)}</div>
               </div>
               <div className="map-dock">
                 <div className="segmented is-time" role="radiogroup" aria-label="When">{windows.map((item) => <button key={item.id} type="button" role="radio" aria-checked={timeWindow === item.id} className={timeWindow === item.id ? "is-on" : ""} aria-label={item.label} onClick={() => setTimeWindow(item.id)}><span className="label-long" aria-hidden>{item.label}</span><span className="label-short" aria-hidden>{item.short}</span></button>)}</div>
-                <button className="map-fab" type="button" aria-label="Show my nearest place" onClick={() => setSelectedPlaceId([...places].sort((x, y) => x.walkMinutes - y.walkMinutes)[0].id)}><LocateFixed size={19} aria-hidden /></button>
+                <button className="map-fab" type="button" aria-label="Show my nearest place" onClick={() => setSelectedPlaceId([...areaPlaces].sort((x, y) => x.walkMinutes - y.walkMinutes)[0].id)}><LocateFixed size={19} aria-hidden /></button>
               </div>
-              <div className={`map-peek vibe-${vibeOf(selectedNotice)}`}>
-                <button type="button" className="map-peek-main" onClick={() => document.getElementById("place-card")?.scrollIntoView({ behavior: "smooth", block: "start" })} aria-label={`${selectedPlace.name}, ${vibeWords[vibeOf(selectedNotice)]}. Show details`}>
-                  <Sticker vibe={vibeOf(selectedNotice)} size={2} />
+              <div className={`map-peek vibe-${selectedVibe}`}>
+                <button type="button" className="map-peek-main" onClick={() => document.getElementById("place-card")?.scrollIntoView({ behavior: "smooth", block: "start" })} aria-label={`${selectedPlace.name}, ${selectedWords}${selectedPattern ? ", recent history" : ""}. Show details`}>
+                  <Sticker vibe={selectedVibe} size={2} className={selectedPattern ? "is-history" : ""} />
                   <span className="peek-copy">
                     <b>{selectedPlace.name}</b>
                     <small><MapPin size={12} aria-hidden /> {selectedPlace.address} · {selectedPlace.walkMinutes} min</small>
-                    <span className="peek-chips"><span className={`peek-chip vibe-${vibeOf(selectedNotice)}`}>{vibeWords[vibeOf(selectedNotice)]}</span>{selectedNotice && <span className="peek-chip"><WaitText notice={selectedNotice} /></span>}{friendMap[selectedPlace.id].length > 0 && <span className="peek-chip is-friends"><FriendStack friends={friendMap[selectedPlace.id]} max={2} /></span>}</span>
+                    <span className="peek-chips"><span className={`peek-chip vibe-${selectedVibe}`}>{selectedPattern && <History size={12} aria-hidden />}{selectedWords}</span>{selectedNotice ? <span className="peek-chip"><WaitText notice={selectedNotice} /></span> : selectedPattern && <span className="peek-chip">Recent history</span>}{friendMap[selectedPlace.id].length > 0 && <span className="peek-chip is-friends"><FriendStack friends={friendMap[selectedPlace.id]} max={2} /></span>}</span>
                     {selectedNotice && <DriverBadges notice={selectedNotice} />}
                   </span>
                 </button>
@@ -216,22 +261,23 @@ export default function Home() {
             <li><Sticker vibe="good" size={0} />Good</li>
             <li><Sticker vibe="mixed" size={0} />Mixed</li>
             <li><Sticker vibe="rough" size={0} />Rough</li>
+            {areaInfo.kind === "suburb" && <li><Sticker vibe="good" size={0} className="is-history" />Recent history</li>}
             <li className="key-size"><span className="key-sizes" aria-hidden><i /><i /><i /></span>Bigger = busier</li>
           </ul>
         </div>
         <aside className="map-rail" id="place-card" aria-label="Selected place">
-          <Placard place={selectedPlace} notice={selectedNotice} window={timeWindow} saved={savedPlaceIds.includes(selectedPlace.id)} onReport={() => openCapture(selectedPlace.id)} onOpen={() => openRecord(selectedPlace.id)} onSave={() => toggleSavedPlace(selectedPlace.id)} restamp={restamp} visits={selectedExperiences} friends={friendMap[selectedPlace.id]} />
+          <Placard place={selectedPlace} notice={selectedNotice} window={timeWindow} saved={savedPlaceIds.includes(selectedPlace.id)} onReport={() => openCapture(selectedPlace.id)} onOpen={() => openRecord(selectedPlace.id)} onSave={() => toggleSavedPlace(selectedPlace.id)} restamp={restamp} visits={selectedExperiences} friends={friendMap[selectedPlace.id]} pattern={patterns[selectedPlace.id]} />
           <section className="nearby" aria-labelledby="nearby-title">
-            <div className="nearby-head"><h2 id="nearby-title">{mapFilter === "hot" ? "Hot right now" : mapFilter === "short" ? "Walk right in" : mapFilter === "rough" ? "Having a rough night" : "Best bets tonight"}</h2>{showSample && <SourceStamp source="sample" />}</div>
-            {shownPlaces.length ? <div className="notice-list">{shownPlaces.map((place) => <NoticeRow key={place.id} place={place} notice={notices[place.id]} friends={friendMap[place.id]} picked={pickIds.includes(place.id)} selected={place.id === selectedPlace.id} onSelect={() => setSelectedPlaceId(place.id)} />)}</div>
+            <div className="nearby-head"><h2 id="nearby-title">{mapFilter === "hot" ? "Hot right now" : mapFilter === "short" ? "Walk right in" : mapFilter === "rough" ? "Having a rough night" : areaInfo.kind === "suburb" ? "Your spots first" : "Best bets tonight"}</h2>{showSample && <SourceStamp source="sample" />}</div>
+            {shownPlaces.length ? <div className="notice-list">{shownPlaces.map((place) => <NoticeRow key={place.id} place={place} notice={notices[place.id]} pattern={patterns[place.id]} spot={spotIds.includes(place.id)} friends={friendMap[place.id]} picked={pickIds.includes(place.id)} selected={place.id === selectedPlace.id} onSelect={() => setSelectedPlaceId(place.id)} />)}</div>
               : <p className="quiet nearby-empty">Nothing matches right now. <button className="link-btn" type="button" onClick={() => setMapFilter("all")}>Show all places</button></p>}
           </section>
-          <p className="sample-note">{showSample ? <>Live conditions shown here are <b>sample data</b> for this prototype, not real opinions of these restaurants. Your own reports replace them.</> : <>Sample conditions are off. Only your own reports appear.</>} <button className="link-btn" type="button" onClick={toggleSample}>{showSample ? "Hide sample data" : "Show sample data"}</button></p>
+          <p className="sample-note">{showSample ? (areaInfo.kind === "suburb" ? <>The Alpharetta places are <b>invented sample places</b>, with made-up readings and history, to show how a suburb reads. Your own reports replace the readings.</> : <>Live conditions shown here are <b>sample data</b> for this prototype, not real opinions of these restaurants. Your own reports replace them.</>) : <>Sample conditions are off. Only your own reports appear.</>} <button className="link-btn" type="button" onClick={toggleSample}>{showSample ? "Hide sample data" : "Show sample data"}</button></p>
         </aside>
       </section>}
 
       {tab === "places" && <section className="page" aria-labelledby="places-title">
-        <header className="page-head"><div><h1 id="places-title">Places</h1><p>Six Mission restaurants with real addresses from their own sites, and how tonight is going at each.</p></div></header>
+        <header className="page-head"><div><h1 id="places-title">Places</h1><p>{area === "mission" ? "Six Mission restaurants with real addresses from their own sites, and how tonight is going at each." : "Six invented sample places around Alpharetta, judged against their own usual."}</p></div></header>
         <div className="toolbar">
           <label className="search"><Search size={18} aria-hidden /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, cuisine, or street" aria-label="Search places" /></label>
           <label className="sort"><span>Sort</span><select value={sortKey} onChange={(event) => setSortKey(event.target.value as SortKey)}><option value="vibe">Best bets tonight</option><option value="wait">Shortest wait</option><option value="food">Best food tonight</option><option value="service">Best service tonight</option><option value="name">A to Z</option></select></label>
@@ -248,12 +294,12 @@ export default function Home() {
               <h3><button type="button" className="link-title" onClick={() => openRecord(place.id)}>{place.name}</button>{pickIds.includes(place.id) && <span className="pick-tag"><Heart size={12} fill="currentColor" aria-hidden /> Your pick</span>}</h3>
               {friendMap[place.id].length > 0 && <p className="row-friends"><FriendStack friends={friendMap[place.id]} max={3} /> {friendsLine(friendMap[place.id])}</p>}
               {notice && <p className="row-drivers"><WaitText notice={notice} suffix=" wait" /><DriverBadges notice={notice} /></p>}
-              <p className="row-address"><MapPin size={14} aria-hidden /> <b>{place.address}</b> · {place.walkMinutes} min walk</p>
+              <p className="row-address"><MapPin size={14} aria-hidden /> <b>{place.address}</b> · {place.walkMinutes} min {place.area === "mission" ? "walk" : "drive"}{place.isSample && <span className="source-stamp is-place">Sample place</span>}</p>
               <p>{place.cuisine}</p>
               {notice && <p className="place-row-scores"><span><i className={`swatch level-${scoreLevel(notice.food)}`} aria-hidden /> Food {notice.food.toFixed(1)}</span><span><i className={`swatch level-${scoreLevel(notice.service)}`} aria-hidden /> Service {notice.service.toFixed(1)}</span>{notice.withSample && <SourceStamp source="sample" />}<SourceStamp source={notice.source} /></p>}
             </div>
             <div className="place-row-actions">
-              <button className={`btn btn-icon ${savedPlaceIds.includes(place.id) ? "is-on" : ""}`} type="button" onClick={() => toggleSavedPlace(place.id)} aria-pressed={savedPlaceIds.includes(place.id)} aria-label={savedPlaceIds.includes(place.id) ? `Remove ${place.name} from saved` : `Save ${place.name}`}><Bookmark size={18} fill={savedPlaceIds.includes(place.id) ? "currentColor" : "none"} /></button>
+              <button className={`btn btn-icon ${savedPlaceIds.includes(place.id) ? "is-on" : ""}`} type="button" onClick={() => toggleSavedPlace(place.id)} aria-pressed={savedPlaceIds.includes(place.id)} aria-label={savedPlaceIds.includes(place.id) ? `Remove ${place.name} from my spots` : `Add ${place.name} to my spots`}>{savedPlaceIds.includes(place.id) ? <BookmarkCheck size={18} /> : <Bookmark size={18} />}</button>
               {personal && <button className="btn btn-line" type="button" onClick={() => { setCircleComposerExperienceId(personal.id); go("circle"); }}>Share</button>}
               <button className="btn btn-report" type="button" onClick={() => openCapture(place.id)}><Megaphone size={17} aria-hidden /> Report</button>
             </div>
@@ -328,11 +374,11 @@ export default function Home() {
             {dishPaths.length === 0 ? <p className="quiet">No dish named yet. Add one next time you report.</p> : <ul className="paths">{dishPaths.map(([dishName, count]) => <li key={dishName}><span className="path-name">{dishName}</span><span className="meter" aria-hidden><span style={{ width: `${Math.min(count / 3, 1) * 100}%` }} /></span><span className="path-count">{Math.min(count, 3)}/3</span></li>)}</ul>}
           </section>
           <section className="panel" aria-labelledby="saved-title">
-            <h2 id="saved-title">Saved for later</h2>
+            <h2 id="saved-title">My spots</h2>
             {savedPlaceIds.length ? <ul className="saved">{places.filter((place) => savedPlaceIds.includes(place.id)).map((place) => <li key={place.id}>
-              <button className="row-link" type="button" onClick={() => openRecord(place.id)}><Bookmark size={17} fill="currentColor" aria-hidden /><span><b>{place.name}</b><small>{place.address}</small></span><ChevronRight size={17} /></button>
+              <button className="row-link" type="button" onClick={() => openRecord(place.id)}><BookmarkCheck size={17} aria-hidden /><span><b>{place.name}</b><small>{place.address} · {areaOf(place.area).name}</small></span><ChevronRight size={17} /></button>
               <label className="field"><span className="sr-only">Private note for {place.name}</span><textarea value={planningNotes[place.id] ?? ""} onChange={(event) => savePlanningNote(place.id, event.target.value)} placeholder="Dish to try, who to bring, why go back…" maxLength={180} rows={2} /></label>
-            </li>)}</ul> : <p className="quiet">Tap the bookmark on any notice to keep a place here.</p>}
+            </li>)}</ul> : <p className="quiet">Add the places you rotate through with <b>Add to my spots</b>. They show first on the map, with an alert if one slips.</p>}
           </section>
           <section className="panel" aria-labelledby="settings-title">
             <h2 id="settings-title">Prototype settings</h2>
@@ -352,7 +398,7 @@ export default function Home() {
     {isRecordOpen && <div className="overlay" role="presentation" onMouseDown={() => setIsRecordOpen(false)}>
       <aside className="sheet sheet-wide" role="dialog" aria-modal="true" aria-labelledby="record-title" onMouseDown={(event) => event.stopPropagation()}>
         <div className="sheet-top"><span id="record-title" className="sheet-title">Place record</span><button className="btn btn-icon" type="button" onClick={() => setIsRecordOpen(false)} aria-label="Close"><X size={20} /></button></div>
-        <Placard place={selectedPlace} notice={nowNotices[selectedPlace.id]} window="now" saved={savedPlaceIds.includes(selectedPlace.id)} onReport={() => openCapture(selectedPlace.id)} onSave={() => toggleSavedPlace(selectedPlace.id)} />
+        <Placard place={selectedPlace} notice={nowNotices[selectedPlace.id]} window="now" saved={savedPlaceIds.includes(selectedPlace.id)} onReport={() => openCapture(selectedPlace.id)} onSave={() => toggleSavedPlace(selectedPlace.id)} pattern={patterns[selectedPlace.id]} />
         {showSample && <section className="record-section" aria-labelledby="drift-title">
           <h3 id="drift-title">Tonight against the same night last week</h3>
           {(() => { const tonight = noticeFor(selectedPlace.id, "now", true, []); const lastWeek = noticeFor(selectedPlace.id, "week", true, []); if (!tonight || !lastWeek) return null; return <table className="drift">

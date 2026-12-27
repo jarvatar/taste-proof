@@ -1,8 +1,7 @@
-import { ArrowRight, ConciergeBell, Hourglass, Users, Bookmark, Check, Clock3, Copy, Heart, MapPin, Megaphone, Minus, Navigation, TrendingDown, TrendingUp, TriangleAlert, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, BookmarkCheck, ConciergeBell, History, Hourglass, Users, Bookmark, Check, Clock3, Copy, Heart, MapPin, Megaphone, Minus, Navigation, TrendingDown, TrendingUp, TriangleAlert, UtensilsCrossed } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { busyNames, busyness, deltaIsProblem, deltaText, directionsUrl, DriverId, driversOf, waitDelta, Experience, Friend, Notice, Place, postedLabel, scoreLevel, serviceIsPoor, TimeWindow, Vibe, vibeLevel, vibeOf, vibeWords, waitLabel } from "@/lib/live";
+import { areaOf, busyNames, busyness, isThin, Pattern, placeCity, statusWords, deltaIsProblem, deltaText, directionsUrl, DriverId, driversOf, waitDelta, Experience, Friend, Notice, Place, postedLabel, scoreLevel, serviceIsPoor, TimeWindow, Vibe, vibeLevel, vibeOf, vibeWords, waitLabel } from "@/lib/live";
 
-/** One glyph per verdict, so the map reads without words: flame, smile, meh, frown. */
 /** One drawn icon per status, each a different shape so the state reads without colour:
  * Hot = flame, Good = check, Mixed = so-so wave, Rough = alert mark, None = question mark. */
 export function VibeIcon({ vibe, size = 18 }: { vibe: Vibe; size?: number }) {
@@ -68,6 +67,15 @@ function Trend({ now, before, kind }: { now: number; before?: number; kind: "wai
   return <span className={`trend ${better ? "is-better" : "is-worse"}`}><Icon size={13} aria-hidden /> {words}</span>;
 }
 
+/** Recent history, for places with few or no reports tonight. Clearly not live. */
+export function PatternNote({ pattern, compact = false }: { pattern: Pattern; compact?: boolean }) {
+  return <div className={`pattern-note ${compact ? "is-compact" : ""}`}>
+    <p className="pattern-head"><History size={15} aria-hidden /><b>Recent history</b><span>not live</span>{pattern.hasSample && <SourceStamp source="sample" />}</p>
+    <p className="pattern-line">{pattern.food}.</p>
+    {!compact && <p className="pattern-line is-minor">{pattern.service} · {pattern.wait}</p>}
+  </div>;
+}
+
 export function SourceStamp({ source }: { source: Notice["source"] }) {
   return <span className={`source-stamp ${source === "yours" ? "is-yours" : ""}`}>{source === "yours" ? "Your report" : "Sample"}</span>;
 }
@@ -75,30 +83,31 @@ export function SourceStamp({ source }: { source: Notice["source"] }) {
 const windowWords: Record<TimeWindow, string> = { now: "Tonight", "1h": "An hour ago", "3h": "Three hours ago", week: "Last week" };
 
 /** The place card: verdict sticker, where it is (with directions), the three numbers, who's there, and tips. */
-export function Placard({ place, notice, window, saved, onReport, onOpen, onSave, restamp, visits = [], friends = [] }: {
+export function Placard({ place, notice, window, saved, onReport, onOpen, onSave, restamp, visits = [], friends = [], pattern = null }: {
   place: Place; notice: Notice | null; window: TimeWindow; saved: boolean;
-  onReport: () => void; onOpen?: () => void; onSave: () => void; restamp?: string; visits?: Experience[]; friends?: Friend[];
+  onReport: () => void; onOpen?: () => void; onSave: () => void; restamp?: string; visits?: Experience[]; friends?: Friend[]; pattern?: Pattern | null;
 }) {
-  const vibe = vibeOf(notice);
+  const fromHistory = !notice && Boolean(pattern);
+  const vibe = notice ? vibeOf(notice) : pattern ? pattern.vibe : "none";
   const level = vibeLevel(vibe);
   const picked = visits.some((visit) => visit.recommend);
   const tips = visits.filter((visit) => visit.review.trim() || visit.dish.trim()).slice(0, 2);
   const [copied, setCopied] = useState(false);
   function copyAddress() {
-    navigator.clipboard?.writeText(`${place.address}, San Francisco, CA`).then(() => { setCopied(true); globalThis.setTimeout(() => setCopied(false), 1600); }).catch(() => undefined);
+    navigator.clipboard?.writeText(`${place.address}, ${placeCity(place)}`).then(() => { setCopied(true); globalThis.setTimeout(() => setCopied(false), 1600); }).catch(() => undefined);
   }
-  return <article key={notice?.source === "yours" ? restamp : undefined} className={`placard level-${level} vibe-${vibe} ${notice?.source === "yours" && restamp ? "is-reissued" : ""}`} aria-label={`${place.name}, ${vibeWords[vibe]}`}>
+  return <article key={notice?.source === "yours" ? restamp : undefined} className={`placard level-${level} vibe-${vibe} ${fromHistory ? "is-history" : ""} ${notice?.source === "yours" && restamp ? "is-reissued" : ""}`} aria-label={`${place.name}, ${notice ? statusWords(notice) : pattern ? `${pattern.words}, recent history` : vibeWords.none}`}>
     <header className="placard-hero">
-      <Sticker vibe={vibe} size={3} className="placard-sticker" />
+      <Sticker vibe={vibe} size={3} className={`placard-sticker ${fromHistory ? "is-history" : ""}`} />
       <div className="placard-title">
         <h2>{place.name}</h2>
-        <p className="placard-verdict"><b><Sticker vibe={vibe} size={0} />{vibe === "hot" ? "Hot tonight" : vibeWords[vibe]}</b>{notice ? <span><BusyMeter notice={notice} /> {busyNames[busyness(notice)]}</span> : <span>{windowWords[window]}</span>}</p>
+        <p className="placard-verdict"><b><Sticker vibe={vibe} size={0} />{!notice ? (pattern ? pattern.words : vibeWords.none) : vibe === "hot" ? "Hot tonight" : statusWords(notice)}</b>{notice ? <span><BusyMeter notice={notice} /> {busyNames[busyness(notice)]}</span> : <span>{pattern ? "No reports tonight" : windowWords[window]}</span>}</p>
         {notice && <DriverBadges notice={notice} />}
-        <p className="placard-cuisine">{place.cuisine}{picked && <span className="pick-tag"><Heart size={12} fill="currentColor" aria-hidden /> Your pick</span>}</p>
+        <p className="placard-cuisine">{place.cuisine}{place.isSample && <span className="source-stamp is-place">Sample place</span>}{picked && <span className="pick-tag"><Heart size={12} fill="currentColor" aria-hidden /> Your pick</span>}</p>
       </div>
     </header>
     <div className="placard-where">
-      <p className="placard-address"><MapPin size={16} aria-hidden /><span><b>{place.address}</b><small>{place.walkMinutes} min walk · Mission, SF</small></span></p>
+      <p className="placard-address"><MapPin size={16} aria-hidden /><span><b>{place.address}</b><small>{place.walkMinutes} min {place.area === "mission" ? "walk" : "drive"} · {areaOf(place.area).name}</small></span></p>
       <div className="where-actions">
         <a className="tile-btn" href={directionsUrl(place)} target="_blank" rel="noreferrer"><Navigation size={17} aria-hidden /> Directions</a>
         <button className="tile-btn" type="button" onClick={copyAddress}>{copied ? <><Check size={17} aria-hidden /> Copied</> : <><Copy size={17} aria-hidden /> Copy address</>}</button>
@@ -111,7 +120,8 @@ export function Placard({ place, notice, window, saved, onReport, onOpen, onSave
         <div className={`stat level-${scoreLevel(notice.service)}`}><dt>Service</dt><dd>{notice.service.toFixed(1)}</dd><Trend now={notice.service} before={notice.previous?.service} kind="score" /></div>
       </dl>
       {(notice.note || serviceIsPoor(notice)) && <p className={`placard-note ${serviceIsPoor(notice) ? "is-alert" : ""}`}>{serviceIsPoor(notice) ? <TriangleAlert size={17} aria-hidden /> : <Megaphone size={17} aria-hidden />}<span>{serviceIsPoor(notice) && <b>Service is struggling. </b>}{notice.note}</span></p>}
-    </> : <p className="placard-empty">No reports here {window === "now" ? "tonight" : "in this window"}. Yours would be the first, and first reports earn bonus points.</p>}
+      {isThin(notice) && pattern && <PatternNote pattern={pattern} compact />}
+    </> : pattern ? <PatternNote pattern={pattern} /> : <p className="placard-empty">No reports here {window === "now" ? "tonight" : "in this window"}. Yours would be the first, and first reports earn bonus points.</p>}
     {friends.length > 0 && <p className="placard-friends"><FriendStack friends={friends} /><span>{friendsLine(friends)}</span><SourceStamp source="sample" /></p>}
     {notice && <footer className="placard-foot"><span><Clock3 size={14} aria-hidden /> {window === "week" ? "" : `${windowWords[window]} · `}{postedLabel(notice.postedMinutesAgo, window)} · {notice.reports} report{notice.reports === 1 ? "" : "s"}</span><span className="stamps">{notice.withSample && <SourceStamp source="sample" />}<SourceStamp key={restamp} source={notice.source} /></span></footer>}
     <section className="placard-tips" aria-label="Tips and picks">
@@ -126,27 +136,29 @@ export function Placard({ place, notice, window, saved, onReport, onOpen, onSave
       <button className="btn btn-report btn-wide" type="button" onClick={onReport}><Megaphone size={19} aria-hidden /> {notice ? "Report from here" : "Be the first to report"}</button>
       <div className="placard-secondary">
         {onOpen && <button className="btn btn-line" type="button" onClick={onOpen}>Details <ArrowRight size={16} aria-hidden /></button>}
-        <button className={`btn btn-line ${saved ? "is-on" : ""}`} type="button" onClick={onSave} aria-pressed={saved}><Bookmark size={17} fill={saved ? "currentColor" : "none"} aria-hidden /> {saved ? "Saved" : "Save"}</button>
+        <button className={`btn btn-line ${saved ? "is-on" : ""}`} type="button" onClick={onSave} aria-pressed={saved}>{saved ? <BookmarkCheck size={17} aria-hidden /> : <Bookmark size={17} aria-hidden />} {saved ? "My spot" : "Add to my spots"}</button>
       </div>
     </div>
   </article>;
 }
 
 /** One row of a list: verdict tile, name, address, wait. */
-export function NoticeRow({ place, notice, selected, onSelect, picked, trailing, friends = [] }: {
-  place: Place; notice: Notice | null; selected?: boolean; onSelect: () => void; picked?: boolean; trailing?: ReactNode; friends?: Friend[];
+export function NoticeRow({ place, notice, selected, onSelect, picked, trailing, friends = [], pattern = null, spot = false }: {
+  place: Place; notice: Notice | null; selected?: boolean; onSelect: () => void; picked?: boolean; trailing?: ReactNode; friends?: Friend[]; pattern?: Pattern | null; spot?: boolean;
 }) {
-  const vibe = vibeOf(notice);
+  const fromHistory = !notice && Boolean(pattern);
+  const vibe = notice ? vibeOf(notice) : pattern ? pattern.vibe : "none";
   return <div className={`notice-row ${selected ? "is-selected" : ""}`}>
     <button type="button" className="notice-row-main" onClick={onSelect} aria-pressed={selected}>
-      <span className="notice-tile-slot"><Sticker vibe={vibe} size={busyness(notice)} /></span>
+      <span className="notice-tile-slot"><Sticker vibe={vibe} size={busyness(notice)} className={fromHistory ? "is-history" : ""} /></span>
       <span className="notice-row-copy">
-        <b>{place.name}{picked && <Heart size={13} fill="currentColor" aria-label="Your pick" className="row-pick" />}</b>
+        <b>{place.name}{spot && <BookmarkCheck size={13} aria-label="My spot" className="row-spot" />}{picked && <Heart size={13} fill="currentColor" aria-label="Your pick" className="row-pick" />}</b>
         <small className="row-address">{place.address} · {place.walkMinutes} min</small>
-        <small className={`row-state vibe-${vibe}`}>{vibeWords[vibe]}{notice && <> · <WaitText notice={notice} /></>}{friends.length > 0 && <FriendStack friends={friends} max={2} />}</small>
+        <small className={`row-state vibe-${vibe} ${fromHistory ? "is-history" : ""}`}>{notice ? statusWords(notice) : pattern ? <><History size={12} aria-hidden /> {pattern.words} · recent history</> : vibeWords.none}{notice && <> · <WaitText notice={notice} /></>}{friends.length > 0 && <FriendStack friends={friends} max={2} />}</small>
         {notice && <DriverBadges notice={notice} />}
+        {pattern && (!notice || isThin(notice)) && <small className="row-pattern">{notice ? "Few reports tonight. " : ""}{pattern.food}</small>}
       </span>
-      <span className="notice-wait"><b>{notice ? (notice.wait ? notice.wait : "0") : "—"}</b><small>{notice ? "min" : ""}</small></span>
+      <span className={`notice-wait ${fromHistory ? "is-history" : ""}`}><b>{notice ? (notice.wait ? notice.wait : "0") : pattern ? `~${pattern.typicalWait}` : "—"}</b><small>{notice || pattern ? "min" : ""}</small></span>
     </button>
     {trailing}
   </div>;

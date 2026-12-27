@@ -442,6 +442,14 @@ A 22px pill in Sample Wash with a dashed Sample Line border, Rough text, Stamp t
 ### Brand Mark
 A 32px round wine sticker with a white rim, a gloss highlight and a cream check-in tick, with a soft wine drop shadow. The same mark is the favicon.
 
+## Suburb mode
+
+- An area switch (Mission, SF | Alpharetta, GA) sits above the map. The lead strip under it says "Hot now" in the city and "Your spots tonight" in the suburb.
+- Lead cards are cream pills with a size-1 sticker, the short name and the status words. A slipped spot gets a red ring.
+- Spot alerts are a rounded bad-tint banner with a bell, one sentence on what slipped against its usual, "See it" and a dismiss button.
+- Recent history is never drawn like live data: the sticker is faded with a dashed ink rim and a small history badge, words read "Usually good", and the note box has a dashed border with "Recent history" and "not live".
+- Invented places carry a "Sample place" stamp next to the cuisine.
+
 ## Do's and Don'ts
 
 ### Do:
