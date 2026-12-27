@@ -7,12 +7,23 @@ export type KudoKey = "food" | "service" | "atmosphere";
 export type Lens = "busy" | "service" | "food";
 export type TimeWindow = "now" | "1h" | "3h" | "week";
 export type Level = "good" | "mid" | "bad" | "none";
+export type AreaId = "mission" | "alpharetta";
+export type Area = { id: AreaId; name: string; short: string; city: string; kind: "city" | "suburb"; lead: string; mapLabel: string };
+export const areas: Area[] = [
+  { id: "mission", name: "Mission, SF", short: "Mission", city: "San Francisco, CA", kind: "city", lead: "Hot now", mapLabel: "Map of nearby restaurants in the Mission" },
+  { id: "alpharetta", name: "Alpharetta, GA", short: "Alpharetta", city: "Alpharetta, GA", kind: "suburb", lead: "Your spots tonight", mapLabel: "Map of sample restaurants in Alpharetta" },
+];
+export const areaOf = (id: AreaId) => areas.find((area) => area.id === id) ?? areas[0];
 
 export type Place = {
   id: string; name: string; short: string; cuisine: string; cuisinePath: string; address: string;
   district: string; dishPrompt: string; sourceName: string; sourceUrl: string;
   scenario: string; scenarioDetail: string; fieldBrief: string; hasOfficialCocktailSample?: boolean;
   walkMinutes: number;
+  /** Which example area the place belongs to. */
+  area: AreaId;
+  /** True for invented places (the suburban demo). Never shown as a real business. */
+  isSample?: boolean;
   /** Map position in the 740 x 720 Mission grid, and which side of the dot the pin hangs. */
   map: { x: number; y: number; hang: "above" | "below" | "left" | "right" };
   timeline: { stamp: string; label: string; detail: string }[];
@@ -33,26 +44,51 @@ export type Notice = Reading & {
   source: "sample" | "yours"; postedMinutesAgo: number; previous?: Reading;
   /** The usual wait for this night (same night last week). Undefined when unknown or when this is last week. */
   usual?: number;
+  /** The place's own usual food and service (same night last week). */
+  usualFood?: number; usualService?: number;
   /** A "yours" notice that also blends in sample counts, fallbacks or trends; it must still carry a SAMPLE stamp. */
   withSample?: boolean;
 };
 
 export const places: Place[] = [
-  { id: "base-camp", name: "Base Camp", short: "Base Camp", cuisine: "Nepalese cuisine", cuisinePath: "Nepalese", address: "2400 Folsom Street", district: "Mission", dishPrompt: "Name the dish you tried", sourceName: "Official site", sourceUrl: "https://basecampsf.com/", scenario: "Route anchor", scenarioDetail: "Prototype state: use this record to explore a high-interest discovery stop.", fieldBrief: "The official restaurant site presents Base Camp as a Nepali cuisine restaurant in San Francisco.", walkMinutes: 11, map: { x: 680, y: 360, hang: "left" }, timeline: [{ stamp: "Source record", label: "Folsom Street location", detail: "The official site identifies Base Camp at 2400 Folsom Street and describes a blend of Nepali spices, California produce, and hospitality." }] },
-  { id: "papalote", name: "Papalote Mexican Grill", short: "Papalote", cuisine: "Mission District Mexican grill", cuisinePath: "Mexican", address: "3409 24th Street", district: "Mission", dishPrompt: "Name the burrito, taco, or dish you tried", sourceName: "Official site", sourceUrl: "https://papalote-sf.com/", scenario: "Off-night prompt", scenarioDetail: "Prototype state: show how one checked-in visit can feel different without rewriting the whole place record.", fieldBrief: "Its official site identifies Papalote as a Mission District Mexican grill founded in 1999.", walkMinutes: 10, map: { x: 225, y: 680, hang: "left" }, timeline: [{ stamp: "Mid-1960s", label: "Family culinary tradition", detail: "Papalote’s official site traces a family culinary tradition in San Francisco to its Grand-Aunt Celia." }, { stamp: "1999", label: "Mission doors open", detail: "The official site states Papalote opened in the Mission District on March 17, 1999." }] },
-  { id: "lers-ros", name: "Lers Ros Thai", short: "Lers Ros", cuisine: "Thai cuisine", cuisinePath: "Thai", address: "3189 16th Street", district: "Mission", dishPrompt: "Name the dish you came for", sourceName: "Official location page", sourceUrl: "https://lersros.com/16th.html", scenario: "Repeat-visit route", scenarioDetail: "Prototype state: use repeat dish entries to explore a Dish Expert pathway.", fieldBrief: "The official 16th Street location page lists this Mission address and daily service hours.", walkMinutes: 7, map: { x: 225, y: 40, hang: "right" }, timeline: [{ stamp: "2008", label: "San Francisco origin", detail: "Lers Ros states it originated in San Francisco in 2008 under chef-owner Tom Silargorn." }, { stamp: "Source record", label: "16th Street location", detail: "The official location page identifies the 3189 16th Street restaurant and its service hours." }] },
-  { id: "delfina", name: "Delfina", short: "Delfina", cuisine: "Cal-Italian trattoria", cuisinePath: "Italian", address: "3621 18th Street", district: "Mission", dishPrompt: "Name the pasta, pizza, antipasto, or dish you tried", sourceName: "Official site", sourceUrl: "https://www.delfinasf.com/", scenario: "Italian badge lane", scenarioDetail: "Prototype test lane: log your own verified Italian visits here to advance the Italian Taste Maker route.", fieldBrief: "The official site lists Delfina at 3621 18th Street, between Guerrero and Dolores in San Francisco.", hasOfficialCocktailSample: true, walkMinutes: 4, map: { x: 108, y: 200, hang: "above" }, timeline: [{ stamp: "1998", label: "Cal-Italian table", detail: "Delfina’s official description identifies the Mission restaurant as serving Cal-Italian cuisine since 1998." }, { stamp: "Source record", label: "18th Street location", detail: "The official site lists the current Mission address and dinner service hours." }] },
-  { id: "beretta", name: "Beretta Valencia", short: "Beretta", cuisine: "Italian plates, pasta and pizza", cuisinePath: "Italian", address: "1199 Valencia Street", district: "Mission", dishPrompt: "Name the pasta, pizza, or dish you tried", sourceName: "Official Valencia site", sourceUrl: "https://www.berettasf.com/valencia/", scenario: "Italian comparison lane", scenarioDetail: "Prototype test lane: revisit on a different day and compare only your own documented scores.", fieldBrief: "The official Valencia menu includes Italian antipasti, pasta, risotto, and pizza offerings.", hasOfficialCocktailSample: true, walkMinutes: 8, map: { x: 280, y: 600, hang: "right" }, timeline: [{ stamp: "Source record", label: "Valencia at 23rd", detail: "Beretta’s official site identifies the restaurant as a long-standing Mission presence at Valencia Street and 23rd." }, { stamp: "Menu record", label: "Italian menu context", detail: "The official Valencia menu documents pasta, risotto, pizza, and antipasti categories." }] },
-  { id: "pizzeria-delfina", name: "Pizzeria Delfina", short: "Pizzeria D.", cuisine: "Neapolitan-style pizza and pasta", cuisinePath: "Italian", address: "3611 18th Street", district: "Mission", dishPrompt: "Name the pizza, pasta, or dish you tried", sourceName: "Official Mission page", sourceUrl: "https://www.pizzeriadelfina.com/location/mission-district/", scenario: "Italian dish route", scenarioDetail: "Prototype test lane: repeat a named Italian dish to exercise the Dish Expert path alongside cuisine progress.", fieldBrief: "The official Mission page describes this 18th Street record as the original Pizzeria Delfina, next to the Delfina trattoria.", walkMinutes: 4, map: { x: 128, y: 206, hang: "below" }, timeline: [{ stamp: "Original", label: "18th Street window", detail: "The official site identifies this as the original Pizzeria Delfina location in the Mission." }, { stamp: "Source record", label: "Wood-fired style", detail: "The official page describes wood-fired Neapolitan-style pizzas, salads, and pastas for pickup or delivery." }] },
+  { id: "base-camp", name: "Base Camp", short: "Base Camp", cuisine: "Nepalese cuisine", cuisinePath: "Nepalese", address: "2400 Folsom Street", district: "Mission", dishPrompt: "Name the dish you tried", sourceName: "Official site", sourceUrl: "https://basecampsf.com/", scenario: "Route anchor", scenarioDetail: "Prototype state: use this record to explore a high-interest discovery stop.", fieldBrief: "The official restaurant site presents Base Camp as a Nepali cuisine restaurant in San Francisco.", walkMinutes: 11, area: "mission", map: { x: 680, y: 360, hang: "left" }, timeline: [{ stamp: "Source record", label: "Folsom Street location", detail: "The official site identifies Base Camp at 2400 Folsom Street and describes a blend of Nepali spices, California produce, and hospitality." }] },
+  { id: "papalote", name: "Papalote Mexican Grill", short: "Papalote", cuisine: "Mission District Mexican grill", cuisinePath: "Mexican", address: "3409 24th Street", district: "Mission", dishPrompt: "Name the burrito, taco, or dish you tried", sourceName: "Official site", sourceUrl: "https://papalote-sf.com/", scenario: "Off-night prompt", scenarioDetail: "Prototype state: show how one checked-in visit can feel different without rewriting the whole place record.", fieldBrief: "Its official site identifies Papalote as a Mission District Mexican grill founded in 1999.", walkMinutes: 10, area: "mission", map: { x: 225, y: 680, hang: "left" }, timeline: [{ stamp: "Mid-1960s", label: "Family culinary tradition", detail: "Papalote’s official site traces a family culinary tradition in San Francisco to its Grand-Aunt Celia." }, { stamp: "1999", label: "Mission doors open", detail: "The official site states Papalote opened in the Mission District on March 17, 1999." }] },
+  { id: "lers-ros", name: "Lers Ros Thai", short: "Lers Ros", cuisine: "Thai cuisine", cuisinePath: "Thai", address: "3189 16th Street", district: "Mission", dishPrompt: "Name the dish you came for", sourceName: "Official location page", sourceUrl: "https://lersros.com/16th.html", scenario: "Repeat-visit route", scenarioDetail: "Prototype state: use repeat dish entries to explore a Dish Expert pathway.", fieldBrief: "The official 16th Street location page lists this Mission address and daily service hours.", walkMinutes: 7, area: "mission", map: { x: 225, y: 40, hang: "right" }, timeline: [{ stamp: "2008", label: "San Francisco origin", detail: "Lers Ros states it originated in San Francisco in 2008 under chef-owner Tom Silargorn." }, { stamp: "Source record", label: "16th Street location", detail: "The official location page identifies the 3189 16th Street restaurant and its service hours." }] },
+  { id: "delfina", name: "Delfina", short: "Delfina", cuisine: "Cal-Italian trattoria", cuisinePath: "Italian", address: "3621 18th Street", district: "Mission", dishPrompt: "Name the pasta, pizza, antipasto, or dish you tried", sourceName: "Official site", sourceUrl: "https://www.delfinasf.com/", scenario: "Italian badge lane", scenarioDetail: "Prototype test lane: log your own verified Italian visits here to advance the Italian Taste Maker route.", fieldBrief: "The official site lists Delfina at 3621 18th Street, between Guerrero and Dolores in San Francisco.", hasOfficialCocktailSample: true, walkMinutes: 4, area: "mission", map: { x: 108, y: 200, hang: "above" }, timeline: [{ stamp: "1998", label: "Cal-Italian table", detail: "Delfina’s official description identifies the Mission restaurant as serving Cal-Italian cuisine since 1998." }, { stamp: "Source record", label: "18th Street location", detail: "The official site lists the current Mission address and dinner service hours." }] },
+  { id: "beretta", name: "Beretta Valencia", short: "Beretta", cuisine: "Italian plates, pasta and pizza", cuisinePath: "Italian", address: "1199 Valencia Street", district: "Mission", dishPrompt: "Name the pasta, pizza, or dish you tried", sourceName: "Official Valencia site", sourceUrl: "https://www.berettasf.com/valencia/", scenario: "Italian comparison lane", scenarioDetail: "Prototype test lane: revisit on a different day and compare only your own documented scores.", fieldBrief: "The official Valencia menu includes Italian antipasti, pasta, risotto, and pizza offerings.", hasOfficialCocktailSample: true, walkMinutes: 8, area: "mission", map: { x: 280, y: 600, hang: "right" }, timeline: [{ stamp: "Source record", label: "Valencia at 23rd", detail: "Beretta’s official site identifies the restaurant as a long-standing Mission presence at Valencia Street and 23rd." }, { stamp: "Menu record", label: "Italian menu context", detail: "The official Valencia menu documents pasta, risotto, pizza, and antipasti categories." }] },
+  { id: "pizzeria-delfina", name: "Pizzeria Delfina", short: "Pizzeria D.", cuisine: "Neapolitan-style pizza and pasta", cuisinePath: "Italian", address: "3611 18th Street", district: "Mission", dishPrompt: "Name the pizza, pasta, or dish you tried", sourceName: "Official Mission page", sourceUrl: "https://www.pizzeriadelfina.com/location/mission-district/", scenario: "Italian dish route", scenarioDetail: "Prototype test lane: repeat a named Italian dish to exercise the Dish Expert path alongside cuisine progress.", fieldBrief: "The official Mission page describes this 18th Street record as the original Pizzeria Delfina, next to the Delfina trattoria.", walkMinutes: 4, area: "mission", map: { x: 128, y: 206, hang: "below" }, timeline: [{ stamp: "Original", label: "18th Street window", detail: "The official site identifies this as the original Pizzeria Delfina location in the Mission." }, { stamp: "Source record", label: "Wood-fired style", detail: "The official page describes wood-fired Neapolitan-style pizzas, salads, and pastas for pickup or delivery." }] },
 ];
 
+/** SAMPLE ONLY. Invented places for the suburban demo: the names, cuisines and readings are made up.
+ * Addresses are road intersections, not a business address. */
+const samplePlace = (id: string, name: string, short: string, cuisine: string, cuisinePath: string, address: string, minutes: number, map: Place["map"]): Place => ({
+  id, name, short, cuisine, cuisinePath, address, district: "Alpharetta", dishPrompt: "Name the dish you tried", sourceName: "Sample place", sourceUrl: "",
+  scenario: "Suburban demo", scenarioDetail: "Prototype state: an invented local spot that shows how Tasteproof reads against a place's own usual.",
+  fieldBrief: "This is an invented sample place for the Alpharetta demo. It is not a real restaurant, and its readings and history are made up.",
+  walkMinutes: minutes, area: "alpharetta", isSample: true, map, timeline: [],
+});
+places.push(
+  samplePlace("maple-main", "Maple & Main", "Maple & Main", "Neighborhood American grill", "American", "Main St & Milton Ave", 6, { x: 300, y: 300, hang: "right" }),
+  samplePlace("casa-ocotillo", "Casa Ocotillo", "Casa Ocotillo", "Family Mexican kitchen", "Mexican", "Haynes Bridge Rd & Old Milton Pkwy", 9, { x: 470, y: 470, hang: "right" }),
+  samplePlace("brick-oven", "Brick Oven Social", "Brick Oven", "Wood-fired pizza and pasta", "Italian", "Academy St & Main St", 5, { x: 250, y: 390, hang: "left" }),
+  samplePlace("pho-lantern", "Pho Lantern", "Pho Lantern", "Vietnamese noodle house", "Vietnamese", "Old Milton Pkwy & GA-400", 12, { x: 620, y: 640, hang: "above" }),
+  samplePlace("sakura-hill", "Sakura Hill", "Sakura Hill", "Sushi and Japanese grill", "Japanese", "Windward Pkwy & Westside Pkwy", 15, { x: 560, y: 120, hang: "left" }),
+  samplePlace("copper-kettle", "Copper Kettle Diner", "Copper Kettle", "All-day diner", "American", "Mansell Rd & North Point Pkwy", 14, { x: 150, y: 620, hang: "right" }),
+);
+
 /** SAMPLE ONLY. Invented conditions for demonstrating the interface; not opinions about these businesses. */
-const sampleReadings: Record<string, Record<TimeWindow, Reading>> = {
+const sampleReadings: Record<string, Partial<Record<TimeWindow, Reading>>> = {
   "base-camp": { now: { wait: 0, food: 4.3, service: 4.4, reports: 3 }, "1h": { wait: 0, food: 4.2, service: 4.4, reports: 2 }, "3h": { wait: 5, food: 4.3, service: 4.2, reports: 4 }, week: { wait: 10, food: 4.1, service: 4.0, reports: 19 } },
   papalote: { now: { wait: 15, food: 4.4, service: 3.2, reports: 7, note: "Line to the counter; reports say the register is short-staffed." }, "1h": { wait: 10, food: 4.4, service: 3.6, reports: 5 }, "3h": { wait: 5, food: 4.3, service: 4.1, reports: 6 }, week: { wait: 10, food: 4.3, service: 3.9, reports: 31 } },
   "lers-ros": { now: { wait: 5, food: 4.5, service: 4.1, reports: 4 }, "1h": { wait: 10, food: 4.4, service: 4.0, reports: 6 }, "3h": { wait: 0, food: 4.5, service: 4.2, reports: 2 }, week: { wait: 5, food: 4.4, service: 4.1, reports: 24 } },
   delfina: { now: { wait: 25, food: 4.6, service: 3.9, reports: 6, note: "Kitchen on form; dining room stretched thin." }, "1h": { wait: 15, food: 4.6, service: 4.2, reports: 4 }, "3h": { wait: 0, food: 4.5, service: 4.3, reports: 1 }, week: { wait: 20, food: 4.5, service: 4.1, reports: 27 } },
   beretta: { now: { wait: 20, food: 4.0, service: 4.2, reports: 5 }, "1h": { wait: 25, food: 4.1, service: 4.2, reports: 7 }, "3h": { wait: 10, food: 4.0, service: 4.3, reports: 3 }, week: { wait: 15, food: 4.1, service: 4.1, reports: 22 } },
+  "maple-main": { now: { wait: 10, food: 4.4, service: 4.3, reports: 2 }, "1h": { wait: 5, food: 4.4, service: 4.4, reports: 1 }, week: { wait: 10, food: 4.4, service: 4.3, reports: 6 } },
+  "casa-ocotillo": { now: { wait: 15, food: 4.3, service: 3.5, reports: 3, note: "Food is still good; reports say they are short a server and refills are slow." }, "1h": { wait: 10, food: 4.4, service: 3.9, reports: 2 }, week: { wait: 10, food: 4.4, service: 4.3, reports: 7 } },
+  "brick-oven": { now: { wait: 30, food: 4.3, service: 4.1, reports: 4, note: "Youth soccer crowd; the wait is longer than a usual Saturday." }, "1h": { wait: 20, food: 4.3, service: 4.2, reports: 2 }, week: { wait: 15, food: 4.3, service: 4.2, reports: 9 } },
+  "copper-kettle": { now: { wait: 0, food: 4.1, service: 4.2, reports: 1 }, week: { wait: 5, food: 4.0, service: 4.2, reports: 4 } },
+  "pho-lantern": { week: { wait: 5, food: 4.5, service: 4.2, reports: 3 } },
+  "sakura-hill": { week: { wait: 10, food: 4.2, service: 4.4, reports: 4 } },
   "pizzeria-delfina": { now: { wait: 50, food: 4.2, service: 3.1, reports: 9, note: "Slammed. Reports mention a 50-minute quote at the window and slow refills." }, "1h": { wait: 35, food: 4.3, service: 3.5, reports: 8 }, "3h": { wait: 10, food: 4.3, service: 4.0, reports: 3 }, week: { wait: 30, food: 4.2, service: 3.7, reports: 35 } },
 };
 
@@ -73,14 +109,18 @@ export function noticeFor(placeId: string, window: TimeWindow, showSample: boole
   const samples = sampleReadings[placeId];
   const index = windowOrder.indexOf(window);
   const sample = showSample ? samples[window] : undefined;
-  const previous = showSample && index < windowOrder.length - 1 ? samples[windowOrder[index + 1]] : undefined;
-  const usual = showSample && window !== "week" ? samples.week.wait : undefined;
+  const previous = showSample && index < windowOrder.length - 1 ? windowOrder.slice(index + 1).map((key) => samples[key]).find(Boolean) : undefined;
+  const base = showSample && window !== "week" ? samples.week : undefined;
+  const usual = base?.wait;
+  const usualFood = base?.food, usualService = base?.service;
   if (window === "now") {
     const own = experiences.find((experience) => experience.placeId === placeId && experience.createdAt && Date.now() - Date.parse(experience.createdAt) < OWN_REPORT_WINDOW_MS);
     if (own) {
       const minutes = Math.max(0, Math.round((Date.now() - Date.parse(own.createdAt!)) / 60000));
       return {
-        source: "yours", postedMinutesAgo: minutes, previous: sample, withSample: !!sample, usual,
+        source: "yours", postedMinutesAgo: minutes, previous: sample, withSample: !!sample,
+        // Compare with the usual only what the viewer actually reported (their scores are whole 1 to 5 steps).
+        usual: own.wait !== undefined ? usual : undefined, usualFood: own.kudos.food ? usualFood : undefined, usualService: own.kudos.service ? usualService : undefined,
         wait: own.wait ?? sample?.wait ?? 0,
         food: own.kudos.food || own.overall,
         service: own.kudos.service || sample?.service || own.overall,
@@ -90,7 +130,7 @@ export function noticeFor(placeId: string, window: TimeWindow, showSample: boole
     }
   }
   if (!sample) return null;
-  return { ...sample, source: "sample", postedMinutesAgo: postedAgo[window], previous, usual };
+  return { ...sample, source: "sample", postedMinutesAgo: postedAgo[window], previous, usual, usualFood, usualService };
 }
 
 export function busyLevel(wait: number): Exclude<Level, "none"> { return wait < 10 ? "good" : wait < 30 ? "mid" : "bad"; }
@@ -128,13 +168,17 @@ export const WAIT_OK_BUMP = 10;
 export function driversOf(notice: Notice | null): Driver[] {
   if (!notice) return [];
   const out: Driver[] = [];
-  if (notice.service < 3.5) out.push({ id: "service", label: "Service down", severity: 2 });
-  else if (notice.service < 4) out.push({ id: "service", label: "Service slow", severity: 1 });
+  const drop = (now: number, usual?: number) => usual === undefined ? undefined : Math.round((usual - now) * 10) / 10;
+  // Each place is judged against its own usual. Without a usual, fall back to fixed lines.
+  const serviceDrop = drop(notice.service, notice.usualService);
+  if (notice.service < 3 || (serviceDrop !== undefined ? serviceDrop >= 0.5 : notice.service < 3.5)) out.push({ id: "service", label: "Service down", severity: 2 });
+  else if (serviceDrop !== undefined ? serviceDrop >= 0.2 : notice.service < 4) out.push({ id: "service", label: "Service slow", severity: 1 });
   const delta = waitDelta(notice);
   if (delta !== undefined && delta >= 20) out.push({ id: "wait", label: `Long wait +${delta}`, severity: 2 });
   else if (delta !== undefined && delta > WAIT_OK_BUMP) out.push({ id: "wait", label: `Long wait +${delta}`, severity: 1 });
-  if (notice.food < 3.5) out.push({ id: "food", label: "Food slipping", severity: 2 });
-  else if (notice.food < 4) out.push({ id: "food", label: "Food slipping", severity: 1 });
+  const foodDrop = drop(notice.food, notice.usualFood);
+  if (notice.food < 3 || (foodDrop !== undefined ? foodDrop >= 0.5 : notice.food < 3.5)) out.push({ id: "food", label: "Food slipping", severity: 2 });
+  else if (foodDrop !== undefined ? foodDrop >= 0.2 : notice.food < 4) out.push({ id: "food", label: "Food slipping", severity: 1 });
   if (busyness(notice) === 2) out.push({ id: "slammed", label: "Slammed", severity: 0 });
   return out.sort((a, b) => b.severity - a.severity);
 }
@@ -162,6 +206,70 @@ export function busyness(notice: Notice | null): 0 | 1 | 2 {
 export function vibeLevel(vibe: Vibe): Level { return vibe === "hot" || vibe === "good" ? "good" : vibe === "mixed" ? "mid" : vibe === "rough" ? "bad" : "none"; }
 export const vibeWords: Record<Vibe, string> = { hot: "Hot", good: "Good night", mixed: "Mixed", rough: "Rough night", none: "No reports" };
 export const busyNames = ["Quiet", "Steady", "Busy"] as const;
+
+/** Few reports tonight: still shown, with the recent pattern next to it. */
+export const THIN_REPORTS = 3;
+export const isThin = (notice: Notice | null) => Boolean(notice && notice.reports < THIN_REPORTS && notice.source === "sample");
+
+/** Words for tonight, against the place's own usual: "Good as usual" when nothing has changed. */
+export function statusWords(notice: Notice | null): string {
+  const vibe = vibeOf(notice);
+  if (!notice || vibe !== "good") return vibeWords[vibe];
+  if (notice.usualFood === undefined || notice.usualService === undefined) return vibeWords.good;
+  const up = (notice.food - notice.usualFood >= 0.3) || (notice.service - notice.usualService >= 0.3);
+  return up ? "Better than usual" : "Good as usual";
+}
+
+/* ---------- Recent history: what the last visits said, for places with few or no reports tonight. ---------- */
+
+export type Visit = { daysAgo: number; food: number; service: number; wait: number; source: "sample" | "yours" };
+/** SAMPLE ONLY. Invented recent visits (newest first). Not real opinions of these businesses. */
+const sampleVisits: Record<string, [number, number, number, number][]> = {
+  "maple-main": [[2, 4.5, 4.3, 10], [5, 4.4, 4.4, 5], [7, 4.3, 4.2, 10], [9, 4.5, 4.3, 15], [12, 4.4, 4.5, 10], [14, 4.2, 4.3, 5]],
+  "casa-ocotillo": [[1, 4.4, 4.1, 10], [4, 4.3, 4.3, 5], [8, 4.4, 4.4, 10], [11, 4.2, 4.2, 10], [15, 4.5, 4.4, 5]],
+  "brick-oven": [[3, 4.3, 4.2, 15], [6, 4.4, 4.1, 20], [10, 4.2, 4.3, 10], [13, 4.3, 4.2, 15]],
+  "pho-lantern": [[1, 4.6, 4.3, 5], [3, 4.5, 4.2, 0], [6, 3.8, 4.0, 10], [8, 4.4, 4.1, 5], [11, 4.5, 4.3, 0], [13, 4.6, 4.2, 5]],
+  "sakura-hill": [[4, 4.2, 4.5, 10], [7, 4.1, 4.4, 15], [10, 4.3, 3.8, 10], [14, 4.2, 4.5, 5], [17, 4.0, 4.4, 10]],
+  "copper-kettle": [[2, 4.0, 4.2, 5], [6, 4.1, 4.3, 0], [9, 3.9, 4.1, 10], [13, 4.0, 4.2, 5]],
+  "base-camp": [[3, 4.2, 4.3, 0], [6, 4.3, 4.4, 5], [10, 4.1, 4.2, 0]],
+  "lers-ros": [[2, 4.5, 4.1, 5], [5, 4.4, 4.0, 10], [9, 4.5, 4.2, 5]],
+};
+const DAY = 24 * 60 * 60 * 1000;
+/** Recent visits for a place: the viewer's own earlier reports plus sample visits when sample data is on. */
+export function historyFor(placeId: string, showSample: boolean, experiences: Experience[], now = Date.now()): Visit[] {
+  const own: Visit[] = experiences.filter((experience) => experience.placeId === placeId && experience.createdAt && now - Date.parse(experience.createdAt) >= OWN_REPORT_WINDOW_MS)
+    .map((experience) => ({ daysAgo: Math.max(1, Math.round((now - Date.parse(experience.createdAt!)) / DAY)), food: experience.kudos.food || experience.overall, service: experience.kudos.service || experience.overall, wait: experience.wait ?? 0, source: "yours" as const }));
+  const sample: Visit[] = showSample ? (sampleVisits[placeId] ?? []).map(([daysAgo, food, service, wait]) => ({ daysAgo, food, service, wait, source: "sample" as const })) : [];
+  return [...own, ...sample].sort((a, b) => a.daysAgo - b.daysAgo).slice(0, 8);
+}
+function dayWord(daysAgo: number, now = new Date()) {
+  if (daysAgo <= 1) return "yesterday";
+  if (daysAgo < 7) { const date = new Date(now.getTime() - daysAgo * DAY); return date.toLocaleDateString("en-US", { weekday: "long" }); }
+  return `${Math.round(daysAgo / 7) === 1 ? "a week" : `${Math.round(daysAgo / 7)} weeks`} ago`;
+}
+/** "Food good in 5 of the last 6 visits, last one Friday", and the same for service. */
+export function patternOf(visits: Visit[]) {
+  if (!visits.length) return null;
+  const n = visits.length;
+  const food = visits.filter((visit) => visit.food >= 4).length;
+  const service = visits.filter((visit) => visit.service >= 4).length;
+  const waits = visits.map((visit) => visit.wait).sort((a, b) => a - b);
+  const typicalWait = waits[Math.floor(n / 2)];
+  const vibe: Vibe = food / n >= 0.75 && service / n >= 0.75 ? "good" : food / n >= 0.5 && service / n >= 0.5 ? "mixed" : "rough";
+  return {
+    vibe, count: n, typicalWait, hasSample: visits.some((visit) => visit.source === "sample"),
+    words: vibe === "good" ? "Usually good" : vibe === "mixed" ? "Usually mixed" : "Often rough",
+    food: `Food good in ${food} of the last ${n} visit${n === 1 ? "" : "s"}, last one ${dayWord(visits[0].daysAgo)}`,
+    service: `Service good in ${service} of ${n}`,
+    wait: typicalWait ? `Usually about ${typicalWait} min wait` : "Usually no wait",
+  };
+}
+export type Pattern = NonNullable<ReturnType<typeof patternOf>>;
+
+/** My spots: slipped means worse than its own usual tonight. */
+export const hasSlipped = (notice: Notice | null) => { const vibe = vibeOf(notice); return vibe === "rough" || (vibe === "mixed" && driversOf(notice).some((driver) => driver.severity > 0 && driver.id !== "wait")); };
+/** SAMPLE ONLY. Shown as "your spots" in the suburb until the viewer saves their own. */
+export const sampleSpots: Record<AreaId, string[]> = { mission: [], alpharetta: ["maple-main", "casa-ocotillo", "brick-oven", "pho-lantern", "copper-kettle"] };
 export function waitLabel(notice: Notice | null) { if (!notice) return "—"; return notice.wait ? `${notice.wait} min` : "No wait"; }
 /** "+5", "-10" or "" against the usual wait. */
 export function deltaText(notice: Notice | null) { const delta = waitDelta(notice); return delta ? `${delta > 0 ? "+" : "-"}${Math.abs(delta)}` : ""; }
@@ -249,4 +357,5 @@ const sampleFriends: Record<string, Friend[]> = {
   beretta: [{ initials: "JD", name: "Jules", hue: 260 }],
 };
 export function friendsAt(placeId: string, showSample: boolean): Friend[] { return showSample ? sampleFriends[placeId] ?? [] : []; }
-export function directionsUrl(place: Place) { return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${place.name}, ${place.address}, San Francisco, CA`)}`; }
+export const placeCity = (place: Place) => areaOf(place.area).city;
+export function directionsUrl(place: Place) { return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place.isSample ? `${place.address}, ${placeCity(place)}` : `${place.name}, ${place.address}, ${placeCity(place)}`)}`; }
