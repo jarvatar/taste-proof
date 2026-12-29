@@ -51,6 +51,8 @@ export type Notice = Reading & {
   usualFood?: number; usualService?: number;
   /** A "yours" notice that also blends in sample counts, fallbacks or trends; it must still carry a SAMPLE stamp. */
   withSample?: boolean;
+  /** False when nobody has reported the wait: show "Wait unknown", never "No wait". */
+  waitKnown?: boolean;
 };
 
 export const places: Place[] = [
@@ -284,7 +286,7 @@ export type Pattern = NonNullable<ReturnType<typeof patternOf>>;
 export const hasSlipped = (notice: Notice | null) => { const vibe = vibeOf(notice); return vibe === "rough" || (vibe === "mixed" && driversOf(notice).some((driver) => driver.severity > 0 && driver.id !== "wait")); };
 /** SAMPLE ONLY. Shown as "your spots" in the suburb until the viewer saves their own. */
 export const sampleSpots: Record<AreaId, string[]> = { mission: [], alpharetta: ["smokejack", "la-parrilla", "crust", "flatlands", "mamas-pizza"] };
-export function waitLabel(notice: Notice | null) { if (!notice) return "—"; return notice.wait ? `${notice.wait} min` : "No wait"; }
+export function waitLabel(notice: Notice | null) { if (!notice) return "—"; if (notice.waitKnown === false) return "Wait unknown"; return notice.wait ? `${notice.wait} min` : "No wait"; }
 /** "+5", "-10" or "" against the usual wait. */
 export function deltaText(notice: Notice | null) { const delta = waitDelta(notice); return delta ? `${delta > 0 ? "+" : "-"}${Math.abs(delta)}` : ""; }
 /** "15 min, +5" */
@@ -369,7 +371,11 @@ const sampleFriends: Record<string, Friend[]> = {
   delfina: [{ initials: "MR", name: "Maya", hue: 340 }, { initials: "TK", name: "Theo", hue: 200 }, { initials: "AL", name: "Ana", hue: 30 }],
   "lers-ros": [{ initials: "PS", name: "Priya", hue: 150 }],
   beretta: [{ initials: "JD", name: "Jules", hue: 260 }],
+  smokejack: [{ initials: "MR", name: "Maya", hue: 340 }],
+  "village-tavern": [{ initials: "TK", name: "Theo", hue: 200 }, { initials: "PS", name: "Priya", hue: 150 }],
 };
+/** SAMPLE ONLY. When each invented friend checked in. Check-ins only: no invented opinions, ratings or reviews. */
+export const sampleFriendMinutes: Record<string, number[]> = { delfina: [18, 25, 31], "lers-ros": [12], beretta: [40], smokejack: [22], "village-tavern": [9, 35] };
 export function friendsAt(placeId: string, showSample: boolean): Friend[] { return showSample ? sampleFriends[placeId] ?? [] : []; }
 export const placeCity = (place: Place) => areaOf(place.area).city;
 export function directionsUrl(place: Place) { return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place.isSample ? `${place.address}, ${placeCity(place)}` : `${place.name}, ${place.address}, ${placeCity(place)}`)}`; }

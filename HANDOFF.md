@@ -5,7 +5,7 @@
 The latest browser work is a **live-notice redesign**. Read `PRODUCT.md` (who it is for, principles) and `DESIGN.md` (the current visual system) before changing UI. Where older sections below talk about "Neighbourhood Field Notes", parchment, or the warm Circle palette, `DESIGN.md` is the source of truth.
 
 - **Concept:** each restaurant shows a live "placard" (a posted notice in a window) with wait time, food and service readings, re-issued by every report. The map is a wall of tiny placards coloured by the active lens.
-- **Tabs** (`client/src/pages/Home.tsx`): `map` (default), `places`, `circle`, `visits`, `profile`. The tab is mirrored in the URL hash.
+- **Tabs** (`client/src/pages/Home.tsx`): now `discover`, `map`, `friends`, `food`, plus the Check in action (see the photo-first redesign below). The tab is mirrored in the URL hash.
 - **Map controls:** a lens (Busy / Service / Food) and a time window (Now / 1h / 3h / Last week). The nearby list sorts by the lens.
 - **Data model** (`client/src/lib/live.ts`): `places` are sourced facts from each restaurant's official site. `sampleReadings` are **invented sample conditions** for demoing the UI and are labelled SAMPLE everywhere. A viewer's own saved report (source `"yours"`) replaces the sample for that place. Experiences now also carry an optional `wait` and `createdAt`.
 - **Sample toggle:** "Show sample conditions" in settings (persisted as `tasteproof-prototype-show-sample` in localStorage). When it's off, places with no personal report show an empty notice.
@@ -13,6 +13,15 @@ The latest browser work is a **live-notice redesign**. Read `PRODUCT.md` (who it
 - **Verified:** `pnpm check` (tsc) and `vite build` both pass. Checked at 375px and 414px (and 320px) in Chromium: map, placards, lens and time controls, nearby list, places, visits, profile, record sheet, report sheet and proof card. No horizontal overflow or clipped text.
 - **Mixed notices:** a notice built from your own report can still borrow sample values (report count, wait or service fallback, trend baseline). It carries `withSample: true` and shows a SAMPLE stamp next to "Your report".
 - **Design artefacts:** `.impeccable/` holds the design-tool config, decision mocks (`mocks/`), and before/after review screenshots (`review/`). It is reference material, not app code.
+
+**Photo-first redesign (latest, PR off PR #5):** the app now follows the FoodPulse handoff look with Tasteproof's own logic kept. Five tabs in a bottom bar: Discover, Live map, Check in, Friends, My food (`client/src/pages/Home.tsx`, screens in `client/src/components/pulse/`). Warm tokens (brand #E64E31, primary #C43C24, canvas #FFFDF9) and system type; see the `fp-*` block at the end of `client/src/index.css`.
+- **Kept:** real Alpharetta places, Hot / Good / Mixed / Rough stickers, "Good as usual", reason badges, My spots with slip alerts, SAMPLE labels. Alpharetta is now the default area; the Mission is still in the area picker.
+- **Model** (`client/src/lib/pulse.ts`): check-ins (`audience`: Friends, Public, Only me), live observations (crowd Quiet/Lively/Packed, wait bucket, service Slow/Good/Great), and 1 to 10 meal ratings are separate records. `rightNow()` reads each field on its own, with its own time, so a crowd update never refreshes wait or service. An observation is stale after `STALE_MINUTES` (60): it shows "last observed" and never counts as current or as "No wait". Unknown waits never match the No wait filter.
+- **Food vs tonight:** "Food, over time" (recent visit history, SAMPLE, plus your own ratings) and "Right now" are separate panels on the place detail.
+- **Flows:** Check in submits without a report or rating, then offers both. The live report needs at least one field, blocks double submits, keeps input on failure and offers retry (`?fail=1` forces one failure for testing). Observations can be confirmed with "Still accurate". Only-me visits appear only in My food.
+- **Friends:** SAMPLE friend check-ins (names only, no opinions or ratings) plus your own shared visits. Likes and comments are local only.
+- **Storage keys:** `tasteproof-checkins`, `tasteproof-observations`, `tasteproof-meal-ratings`, `tasteproof-likes`, `tasteproof-comments`, `tasteproof-last-audience`. The old experiences, points and badges UI is no longer shown (data is left in place).
+- **Not built:** real geolocation (manual area pick instead), price level (no source), real friends and accounts, server sync, push alerts.
 
 **Rule to keep:** never present sample readings as real opinions of these businesses. Production live readings must come from verified, moderated, deduplicated reports aggregated server-side (see the production table below).
 
