@@ -33,10 +33,10 @@ const suburbRoads: { d: string; kind: "highway" | "major" | "local" }[] = [
 const culDeSacs: [number, number][] = [[140, 430], [170, 560], [420, 230], [430, 620], [560, 380], [120, 760], [760, 260], [780, 620], [-60, 470], [520, 760]];
 
 /** The Mission as a sticker map: each place is a glossy sticker whose colour, face and size read its night. */
-export function LiveMap({ places, notices, selectedId, onSelect, issueKey, showSample, pickIds, dimmedIds, friends = {}, patterns = {}, area = "mission", children }: {
+export function LiveMap({ places, notices, selectedId, onSelect, issueKey, showSample, pickIds, dimmedIds, friends = {}, patterns = {}, area = "mission", insetTop, insetBottom, children }: {
   places: Place[]; notices: Record<string, Notice | null>; selectedId: string;
   onSelect: (id: string) => void; issueKey: string; showSample: boolean; pickIds: string[]; dimmedIds?: string[];
-  friends?: Record<string, Friend[]>; patterns?: Record<string, Pattern | null>; area?: AreaId; children?: React.ReactNode;
+  friends?: Record<string, Friend[]>; patterns?: Record<string, Pattern | null>; area?: AreaId; insetTop?: number; insetBottom?: number; children?: React.ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: W, h: H });
@@ -51,7 +51,7 @@ export function LiveMap({ places, notices, selectedId, onSelect, issueKey, showS
   // The wider side inset keeps pins that hang left or right inside narrow (320px) frames.
   // Leave room for the floating chips at the top and the peek card at the bottom.
   const wide = typeof window !== "undefined" && window.innerWidth >= 960;
-  const top = 112, bottom = wide ? 48 : 150;
+  const top = insetTop ?? 112, bottom = insetBottom ?? (wide ? 48 : 150);
   const side = box.w < 600 ? 64 : 120;
   const s = Math.min((box.w - side) / W, (box.h - top - bottom) / H);
   const ox = (box.w - W * s) / 2, oy = top + (box.h - top - bottom - H * s) / 2;
@@ -106,7 +106,7 @@ export function LiveMap({ places, notices, selectedId, onSelect, issueKey, showS
         <span className="map-pin-dot" aria-hidden />
         <span className="map-pin-card" aria-hidden>
           <span className="map-pin-badge"><Sticker vibe={vibe} size={size} className="map-pin-sticker" />{pattern ? <span className="drivers is-bare"><span className="driver is-history"><History size={11} strokeWidth={2.6} /></span></span> : <DriverBadges notice={notice} bare />}</span>
-          <span className="map-pin-text"><span className="map-pin-name">{place.short}</span>{notice ? <span className="map-pin-wait"><WaitText notice={notice} compact /></span> : pattern && <span className="map-pin-wait is-history">{pattern.words}</span>}</span>
+          <span className="map-pin-text"><span className="map-pin-name">{place.short}</span>{notice ? <span className="map-pin-wait"><WaitText notice={notice} compact /></span> : pattern ? <span className="map-pin-wait is-history">{pattern.words}</span> : <span className="map-pin-wait is-unknown">Wait ?</span>}</span>
           {picked && <span className="map-pin-pick"><Heart size={10} strokeWidth={2.5} fill="currentColor" /></span>}
           {(friends[place.id]?.length ?? 0) > 0 && <span className="map-pin-friends"><FriendStack friends={friends[place.id]} max={2} /></span>}
         </span>

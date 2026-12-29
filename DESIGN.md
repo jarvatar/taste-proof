@@ -451,6 +451,10 @@ A 32px round wine sticker with a white rim, a gloss highlight and a cream check-
 - Invented places carry a "Sample place" stamp next to the cuisine.
 - Dish photos sit at the top of the placard, 16:9 with a 22px radius, and as a 56px thumb in Places rows. The caption always names the dish, says "Example photo, not taken here", and credits the author and license.
 
+## Photo-first redesign
+
+The app shell now uses the FoodPulse handoff tokens: brand #E64E31, primary button #C43C24, canvas #FFFDF9, text #211F1C, secondary #6F685F, surface #F3EFE9, border #EAE4DC. Live chips: quiet #257342 on #E3F2E6, lively #996217 on #FFF0D4, packed #A53C2A on #FBE2DB, unknown #625E58 on #EEECE8. Each chip also has a shape (dot, diamond, bar, dashed ring) and words, so colour is never the only signal. System sans-serif; titles 28 to 30px bold, sections 20px, body 15 to 16px, metadata 12 to 13px. 16px gutters, 18px card radius, 14px button radius, pill chips, 44px minimum targets. Cards lead with the dish photo (labelled "Example photo"), then name, cuisine, distance, food history, and a separate tonight block with the Tasteproof sticker, reason badges, wait and crowd chips and freshness. The sticker system above still drives map pins and status.
+
 ## Do's and Don'ts
 
 ### Do:
