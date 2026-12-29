@@ -15,6 +15,7 @@ export const areas: Area[] = [
 ];
 export const areaOf = (id: AreaId) => areas.find((area) => area.id === id) ?? areas[0];
 
+export type PlacePhoto = { file: string; dish: string; credit: string; license: string; licenseUrl: string; sourceUrl: string };
 export type Place = {
   id: string; name: string; short: string; cuisine: string; cuisinePath: string; address: string;
   district: string; dishPrompt: string; sourceName: string; sourceUrl: string;
@@ -22,8 +23,10 @@ export type Place = {
   walkMinutes: number;
   /** Which example area the place belongs to. */
   area: AreaId;
-  /** True for invented places (the suburban demo). Never shown as a real business. */
+  /** True for invented places. Never shown as a real business. */
   isSample?: boolean;
+  /** A free-licensed photo of a dish the source says the place serves. Not taken at the place. */
+  photo?: PlacePhoto;
   /** Map position in the 740 x 720 Mission grid, and which side of the dot the pin hangs. */
   map: { x: number; y: number; hang: "above" | "below" | "left" | "right" };
   timeline: { stamp: string; label: string; detail: string }[];
@@ -59,21 +62,32 @@ export const places: Place[] = [
   { id: "pizzeria-delfina", name: "Pizzeria Delfina", short: "Pizzeria D.", cuisine: "Neapolitan-style pizza and pasta", cuisinePath: "Italian", address: "3611 18th Street", district: "Mission", dishPrompt: "Name the pizza, pasta, or dish you tried", sourceName: "Official Mission page", sourceUrl: "https://www.pizzeriadelfina.com/location/mission-district/", scenario: "Italian dish route", scenarioDetail: "Prototype test lane: repeat a named Italian dish to exercise the Dish Expert path alongside cuisine progress.", fieldBrief: "The official Mission page describes this 18th Street record as the original Pizzeria Delfina, next to the Delfina trattoria.", walkMinutes: 4, area: "mission", map: { x: 128, y: 206, hang: "below" }, timeline: [{ stamp: "Original", label: "18th Street window", detail: "The official site identifies this as the original Pizzeria Delfina location in the Mission." }, { stamp: "Source record", label: "Wood-fired style", detail: "The official page describes wood-fired Neapolitan-style pizzas, salads, and pastas for pickup or delivery." }] },
 ];
 
-/** SAMPLE ONLY. Invented places for the suburban demo: the names, cuisines and readings are made up.
- * Addresses are road intersections, not a business address. */
-const samplePlace = (id: string, name: string, short: string, cuisine: string, cuisinePath: string, address: string, minutes: number, map: Place["map"]): Place => ({
-  id, name, short, cuisine, cuisinePath, address, district: "Alpharetta", dishPrompt: "Name the dish you tried", sourceName: "Sample place", sourceUrl: "",
-  scenario: "Suburban demo", scenarioDetail: "Prototype state: an invented local spot that shows how Tasteproof reads against a place's own usual.",
-  fieldBrief: "This is an invented sample place for the Alpharetta demo. It is not a real restaurant, and its readings and history are made up.",
-  walkMinutes: minutes, area: "alpharetta", isSample: true, map, timeline: [],
-});
+/** Real Alpharetta restaurants. Name, address, cuisine and the dish named with each photo come from the
+ * source on each record. The live readings and visit history are still SAMPLE (see sampleReadings). */
+const alpharettaPlace = (p: Omit<Place, "district" | "dishPrompt" | "scenario" | "scenarioDetail" | "area" | "timeline"> & { sourceNote: string }): Place => {
+  const { sourceNote, ...rest } = p;
+  return { ...rest, district: "Alpharetta", dishPrompt: "Name the dish you tried", scenario: "Suburban demo", scenarioDetail: "Prototype state: a real local spot with SAMPLE readings, to show how Tasteproof reads against a place's own usual.", area: "alpharetta",
+    timeline: [{ stamp: "Source record", label: p.address, detail: sourceNote }] };
+};
 places.push(
-  samplePlace("maple-main", "Maple & Main", "Maple & Main", "Neighborhood American grill", "American", "Main St & Milton Ave", 6, { x: 300, y: 300, hang: "right" }),
-  samplePlace("casa-ocotillo", "Casa Ocotillo", "Casa Ocotillo", "Family Mexican kitchen", "Mexican", "Haynes Bridge Rd & Old Milton Pkwy", 9, { x: 470, y: 470, hang: "right" }),
-  samplePlace("brick-oven", "Brick Oven Social", "Brick Oven", "Wood-fired pizza and pasta", "Italian", "Academy St & Main St", 5, { x: 250, y: 390, hang: "left" }),
-  samplePlace("pho-lantern", "Pho Lantern", "Pho Lantern", "Vietnamese noodle house", "Vietnamese", "Old Milton Pkwy & GA-400", 12, { x: 620, y: 640, hang: "above" }),
-  samplePlace("sakura-hill", "Sakura Hill", "Sakura Hill", "Sushi and Japanese grill", "Japanese", "Windward Pkwy & Westside Pkwy", 15, { x: 560, y: 120, hang: "left" }),
-  samplePlace("copper-kettle", "Copper Kettle Diner", "Copper Kettle", "All-day diner", "American", "Mansell Rd & North Point Pkwy", 14, { x: 150, y: 620, hang: "right" }),
+  alpharettaPlace({ id: "smokejack", name: "Smokejack BBQ", short: "Smokejack", cuisine: "Southern barbecue", cuisinePath: "Barbecue", address: "29 S Main St", sourceName: "Official site", sourceUrl: "https://www.smokejackbbq.com/menus/menu", walkMinutes: 3, map: { x: 300, y: 470, hang: "right" },
+    fieldBrief: "The official site lists Smokejack BBQ at 29 South Main Street, with smoked meats, wings and Brunswick stew on the menu.", sourceNote: "Official menu page: 29 South Main Street, Alpharetta, GA 30009. Menu includes Brunswick stew, wings and smoked boneless chicken thighs.",
+    photo: { file: "pulled-pork", dish: "Pulled pork sandwich", credit: "Buck", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", sourceUrl: "https://commons.wikimedia.org/wiki/File:BBQ_Pulled_Pork.jpg" } }),
+  alpharettaPlace({ id: "la-parrilla", name: "La Parrilla Mexican Restaurant", short: "La Parrilla", cuisine: "Mexican restaurant", cuisinePath: "Mexican", address: "865 N Main St", sourceName: "Official site", sourceUrl: "https://www.laparrilla.com/locations/alpharetta-ga", walkMinutes: 7, map: { x: 330, y: 205, hang: "right" },
+    fieldBrief: "The official site lists the Alpharetta location at 865 North Main Street and calls its sizzling fajitas a house specialty.", sourceNote: "Official location page: 865 North Main Street, Alpharetta, GA 30004. The About page names fajitas as the house specialty.",
+    photo: { file: "fajitas", dish: "Chicken fajitas", credit: "FranksValli", license: "CC BY-SA 2.5", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5/", sourceUrl: "https://commons.wikimedia.org/wiki/File:Fajitas.jpg" } }),
+  alpharettaPlace({ id: "crust", name: "Crust Pasta & Pizzeria", short: "Crust", cuisine: "Italian pizza and pasta", cuisinePath: "Italian", address: "131 S Main St", sourceName: "Restaurant listing", sourceUrl: "https://www.facebook.com/crustpastaandpizzeria", walkMinutes: 4, map: { x: 272, y: 560, hang: "left" },
+    fieldBrief: "The restaurant describes modern Italian food with hand-tossed pizzas, homemade sauces and pastas, at 131 South Main Street.", sourceNote: "The restaurant's own page lists 131 S Main St, Alpharetta, GA. Its hiring listing describes hand-tossed pizzas, homemade sauces and pastas.",
+    photo: { file: "pizza-pie", dish: "Pizza", credit: "Hungrydudes", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", sourceUrl: "https://commons.wikimedia.org/wiki/File:NYPizzaPie.jpg" } }),
+  alpharettaPlace({ id: "flatlands", name: "Flatlands Bourbon & Bayou", short: "Flatlands", cuisine: "Creole and Cajun", cuisinePath: "Creole", address: "52B N Main St", sourceName: "Restaurant listing", sourceUrl: "https://www.tripadvisor.com/Restaurant_Review-g29196-d10830623-Reviews-Flatlands_Bourbon_Bayou-Alpharetta_Georgia.html", walkMinutes: 3, map: { x: 288, y: 400, hang: "left" },
+    fieldBrief: "Listings place Flatlands Bourbon & Bayou at 52B North Main Street, serving Creole and Cajun dishes such as jambalaya and crawfish étouffée.", sourceNote: "Listings give 52B N Main St, Alpharetta, GA 30009. A local food post names jambalaya and crawfish étouffée on the menu.",
+    photo: { file: "jambalaya", dish: "Jambalaya", credit: "Cliff Hutson", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", sourceUrl: "https://commons.wikimedia.org/wiki/File:Jambalaya.jpg" } }),
+  alpharettaPlace({ id: "village-tavern", name: "Village Tavern", short: "Village Tavern", cuisine: "American scratch kitchen", cuisinePath: "American", address: "11555 Rainwater Dr", sourceName: "Official site", sourceUrl: "https://www.villagetavern.com/menus/lunch", walkMinutes: 6, map: { x: 470, y: 545, hang: "right" },
+    fieldBrief: "The official site lists Village Tavern at 11555 Rainwater Drive. Its menu includes hot crab dip and bacon-wrapped scallops.", sourceNote: "Official menu pages: 11555 Rainwater Drive, Alpharetta, GA 30009. Menu includes hot crab dip and bacon-wrapped New Bedford sea scallops.",
+    photo: { file: "scallops", dish: "Bacon-wrapped scallop", credit: "FotoosVanRobin", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/", sourceUrl: "https://commons.wikimedia.org/wiki/File:Bacon-wrapped_scallop.jpg" } }),
+  alpharettaPlace({ id: "mamas-pizza", name: "Mama's Pizza", short: "Mama's Pizza", cuisine: "New York style pizza", cuisinePath: "Pizza", address: "5950 North Point Pkwy", sourceName: "Official site", sourceUrl: "https://mamaspizzaalpharetta.com/", walkMinutes: 10, map: { x: 610, y: 655, hang: "left" },
+    fieldBrief: "The official site lists Mama's Pizza at 5950 North Point Parkway. The owner describes it as authentic New York style pizza.", sourceNote: "Official site: 5950 Northpoint Pkwy, Alpharetta, GA 30022. Known for New York style pizza and its own Greek salad.",
+    photo: { file: "ny-slice", dish: "New York style slice", credit: "Hungry Dudes", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", sourceUrl: "https://commons.wikimedia.org/wiki/File:NYPizzaSlice.jpg" } }),
 );
 
 /** SAMPLE ONLY. Invented conditions for demonstrating the interface; not opinions about these businesses. */
@@ -83,12 +97,12 @@ const sampleReadings: Record<string, Partial<Record<TimeWindow, Reading>>> = {
   "lers-ros": { now: { wait: 5, food: 4.5, service: 4.1, reports: 4 }, "1h": { wait: 10, food: 4.4, service: 4.0, reports: 6 }, "3h": { wait: 0, food: 4.5, service: 4.2, reports: 2 }, week: { wait: 5, food: 4.4, service: 4.1, reports: 24 } },
   delfina: { now: { wait: 25, food: 4.6, service: 3.9, reports: 6, note: "Kitchen on form; dining room stretched thin." }, "1h": { wait: 15, food: 4.6, service: 4.2, reports: 4 }, "3h": { wait: 0, food: 4.5, service: 4.3, reports: 1 }, week: { wait: 20, food: 4.5, service: 4.1, reports: 27 } },
   beretta: { now: { wait: 20, food: 4.0, service: 4.2, reports: 5 }, "1h": { wait: 25, food: 4.1, service: 4.2, reports: 7 }, "3h": { wait: 10, food: 4.0, service: 4.3, reports: 3 }, week: { wait: 15, food: 4.1, service: 4.1, reports: 22 } },
-  "maple-main": { now: { wait: 10, food: 4.4, service: 4.3, reports: 2 }, "1h": { wait: 5, food: 4.4, service: 4.4, reports: 1 }, week: { wait: 10, food: 4.4, service: 4.3, reports: 6 } },
-  "casa-ocotillo": { now: { wait: 15, food: 4.3, service: 3.5, reports: 3, note: "Food is still good; reports say they are short a server and refills are slow." }, "1h": { wait: 10, food: 4.4, service: 3.9, reports: 2 }, week: { wait: 10, food: 4.4, service: 4.3, reports: 7 } },
-  "brick-oven": { now: { wait: 30, food: 4.3, service: 4.1, reports: 4, note: "Youth soccer crowd; the wait is longer than a usual Saturday." }, "1h": { wait: 20, food: 4.3, service: 4.2, reports: 2 }, week: { wait: 15, food: 4.3, service: 4.2, reports: 9 } },
-  "copper-kettle": { now: { wait: 0, food: 4.1, service: 4.2, reports: 1 }, week: { wait: 5, food: 4.0, service: 4.2, reports: 4 } },
-  "pho-lantern": { week: { wait: 5, food: 4.5, service: 4.2, reports: 3 } },
-  "sakura-hill": { week: { wait: 10, food: 4.2, service: 4.4, reports: 4 } },
+  "smokejack": { now: { wait: 10, food: 4.4, service: 4.3, reports: 2 }, "1h": { wait: 5, food: 4.4, service: 4.4, reports: 1 }, week: { wait: 10, food: 4.4, service: 4.3, reports: 6 } },
+  "la-parrilla": { now: { wait: 15, food: 4.3, service: 3.5, reports: 3, note: "SAMPLE: food is still good, but refills are slow tonight." }, "1h": { wait: 10, food: 4.4, service: 3.9, reports: 2 }, week: { wait: 10, food: 4.4, service: 4.3, reports: 7 } },
+  "crust": { now: { wait: 30, food: 4.3, service: 4.1, reports: 4, note: "SAMPLE: a busy crowd; the wait is longer than usual." }, "1h": { wait: 20, food: 4.3, service: 4.2, reports: 2 }, week: { wait: 15, food: 4.3, service: 4.2, reports: 9 } },
+  "mamas-pizza": { now: { wait: 0, food: 4.1, service: 4.2, reports: 1 }, week: { wait: 5, food: 4.0, service: 4.2, reports: 4 } },
+  "flatlands": { week: { wait: 5, food: 4.5, service: 4.2, reports: 3 } },
+  "village-tavern": { week: { wait: 10, food: 4.2, service: 4.4, reports: 4 } },
   "pizzeria-delfina": { now: { wait: 50, food: 4.2, service: 3.1, reports: 9, note: "Slammed. Reports mention a 50-minute quote at the window and slow refills." }, "1h": { wait: 35, food: 4.3, service: 3.5, reports: 8 }, "3h": { wait: 10, food: 4.3, service: 4.0, reports: 3 }, week: { wait: 30, food: 4.2, service: 3.7, reports: 35 } },
 };
 
@@ -225,12 +239,12 @@ export function statusWords(notice: Notice | null): string {
 export type Visit = { daysAgo: number; food: number; service: number; wait: number; source: "sample" | "yours" };
 /** SAMPLE ONLY. Invented recent visits (newest first). Not real opinions of these businesses. */
 const sampleVisits: Record<string, [number, number, number, number][]> = {
-  "maple-main": [[2, 4.5, 4.3, 10], [5, 4.4, 4.4, 5], [7, 4.3, 4.2, 10], [9, 4.5, 4.3, 15], [12, 4.4, 4.5, 10], [14, 4.2, 4.3, 5]],
-  "casa-ocotillo": [[1, 4.4, 4.1, 10], [4, 4.3, 4.3, 5], [8, 4.4, 4.4, 10], [11, 4.2, 4.2, 10], [15, 4.5, 4.4, 5]],
-  "brick-oven": [[3, 4.3, 4.2, 15], [6, 4.4, 4.1, 20], [10, 4.2, 4.3, 10], [13, 4.3, 4.2, 15]],
-  "pho-lantern": [[1, 4.6, 4.3, 5], [3, 4.5, 4.2, 0], [6, 3.8, 4.0, 10], [8, 4.4, 4.1, 5], [11, 4.5, 4.3, 0], [13, 4.6, 4.2, 5]],
-  "sakura-hill": [[4, 4.2, 4.5, 10], [7, 4.1, 4.4, 15], [10, 4.3, 3.8, 10], [14, 4.2, 4.5, 5], [17, 4.0, 4.4, 10]],
-  "copper-kettle": [[2, 4.0, 4.2, 5], [6, 4.1, 4.3, 0], [9, 3.9, 4.1, 10], [13, 4.0, 4.2, 5]],
+  "smokejack": [[2, 4.5, 4.3, 10], [5, 4.4, 4.4, 5], [7, 4.3, 4.2, 10], [9, 4.5, 4.3, 15], [12, 4.4, 4.5, 10], [14, 4.2, 4.3, 5]],
+  "la-parrilla": [[1, 4.4, 4.1, 10], [4, 4.3, 4.3, 5], [8, 4.4, 4.4, 10], [11, 4.2, 4.2, 10], [15, 4.5, 4.4, 5]],
+  "crust": [[3, 4.3, 4.2, 15], [6, 4.4, 4.1, 20], [10, 4.2, 4.3, 10], [13, 4.3, 4.2, 15]],
+  "flatlands": [[1, 4.6, 4.3, 5], [3, 4.5, 4.2, 0], [6, 3.8, 4.0, 10], [8, 4.4, 4.1, 5], [11, 4.5, 4.3, 0], [13, 4.6, 4.2, 5]],
+  "village-tavern": [[4, 4.2, 4.5, 10], [7, 4.1, 4.4, 15], [10, 4.3, 3.8, 10], [14, 4.2, 4.5, 5], [17, 4.0, 4.4, 10]],
+  "mamas-pizza": [[2, 4.0, 4.2, 5], [6, 4.1, 4.3, 0], [9, 3.9, 4.1, 10], [13, 4.0, 4.2, 5]],
   "base-camp": [[3, 4.2, 4.3, 0], [6, 4.3, 4.4, 5], [10, 4.1, 4.2, 0]],
   "lers-ros": [[2, 4.5, 4.1, 5], [5, 4.4, 4.0, 10], [9, 4.5, 4.2, 5]],
 };
@@ -269,7 +283,7 @@ export type Pattern = NonNullable<ReturnType<typeof patternOf>>;
 /** My spots: slipped means worse than its own usual tonight. */
 export const hasSlipped = (notice: Notice | null) => { const vibe = vibeOf(notice); return vibe === "rough" || (vibe === "mixed" && driversOf(notice).some((driver) => driver.severity > 0 && driver.id !== "wait")); };
 /** SAMPLE ONLY. Shown as "your spots" in the suburb until the viewer saves their own. */
-export const sampleSpots: Record<AreaId, string[]> = { mission: [], alpharetta: ["maple-main", "casa-ocotillo", "brick-oven", "pho-lantern", "copper-kettle"] };
+export const sampleSpots: Record<AreaId, string[]> = { mission: [], alpharetta: ["smokejack", "la-parrilla", "crust", "flatlands", "mamas-pizza"] };
 export function waitLabel(notice: Notice | null) { if (!notice) return "—"; return notice.wait ? `${notice.wait} min` : "No wait"; }
 /** "+5", "-10" or "" against the usual wait. */
 export function deltaText(notice: Notice | null) { const delta = waitDelta(notice); return delta ? `${delta > 0 ? "+" : "-"}${Math.abs(delta)}` : ""; }

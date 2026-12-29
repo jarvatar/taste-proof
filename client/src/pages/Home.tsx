@@ -13,7 +13,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { TasteproofMark } from "@/components/TasteproofMark";
 import { SocialHome } from "@/components/SocialHome";
 import { LiveMap } from "@/components/LiveMap";
-import { DriverBadges, EmptyNotice, FriendStack, friendsLine, NoticeRow, Placard, SourceStamp, Sticker, WaitText } from "@/components/Placard";
+import { DishPhoto, DriverBadges, EmptyNotice, FriendStack, friendsLine, NoticeRow, Placard, SourceStamp, Sticker, WaitText } from "@/components/Placard";
 import {
   AreaId, areaOf, areas, hasSlipped, historyFor, Pattern, patternOf, sampleSpots, statusWords, driversOf,
   Badge, badgesFor, busyness, directionsUrl, Experience, Friend, friendsAt, KudoKey, noticeFor, Notice, overallRead, places, pointsFor,
@@ -272,12 +272,12 @@ export default function Home() {
             {shownPlaces.length ? <div className="notice-list">{shownPlaces.map((place) => <NoticeRow key={place.id} place={place} notice={notices[place.id]} pattern={patterns[place.id]} spot={spotIds.includes(place.id)} friends={friendMap[place.id]} picked={pickIds.includes(place.id)} selected={place.id === selectedPlace.id} onSelect={() => setSelectedPlaceId(place.id)} />)}</div>
               : <p className="quiet nearby-empty">Nothing matches right now. <button className="link-btn" type="button" onClick={() => setMapFilter("all")}>Show all places</button></p>}
           </section>
-          <p className="sample-note">{showSample ? (areaInfo.kind === "suburb" ? <>The Alpharetta places are <b>invented sample places</b>, with made-up readings and history, to show how a suburb reads. Your own reports replace the readings.</> : <>Live conditions shown here are <b>sample data</b> for this prototype, not real opinions of these restaurants. Your own reports replace them.</>) : <>Sample conditions are off. Only your own reports appear.</>} <button className="link-btn" type="button" onClick={toggleSample}>{showSample ? "Hide sample data" : "Show sample data"}</button></p>
+          <p className="sample-note">{showSample ? (areaInfo.kind === "suburb" ? <>The Alpharetta places are real restaurants, but tonight's readings and their history are <b>sample data</b>, not real opinions of them. Dish photos are examples, not taken at these places. Your own reports replace the readings.</> : <>Live conditions shown here are <b>sample data</b> for this prototype, not real opinions of these restaurants. Your own reports replace them.</>) : <>Sample conditions are off. Only your own reports appear.</>} <button className="link-btn" type="button" onClick={toggleSample}>{showSample ? "Hide sample data" : "Show sample data"}</button></p>
         </aside>
       </section>}
 
       {tab === "places" && <section className="page" aria-labelledby="places-title">
-        <header className="page-head"><div><h1 id="places-title">Places</h1><p>{area === "mission" ? "Six Mission restaurants with real addresses from their own sites, and how tonight is going at each." : "Six invented sample places around Alpharetta, judged against their own usual."}</p></div></header>
+        <header className="page-head"><div><h1 id="places-title">Places</h1><p>{area === "mission" ? "Six Mission restaurants with real addresses from their own sites, and how tonight is going at each." : "Six Alpharetta restaurants with addresses from their own sites or listings, judged against their own usual."}</p></div></header>
         <div className="toolbar">
           <label className="search"><Search size={18} aria-hidden /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, cuisine, or street" aria-label="Search places" /></label>
           <label className="sort"><span>Sort</span><select value={sortKey} onChange={(event) => setSortKey(event.target.value as SortKey)}><option value="vibe">Best bets tonight</option><option value="wait">Shortest wait</option><option value="food">Best food tonight</option><option value="service">Best service tonight</option><option value="name">A to Z</option></select></label>
@@ -290,6 +290,7 @@ export default function Home() {
           const vibe = vibeOf(notice);
           return <article className="place-row" role="listitem" key={place.id}>
             <span className={`place-row-status vibe-${vibe}`}><Sticker vibe={vibe} size={notice && busyness(notice) === 2 ? 2 : 1} /><b>{notice ? (notice.wait ? `${notice.wait}m` : "No wait") : "—"}</b><small>{vibeWords[vibe]}</small></span>
+            {place.photo && <DishPhoto place={place} compact />}
             <div className="place-row-copy">
               <h3><button type="button" className="link-title" onClick={() => openRecord(place.id)}>{place.name}</button>{pickIds.includes(place.id) && <span className="pick-tag"><Heart size={12} fill="currentColor" aria-hidden /> Your pick</span>}</h3>
               {friendMap[place.id].length > 0 && <p className="row-friends"><FriendStack friends={friendMap[place.id]} max={3} /> {friendsLine(friendMap[place.id])}</p>}
@@ -307,7 +308,7 @@ export default function Home() {
         })}
           {filteredPlaces.length === 0 && <EmptyNotice band="No match" title="No places match" action={<button className="btn btn-line" type="button" onClick={() => { setQuery(""); setCuisineFilter("All"); setCocktailFilter(false); }}>Clear filters</button>}>{cocktailFilter ? "No place with a sourced cocktail menu matches. Clear Cocktails or try another search." : "Try another name or cuisine."}</EmptyNotice>}
         </div>
-        <p className="sample-note">Names, cuisines, addresses, and links come from each restaurant’s official site. {showSample ? "Waits and scores are sample data." : "Waits and scores appear once you report."}</p>
+        <p className="sample-note">Names, cuisines, addresses, and links come from each restaurant’s official site{area === "mission" ? "" : " or a public listing"}. {area === "mission" ? "" : "Dish photos are free-licensed examples from Wikimedia Commons, not taken at these places. "}{showSample ? "Waits and scores are sample data." : "Waits and scores appear once you report."}</p>
       </section>}
 
       {tab === "circle" && <SocialHome places={places} experiences={experiences} savedPlaceIds={savedPlaceIds} draftPlaceId={dinnerDraftPlaceId} draftNote={dinnerDraftNote} composerExperienceId={circleComposerExperienceId} onComposerHandled={() => setCircleComposerExperienceId(undefined)} onDraftPlaceChange={(placeId) => saveDinnerDraft(placeId, dinnerDraftNote)} onDraftNoteChange={(note) => saveDinnerDraft(dinnerDraftPlaceId, note)} onOpenPlace={openRecord} onOpenPlaces={() => go("map")} onCapture={() => openCapture()} />}

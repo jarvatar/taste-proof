@@ -449,6 +449,7 @@ A 32px round wine sticker with a white rim, a gloss highlight and a cream check-
 - Spot alerts are a rounded bad-tint banner with a bell, one sentence on what slipped against its usual, "See it" and a dismiss button.
 - Recent history is never drawn like live data: the sticker is faded with a dashed ink rim and a small history badge, words read "Usually good", and the note box has a dashed border with "Recent history" and "not live".
 - Invented places carry a "Sample place" stamp next to the cuisine.
+- Dish photos sit at the top of the placard, 16:9 with a 22px radius, and as a 56px thumb in Places rows. The caption always names the dish, says "Example photo, not taken here", and credits the author and license.
 
 ## Do's and Don'ts
 

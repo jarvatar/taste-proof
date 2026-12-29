@@ -80,7 +80,7 @@ export function LiveMap({ places, notices, selectedId, onSelect, issueKey, showS
     </svg>}
     {suburb ? <>
       <span className="map-label map-park-label" style={at(150, 300)}>Wills Park</span>
-      <span className="map-label is-street" style={at(170, 478)}>Old Milton Pkwy</span>
+      <span className="map-label is-street" style={at(215, 478)}>Old Milton Pkwy</span>
       <span className="map-label is-street" style={at(760, 90)}>Windward Pkwy</span>
       <span className="map-label is-avenue is-highway" style={at(700, 300)}>GA-400</span>
       <span className="map-label is-avenue" style={at(296, 30)}>Main St</span>

@@ -802,3 +802,16 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 .map-column { grid-template-columns: minmax(0, 1fr); }
 .area-switch, .lead { margin: 0 10px; }
 @media (min-width: 960px) { .area-switch, .lead { margin: 0; } }
+
+/* Dish photos: free-licensed examples, never presented as taken at the place. */
+.dish-photo { margin: -4px -4px 0; display: grid; gap: 6px; }
+.dish-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; display: block; background: var(--none-tint); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 6%); }
+.dish-photo figcaption { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; padding: 0 6px; font-size: 12px; color: var(--ink-2); }
+.dish-photo figcaption b { color: var(--ink); font-size: 13px; }
+.dish-photo figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.dish-thumb { width: 56px; height: 56px; border-radius: 16px; object-fit: cover; flex: none; align-self: start; }
+.sheet .dish-photo { margin: 0; }
+.place-row:has(> .dish-thumb) { grid-template-rows: auto auto 1fr; }
+.place-row > .place-row-status { grid-row: 1; }
+.place-row > .dish-thumb { grid-column: 1; grid-row: 2; justify-self: center; margin-top: 4px; }
+.place-row:has(> .dish-thumb) > .place-row-copy { grid-column: 2; grid-row: 1 / span 3; }

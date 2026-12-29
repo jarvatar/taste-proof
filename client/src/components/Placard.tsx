@@ -1,3 +1,4 @@
+import { photoUrl } from "@/lib/photos";
 import { ArrowRight, BookmarkCheck, ConciergeBell, History, Hourglass, Users, Bookmark, Check, Clock3, Copy, Heart, MapPin, Megaphone, Minus, Navigation, TrendingDown, TrendingUp, TriangleAlert, UtensilsCrossed } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { areaOf, busyNames, busyness, isThin, Pattern, placeCity, statusWords, deltaIsProblem, deltaText, directionsUrl, DriverId, driversOf, waitDelta, Experience, Friend, Notice, Place, postedLabel, scoreLevel, serviceIsPoor, TimeWindow, Vibe, vibeLevel, vibeOf, vibeWords, waitLabel } from "@/lib/live";
@@ -83,6 +84,18 @@ export function SourceStamp({ source }: { source: Notice["source"] }) {
 const windowWords: Record<TimeWindow, string> = { now: "Tonight", "1h": "An hour ago", "3h": "Three hours ago", week: "Last week" };
 
 /** The place card: verdict sticker, where it is (with directions), the three numbers, who's there, and tips. */
+/** A free-licensed photo of a dish the place's source says it serves. Always says it was not taken there. */
+export function DishPhoto({ place, compact = false }: { place: Place; compact?: boolean }) {
+  const src = photoUrl(place);
+  if (!place.photo || !src) return null;
+  const { dish, credit, license, licenseUrl, sourceUrl } = place.photo;
+  if (compact) return <img className="dish-thumb" src={src} alt={`${dish}, example photo not taken at ${place.name}`} loading="lazy" />;
+  return <figure className="dish-photo">
+    <img src={src} alt={`${dish}, example photo not taken at ${place.name}`} loading="lazy" />
+    <figcaption><b>{dish}</b><span>Example photo, not taken here · <a href={sourceUrl} target="_blank" rel="noreferrer">{credit}</a>, <a href={licenseUrl} target="_blank" rel="noreferrer">{license}</a>, resized</span></figcaption>
+  </figure>;
+}
+
 export function Placard({ place, notice, window, saved, onReport, onOpen, onSave, restamp, visits = [], friends = [], pattern = null }: {
   place: Place; notice: Notice | null; window: TimeWindow; saved: boolean;
   onReport: () => void; onOpen?: () => void; onSave: () => void; restamp?: string; visits?: Experience[]; friends?: Friend[]; pattern?: Pattern | null;
@@ -97,6 +110,7 @@ export function Placard({ place, notice, window, saved, onReport, onOpen, onSave
     navigator.clipboard?.writeText(`${place.address}, ${placeCity(place)}`).then(() => { setCopied(true); globalThis.setTimeout(() => setCopied(false), 1600); }).catch(() => undefined);
   }
   return <article key={notice?.source === "yours" ? restamp : undefined} className={`placard level-${level} vibe-${vibe} ${fromHistory ? "is-history" : ""} ${notice?.source === "yours" && restamp ? "is-reissued" : ""}`} aria-label={`${place.name}, ${notice ? statusWords(notice) : pattern ? `${pattern.words}, recent history` : vibeWords.none}`}>
+    <DishPhoto place={place} />
     <header className="placard-hero">
       <Sticker vibe={vibe} size={3} className={`placard-sticker ${fromHistory ? "is-history" : ""}`} />
       <div className="placard-title">
